@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语探险岛 · 六年级下册互动课件</title>
+<style>
+:root{
+  --ink:#1f2b45; --sub:#5c6b86; --line:#e6ebf4; --paper:#ffffff;
+  --bg1:#eef4ff; --bg2:#fff6e9;
+  --u1:#8b5cf6; --u2:#5ac37a; --u3:#ff943d; --u4:#3d8bff; --u5:#20b6b0;
+  --theme:#3d8bff; --theme-soft:#e8f1ff;
+  --good:#2fb673; --bad:#ff6b6b;
+  --shadow:0 10px 28px rgba(31,43,69,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:radial-gradient(circle at 12% 8%,var(--bg1),transparent 45%),
+  radial-gradient(circle at 88% 92%,var(--bg2),transparent 45%),#f7f9fd;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;cursor:pointer}
+.brand .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#5b9bff,#8b5cf6);
+  display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:0 5px 14px rgba(91,155,255,.35)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--sub);letter-spacing:.5px}
+.spacer{flex:1}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;
+  font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(31,43,69,.05)}
+.pill.star{background:#fff8e3;border-color:#ffe4a3;color:#a56b00}
+.progress{width:150px;height:9px;background:#edf1f8;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#ffc94d,#ff8f4d);transition:width .4s}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 70px}
+.hero{background:linear-gradient(120deg,#3d8bff,#7b6cf6 55%,#ff8fb1);border-radius:26px;color:#fff;
+  padding:30px 34px;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(61,139,255,.28)}
+.hero:after{content:"";position:absolute;right:-40px;top:-70px;width:250px;height:250px;border-radius:50%;
+  background:rgba(255,255,255,.13)}
+.hero h1{margin:0 0 8px;font-size:30px;letter-spacing:1px}
+.hero p{margin:0;opacity:.94;font-size:15px;line-height:1.8;max-width:660px}
+.hero .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .tags span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+  padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.section-title{margin:30px 0 14px;display:flex;align-items:baseline;gap:10px}
+.section-title h2{margin:0;font-size:20px}
+.section-title span{font-size:13px;color:var(--sub)}
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.unit-card{background:var(--paper);border-radius:20px;padding:20px;box-shadow:var(--shadow);
+  border:1px solid var(--line);cursor:pointer;transition:.22s;position:relative;overflow:hidden;text-align:left}
+.unit-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(31,43,69,.16)}
+.unit-card .band{height:6px;border-radius:99px;margin-bottom:14px;width:64px}
+.unit-card .icon{font-size:34px;line-height:1}
+.unit-card h3{margin:10px 0 4px;font-size:18px}
+.unit-card .en{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.3px}
+.unit-card .desc{margin-top:12px;font-size:12.5px;color:var(--sub);line-height:1.7;min-height:42px}
+.unit-card .foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--sub)}
+.mini-bar{height:6px;background:#eef2f8;border-radius:99px;flex:1;margin-right:10px;overflow:hidden}
+.mini-bar i{display:block;height:100%;width:0;border-radius:99px;transition:.4s}
+.unit-card .go{font-size:18px;color:var(--theme)}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.badge{background:#fff;border:1px dashed #d7dfec;border-radius:14px;padding:10px 14px;font-size:12.5px;color:var(--sub)}
+.badge.on{background:#fff8e3;border:1px solid #ffd980;color:#a56b00;font-weight:700}
+/* stage */
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-bottom:16px}
+.crumb button{font-weight:700;color:var(--theme)}
+.stage-head{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 24px;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.stage-num{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;font-weight:800;
+  color:#fff;flex:none}
+.stage-head h2{margin:0 0 4px;font-size:21px}
+.stage-head p{margin:0;font-size:13px;color:var(--sub);line-height:1.7}
+.stage-dots{display:flex;gap:6px;margin-left:auto}
+.stage-dots i{width:9px;height:9px;border-radius:50%;background:#e3e9f3}
+.stage-dots i.on{background:var(--theme);transform:scale(1.25)}
+.stage-dots i.done{background:var(--good)}
+.panel{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:24px;box-shadow:var(--shadow)}
+.hint{background:var(--theme-soft);color:#2d5fa8;border-radius:12px;padding:11px 15px;
+  font-size:13px;line-height:1.7;margin-bottom:18px}
+.hint b{color:#1c4c95}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;
+  padding:11px 20px;font-size:14px;font-weight:700;transition:.18s}
+.btn.primary{background:var(--theme);color:#fff;box-shadow:0 6px 14px rgba(61,139,255,.28)}
+.btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.ghost{background:#f3f6fc;color:var(--sub)}
+.btn.ghost:hover{background:#e9eef8}
+.btn.ok{background:var(--good);color:#fff}
+.btn.small{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.speak{background:#eef4ff;color:#3d6fc4;border-radius:8px;padding:3px 8px;font-size:12px;margin-left:6px}
+.speak:hover{background:#dceaff}
+/* match */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col-title{font-size:12px;font-weight:700;color:var(--sub);margin:0 0 8px;letter-spacing:.5px}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fbfcff;border-radius:12px;padding:11px 13px;
+  font-size:14px;font-weight:650;text-align:left;transition:.16s;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.chip:hover{border-color:var(--theme);background:#fff}
+.chip.sel{border-color:var(--theme);background:var(--theme-soft);box-shadow:0 0 0 3px rgba(61,139,255,.12)}
+.chip.done{border-color:#bfe9d2;background:#f1fbf5;color:#8aa897;opacity:.7;cursor:default}
+.chip.wrong{border-color:var(--bad);background:#fff0f0;animation:shake .35s}
+.chip .cn{font-size:11px;color:var(--sub);font-weight:500}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* order */
+.order-answer{min-height:66px;border:2px dashed #cfd9ea;border-radius:14px;padding:12px;
+  display:flex;flex-wrap:wrap;gap:8px;background:#fbfcff;margin-bottom:16px;align-items:center}
+.order-answer .ph{color:#a9b5c9;font-size:13px}
+.tok{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;
+  font-size:14px;font-weight:650;box-shadow:0 2px 6px rgba(31,43,69,.05)}
+.tok.in-answer{background:var(--theme-soft);border-color:var(--theme);color:#26599f;cursor:pointer}
+.order-pool{display:flex;flex-wrap:wrap;gap:9px}
+.sentence-cn{font-size:13px;color:var(--sub);margin:0 0 12px}
+.feedback{margin-top:16px;border-radius:12px;padding:12px 15px;font-size:13.5px;font-weight:650;display:none}
+.feedback.show{display:block;animation:pop .3s}
+.feedback.good{background:#eafaf1;color:#1d8b58}
+.feedback.bad{background:#fff1f0;color:#c74b4b}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+/* quiz */
+.q-count{font-size:12px;color:var(--sub);font-weight:700;margin-bottom:8px}
+.q-text{font-size:18px;font-weight:750;line-height:1.7;margin:0 0 6px}
+.q-cn{font-size:13px;color:var(--sub);margin:0 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1.5px solid var(--line);background:#fbfcff;border-radius:13px;padding:14px 16px;
+  text-align:left;font-size:15px;font-weight:650;transition:.16s}
+.opt:hover{border-color:var(--theme);background:#fff}
+.opt.right{border-color:var(--good);background:#eafaf1;color:#1d8b58}
+.opt.wrong{border-color:var(--bad);background:#fff1f0;color:#c74b4b}
+.opt .mark{float:right}
+/* wheel */
+.wheel-area{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center}
+.wheel-wrap{position:relative;width:210px;height:210px;margin:0 auto}
+.wheel{width:210px;height:210px;border-radius:50%;position:relative;
+  background:conic-gradient(#ff8f4d 0deg 60deg,#5ac37a 60deg 120deg,#3d8bff 120deg 180deg,
+  #8b5cf6 180deg 240deg,#20b6b0 240deg 300deg,#ffc94d 300deg 360deg);
+  box-shadow:0 12px 28px rgba(31,43,69,.2);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.wheel.spinning{transform:rotate(var(--spin,0deg))}
+.wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;
+  border-radius:50%;background:#fff;z-index:2;cursor:pointer;
+  display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.task-card{background:var(--theme-soft);border-radius:18px;padding:22px;min-height:150px}
+.task-card .lab{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:1px}
+.task-card h3{margin:10px 0 8px;font-size:20px;line-height:1.6}
+.task-card p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.8}
+/* create */
+textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:14px;padding:14px;
+  font-family:inherit;font-size:15px;line-height:1.8;resize:vertical;outline:none;background:#fbfcff}
+textarea:focus{border-color:var(--theme);background:#fff}
+.check-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.check{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:14px;cursor:pointer;transition:.16s;background:#fbfcff}
+.check:hover{border-color:var(--theme)}
+.check .box{width:22px;height:22px;border-radius:7px;border:2px solid #cbd5e5;display:grid;place-items:center;
+  font-size:14px;color:#fff;flex:none}
+.check.on{background:#f1fbf5;border-color:#bfe9d2}
+.check.on .box{background:var(--good);border-color:var(--good)}
+.expr-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 4px;
+  border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6}
+.expr-row:last-child{border-bottom:none}
+.expr-row .speak{flex:none;margin-left:0}
+.saved{margin-top:14px;font-size:12.5px;color:var(--sub);line-height:1.8}
+.foot-nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.conf{position:absolute;width:9px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);z-index:70;
+  background:#1f2b45;color:#fff;padding:12px 22px;border-radius:14px;font-size:14px;font-weight:700;
+  opacity:0;transition:.3s;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(24,34,56,.45);z-index:80;display:grid;place-items:center;padding:20px}
+.modal .box{background:#fff;border-radius:22px;padding:28px;max-width:520px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 12px;font-size:20px}
+.modal ul{margin:0 0 18px;padding-left:20px;font-size:14px;line-height:2;color:var(--sub)}
+.modal b{color:var(--ink)}
+@media(max-width:720px){
+  .hero{padding:24px 22px}.hero h1{font-size:24px}
+  .wrap{padding:20px 15px 60px}
+  .match-grid,.opts,.wheel-area{grid-template-columns:1fr}
+  .wheel{margin:0 auto}.stage-dots{margin-left:0}
+  .progress{width:90px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand" data-act="home"><span class="logo">✦</span>
+    <span>英语探险岛<small>PEP 六年级下册 · 互动课件</small></span></div>
+  <div class="spacer"></div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="pill star">⭐ <span id="stars">0</span> / <span id="total">0</span> 星</div>
+  <div class="pill" data-act="help" style="cursor:pointer">💡 怎么用</div>
+</div>
+<div class="wrap" id="view"></div>
+<div class="celebrate" id="celebrate"></div>
+<div class="toast" id="toast"></div>
+<div id="modal"></div>
+
+<script>
+const AUDIO={"language":"w001.mp3","Japanese":"w002.mp3","joke":"w003.mp3","hero":"w004.mp3","brave":"w005.mp3","lead":"w006.mp3","respect":"w007.mp3","sushi":"w008.mp3","university":"w009.mp3","camp":"w010.mp3","France":"w011.mp3","Mount Fuji":"w012.mp3","We played games and shared jokes We laughed a lot":"w013.mp3","He never gives up He's my hero":"w014.mp3","My uncle is a firefighter He saves people and he's very brave":"w015.mp3","Ivan's first language is Russian, and Akiko's is ______.":"w016.mp3","He ______ gives up. He's my hero.":"w017.mp3","Which word means 英雄?":"w018.mp3","My uncle is a firefighter. He saves people and he's very ______.":"w019.mp3","We speak different ______.":"w020.mp3","How can we connect through cultures?":"w021.mp3","Ivan's first language is Russian, and Akiko's is Japanese.":"w022.mp3","We played games and shared jokes. We laughed a lot.":"w023.mp3","He never gives up. He's my hero.":"w024.mp3","He often helps people in need.":"w025.mp3","My uncle is a firefighter. He saves people and he's very brave.":"w026.mp3","during":"w027.mp3","treasure":"w028.mp3","traditional":"w029.mp3","folk":"w030.mp3","take part in":"w031.mp3","event":"w032.mp3","wise":"w033.mp3","wisdom":"w034.mp3","friendship":"w035.mp3","hope":"w036.mp3","Silk Road":"w037.mp3","Mogao Caves":"w038.mp3","Where did you go during the holiday":"w039.mp3","I went to Dunhuang and visited the Mogao Caves":"w040.mp3","Dunhuang was an important stop on the Silk Road":"w041.mp3","Where ______ you go during the holiday?":"w042.mp3","I ______ to Dunhuang and visited the Mogao Caves.":"w043.mp3","Boys and girls, what stories did you ______ last month?":"w044.mp3","I read some stories ______ Zhuge Liang's life.":"w045.mp3","treasure 的意思是？":"w046.mp3","What stories did you read last month?":"w047.mp3","Where did you go during the holiday?":"w048.mp3","I went to Dunhuang and visited the Mogao Caves.":"w049.mp3","Dunhuang was an important stop on the Silk Road.":"w050.mp3","Boys and girls, what stories did you read last month?":"w051.mp3","I read some stories about Zhuge Liang's life.":"w052.mp3","metre":"w053.mp3","kilogramme":"w054.mp3","letter":"w055.mp3","arrive":"w056.mp3","past":"w057.mp3","chat":"w058.mp3","news":"w059.mp3","message":"w060.mp3","quickly":"w061.mp3","future":"w062.mp3","pigeon":"w063.mp3","telephone":"w064.mp3","In my time I wrote letters to my friend in Sichuan They took two weeks to arrive":"w065.mp3","In the past it took days to visit my friend but now I can take a fast train":"w066.mp3","It was difficult for me but Zhang Peng helped me a lot I'm better at maths now":"w067.mp3","In my time, I ______ letters to my friend in Sichuan.":"w068.mp3","They took two weeks to ______!":"w069.mp3","In the ______ it took days to visit my friend, but now I can take a fast train.":"w070.mp3","I'm ______ too.":"w071.mp3","It was difficult for me, but Zhang Peng helped me a lot. I'm ______ at maths now.":"w072.mp3","How is everything faster now?":"w073.mp3","I'm stronger too.":"w074.mp3","It was difficult for me, but Zhang Peng helped me a lot. I'm better at maths now.":"w075.mp3","In my time, I wrote letters to my friend in Sichuan. They took two weeks to arrive!":"w076.mp3","Everything is faster now. In the past it took days to visit my friend, but now I can take a fast train.":"w077.mp3","invention":"w078.mp3","bulb":"w079.mp3","imagine":"w080.mp3","candle":"w081.mp3","invent":"w082.mp3","inventor":"w083.mp3","machine":"w084.mp3","compass":"w085.mp3","gunpowder":"w086.mp3","firework":"w087.mp3","print":"w088.mp3","model":"w089.mp3","imagination":"w090.mp3","airplane":"w091.mp3","dream":"w092.mp3","flight":"w093.mp3","What important inventions do you know about":"w094.mp3","The compass is an important invention":"w095.mp3","What important ______ do you know about?":"w096.mp3","Which word means 发明家?":"w097.mp3","imagination 的意思是？":"w098.mp3","Which one is NOT in Unit 4 words?":"w099.mp3","Which pair is from Unit 4 words?":"w100.mp3","What important inventions do you know about?":"w101.mp3","Where did you go ______ the holiday?":"w102.mp3","In my time, I ______ letters to my friend.":"w103.mp3","Which word means 智慧；才智?":"w104.mp3","Everything is faster now. In the ______ it took days to visit my friend.":"w105.mp3","Which one is a 传统民间的 word?":"w106.mp3","I went to Dunhuang and visited the ______.":"w107.mp3"};
+/* ============ 教材数据：人教版 PEP 六年级下册（新版） ============
+   单元名、单元词汇表、常用表达法均取自 PDF 目录 / Appendix 2 / Appendix 4 */
+const DATA = {
+ units:[
+  {id:"u1",name:"第一单元",en:"Unit 1 · Happy together",icon:"🌍",color:"#8b5cf6",
+   question:"How can we connect through cultures?",
+   desc:"不同国家、不同语言，我们一起玩游戏、分享笑话，也聊聊心中的英雄。",
+   expressions:["Ivan's first language is Russian, and Akiko's is Japanese.",
+     "We played games and shared jokes. We laughed a lot.",
+     "He never gives up. He's my hero.",
+     "He often helps people in need.",
+     "My uncle is a firefighter. He saves people and he's very brave."],
+   pairs:[["language","语言"],["Japanese","日语；日本的"],["joke","笑话；玩笑"],["hero","英雄"],
+     ["brave","勇敢的；无畏的"],["lead","引路；引领"],["respect","尊敬；敬意"],["sushi","寿司"],
+     ["university","（综合性）大学"],["camp","营地"],["France","法国"],["Mount Fuji","富士山"]],
+   order:[
+     {cn:"我们做游戏、讲笑话。我们一起开怀大笑。",tokens:["We","played","games","and","shared","jokes","We","laughed","a","lot"]},
+     {cn:"他从不言弃。他是我（心目中）的英雄。",tokens:["He","never","gives","up","He's","my","hero"]},
+     {cn:"我的叔叔是一名消防员。他救人，而且他非常勇敢。",
+      tokens:["My","uncle","is","a","firefighter","He","saves","people","and","he's","very","brave"]}
+   ],
+   quiz:[
+     {q:"Ivan's first language is Russian, and Akiko's is ______.",cn:"伊万的母语是俄语，秋子的母语是？",
+      opts:["Japanese","Italian","French","Russian"],a:0},
+     {q:"He ______ gives up. He's my hero.",cn:"他从不言弃。他是我心目中的英雄。",
+      opts:["always","never","often","sometimes"],a:1},
+     {q:"Which word means 英雄?",cn:"找出表示「英雄」的单词",
+      opts:["hero","joke","thinker","character"],a:0},
+     {q:"My uncle is a firefighter. He saves people and he's very ______.",cn:"我的叔叔是消防员，他救人而且非常？",
+      opts:["brave","wise","simple","traditional"],a:0},
+     {q:"We speak different ______.",cn:"（Listen and sing：我们说不同的？）",
+      opts:["languages","countries","jokes","heroes"],a:0}
+   ],
+   tasks:[
+     {t:"用三种语言打招呼",d:"跟同桌说 Hello / Bonjour / Ciao / 你好，再告诉他你会说哪种 language。"},
+     {t:"介绍你心中的英雄",d:"用 He never gives up. He's my hero. 说一说他/她是谁、做过什么。"},
+     {t:"世界问候日小记者",d:"问一位同学：What languages do people from these countries speak?"},
+     {t:"分享一个笑话",d:"用 We played games and shared jokes. We laughed a lot. 说说你和朋友的一次开怀大笑。"},
+     {t:"猜猜这是哪个国家",d:"说一个词（sushi / pizza / Mount Fuji / camp），让同桌猜国家和语言。"}
+   ],
+   create:{title:"我的文化小名片",tip:"写 3 句话：你会哪种语言、你想去哪个国家、谁是你的 hero。不会的词可以画图或写中文，敢写就很好。",
+     checks:["我用上了本单元的新词","我敢把句子读出声","我和同学说了一句英语"]}
+  },
+  {id:"u2",name:"第二单元",en:"Unit 2 · Our traditions",icon:"🏮",color:"#5ac37a",
+   question:"What stories did you read last month?",
+   desc:"假期去了哪儿？莫高窟、丝绸之路、传统节日，还有故事里的智慧与友谊。",
+   expressions:["Where did you go during the holiday?",
+     "I went to Dunhuang and visited the Mogao Caves.",
+     "Dunhuang was an important stop on the Silk Road.",
+     "Boys and girls, what stories did you read last month?",
+     "I read some stories about Zhuge Liang's life."],
+   pairs:[["during","在……期间"],["treasure","珍宝；财富"],["traditional","传统的；传统民间的"],
+     ["folk","传统民间的；民俗的"],["take part in","参与"],["event","重要事情；大事"],
+     ["wise","充满智慧的；英明的"],["wisdom","智慧；才智"],["friendship","友谊；友情"],["hope","希望"],
+     ["Silk Road","丝绸之路"],["Mogao Caves","莫高窟"]],
+   order:[
+     {cn:"假期你去哪儿了？",tokens:["Where","did","you","go","during","the","holiday"]},
+     {cn:"我去了敦煌，参观了莫高窟。",tokens:["I","went","to","Dunhuang","and","visited","the","Mogao","Caves"]},
+     {cn:"敦煌是丝绸之路的重要一站。",tokens:["Dunhuang","was","an","important","stop","on","the","Silk","Road"]}
+   ],
+   quiz:[
+     {q:"Where ______ you go during the holiday?",cn:"假期你去了哪儿？",
+      opts:["do","did","are","were"],a:1},
+     {q:"I ______ to Dunhuang and visited the Mogao Caves.",cn:"我去了敦煌，参观了莫高窟。",
+      opts:["go","goes","went","going"],a:2},
+     {q:"Boys and girls, what stories did you ______ last month?",cn:"孩子们，上个月你们读了哪些故事？",
+      opts:["read","reads","reading","to read"],a:0},
+     {q:"I read some stories ______ Zhuge Liang's life.",cn:"我读了诸葛亮的故事。",
+      opts:["in","about","with","for"],a:1},
+     {q:"treasure 的意思是？",cn:"从单元词汇表里找一找",
+      opts:["珍宝；财富","工具；用具","田；地","记录；记载"],a:0}
+   ],
+   tasks:[
+     {t:"假期去哪儿了",d:"两人一组：Where did you go during the holiday? — I went to ... and visited ..."},
+     {t:"传统节日播报",d:"选一个传统节日，说一句 We take part in ...，再说说你最喜欢的部分。"},
+     {t:"故事推荐会",d:"用 I read some stories about ... 向同桌推荐你上个月读的故事。"},
+     {t:"智慧接力",d:"说出 wisdom / friendship / hope 中的一个词，并讲一件和它有关的小事。"},
+     {t:"丝绸之路小导游",d:"用 Dunhuang was an important stop on the Silk Road. 当一次小导游。"}
+   ],
+   create:{title:"我的传统故事卡",tip:"写 3 句话：假期去了哪里、读过什么故事、最喜欢哪个传统。可以用中文帮忙，不必追求全对。",
+     checks:["我用上了本单元的新词","我敢把句子读出声","我和同学说了一句英语"]}
+  },
+  {id:"u3",name:"第三单元",en:"Unit 3 · Then and now",icon:"⏳",color:"#ff943d",
+   question:"How is everything faster now?",
+   desc:"从写信到高铁，从鸽子到电话——过去的和现在的，比一比、聊一聊。",
+   expressions:["I'm stronger too.",
+     "It was difficult for me, but Zhang Peng helped me a lot. I'm better at maths now.",
+     "In my time, I wrote letters to my friend in Sichuan. They took two weeks to arrive!",
+     "Everything is faster now. In the past it took days to visit my friend, but now I can take a fast train."],
+   pairs:[["metre","米；公尺"],["kilogramme","（=kg）公斤；千克"],["letter","信；函"],["arrive","到达；抵达"],
+     ["past","过去的；昔日的"],["chat","闲聊；闲谈"],["news","消息；新闻"],["message","消息；信息"],
+     ["quickly","迅速地；很快地"],["future","将来；未来"],["pigeon","鸽子"],["telephone","电话"]],
+   order:[
+     {cn:"在我那个年代，我给四川的朋友写信。（它们）要两个星期才到！",
+      tokens:["In","my","time","I","wrote","letters","to","my","friend","in","Sichuan","They","took","two","weeks","to","arrive"]},
+     {cn:"过去，我去拜访朋友要花好几天，但现在我可以坐高铁。",
+      tokens:["In","the","past","it","took","days","to","visit","my","friend","but","now","I","can","take","a","fast","train"]},
+     {cn:"（数学）对我来说很难，但张鹏给了我很多帮助。我的数学现在好多了。",
+      tokens:["It","was","difficult","for","me","but","Zhang","Peng","helped","me","a","lot","I'm","better","at","maths","now"]}
+   ],
+   quiz:[
+     {q:"In my time, I ______ letters to my friend in Sichuan.",cn:"在我那个年代，我给四川的朋友写信。",
+      opts:["write","writes","wrote","writing"],a:2},
+     {q:"They took two weeks to ______!",cn:"（它们）要两个星期才到！",
+      opts:["arrive","ride","chat","build"],a:0},
+     {q:"In the ______ it took days to visit my friend, but now I can take a fast train.",
+      cn:"过去要花好几天，现在可以坐高铁。",opts:["future","past","field","end"],a:1},
+     {q:"I'm ______ too.",cn:"我也更强壮了。",opts:["strong","stronger","strongest","slowly"],a:1},
+     {q:"It was difficult for me, but Zhang Peng helped me a lot. I'm ______ at maths now.",
+      cn:"张鹏帮了我很多，我的数学现在好多了。",opts:["good","better","best","well"],a:1}
+   ],
+   tasks:[
+     {t:"今昔对比一句话",d:"用 In the past ... but now ... 说说你家或学校的一处变化。"},
+     {t:"慢递与快递",d:"和同桌演一演：一封信用了两星期才到，现在一条消息几秒钟就到。"},
+     {t:"通信方式排排队",d:"把 pigeon / letter / telephone / radio / message 按快慢排一排，说说理由。"},
+     {t:"我进步了",d:"用 I'm better at ... now. 说一件你这学期进步的事。"},
+     {t:"给未来的自己",d:"用 In the future, ... 说一句你想说的话，不要求说得完美。"}
+   ],
+   create:{title:"过去 · 现在 · 未来",tip:"写 3 句话：以前怎样、现在怎样、将来你想怎样。句式可以借上面的表达，也可以自己造。",
+     checks:["我用上了本单元的新词","我敢把句子读出声","我和同学说了一句英语"]}
+  },
+  {id:"u4",name:"第四单元",en:"Unit 4 · Great inventions",icon:"💡",color:"#3d8bff",
+   question:"What important inventions do you know about?",
+   desc:"罗盘、火药、印刷、电灯泡、飞机……发明改变生活，也来自想象力。",
+   expressions:["What important inventions do you know about?"],
+   pairs:[["invention","发明；创造"],["bulb","电灯泡"],["imagine","想象；设想"],["candle","蜡烛"],
+     ["invent","发明；创造"],["inventor","发明家"],["machine","机器"],["compass","罗盘；指南针"],
+     ["gunpowder","火药"],["firework","烟火；烟花"],["print","在纸上印；打印"],["model","模型"],
+     ["imagination","想象力；想象"],["airplane","飞机"],["dream","梦想；理想；梦"],["flight","飞行；飞机；空中航行"]],
+   order:[
+     {cn:"你们知道哪些重要的发明？",tokens:["What","important","inventions","do","you","know","about"]},
+     {cn:"挑战句：用本单元的词自己造一句（罗盘是一项重要的发明）。",
+      tokens:["The","compass","is","an","important","invention"]}
+   ],
+   quiz:[
+     {q:"What important ______ do you know about?",cn:"你们知道哪些重要的发明？",
+      opts:["invention","inventions","inventor","imagination"],a:1},
+     {q:"Which word means 发明家?",cn:"找出表示「发明家」的单词",
+      opts:["invent","inventor","invention","machine"],a:1},
+     {q:"imagination 的意思是？",cn:"从单元词汇表里找一找",
+      opts:["想象力；想象","模型","目标；目的","兴趣；关注"],a:0},
+     {q:"Which one is NOT in Unit 4 words?",cn:"哪一个不是本单元的词？",
+      opts:["gunpowder","compass","sushi","airplane"],a:2},
+     {q:"Which pair is from Unit 4 words?",cn:"哪一组都是本单元词汇表里的词？",
+      opts:["compass / gunpowder","sushi / hero","pigeon / letter","wisdom / friendship"],a:0}
+   ],
+   tasks:[
+     {t:"发明发布会",d:"选一个 invention，说一句 It helps people ...，再听听同桌选了什么。"},
+     {t:"没有它的一天",d:"用 Imagine a world without ... 说说没有电灯泡或电话会怎样（大胆编，不算错）。"},
+     {t:"四大发明连连看",d:"把 compass / gunpowder / print / firework 和图片或中文配对，边配边读。"},
+     {t:"我的小发明",d:"画一个你想 invent 的东西，给它起个英文名，说一句它能做什么。"},
+     {t:"梦想接龙",d:"用 dream / goal / imagination 里任选一个词，说一句关于自己的话。"}
+   ],
+   create:{title:"我的发明小报",tip:"写 3 句话：你知道的一个发明、它帮人们做什么、你想发明什么。允许自造词、允许画出来。",
+     checks:["我用上了本单元的新词","我敢把句子读出声","我和同学说了一句英语"]}
+  }
+ ],
+ revision:{
+  name:"毕业周",en:"Revision · Graduation week",icon:"🎓",color:"#20b6b0",
+  desc:"四个单元的词句混在一起，来一场综合挑战。",
+  quiz:[
+   {q:"He ______ gives up. He's my hero.",cn:"（Unit 1）他从不言弃。",opts:["never","always","often","ever"],a:0},
+   {q:"Where did you go ______ the holiday?",cn:"（Unit 2）假期你去哪儿了？",opts:["in","during","on","at"],a:1},
+   {q:"In my time, I ______ letters to my friend.",cn:"（Unit 3）我给朋友写信。",opts:["write","wrote","writes","writing"],a:1},
+   {q:"What important ______ do you know about?",cn:"（Unit 4）你知道哪些重要发明？",opts:["inventor","inventions","imagine","machine"],a:1},
+   {q:"Which word means 智慧；才智?",cn:"跨单元找词",opts:["wisdom","wisdom's","wise","wish"],a:0},
+   {q:"Everything is faster now. In the ______ it took days to visit my friend.",cn:"（Unit 3）过去要花好几天。",opts:["past","future","end","field"],a:0},
+   {q:"Which one is a 传统民间的 word?",cn:"哪一个和「传统」有关？",opts:["traditional","quickly","brave","model"],a:0},
+   {q:"I went to Dunhuang and visited the ______.",cn:"（Unit 2）我去了敦煌，参观了？",opts:["Mogao Caves","Mount Fuji","Silk Road","Red Flag Canal"],a:0}
+  ]
+ }
+};
+
+const STAGES=[{k:"match",n:"单词侦探",icon:"🔍",tip:"把英文和中文配对，点一下左边、再点一下右边。记不住没关系，可以随时重来。"},
+ {k:"order",n:"句子修理厂",icon:"🧩",tip:"按顺序点词块，把打乱的句子拼回去；点答案里的词可以撤回来。"},
+ {k:"quiz",n:"闯关选择题",icon:"🎯",tip:"题目都来自课本的常用表达法和单元词汇表，答错不扣星，看懂了再走。"},
+ {k:"spin",n:"开口转盘",icon:"🎡",tip:"转盘抽一个说话任务，两人一组开口说。这里没有标准答案，敢说就点亮星星。"},
+ {k:"create",n:"我的小报",icon:"✏️",tip:"写下你自己的三句话，再勾选自评。写的内容只存在这台电脑上。"}];
+
+/* ============ 状态 ============ */
+const KEY="eng_island_v1";
+let state={stars:0,done:{},notes:{},checks:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object")state=Object.assign(state,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const TOTAL=DATA.units.length*STAGES.length+1;
+let cur={type:"home"};
+let temp={};
+
+/* ============ 工具 ============ */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let _audio=null;
+function speak(w){try{
+ const f=AUDIO[w];
+ if(f){if(_audio){_audio.pause();_audio.currentTime=0;}
+  _audio=new Audio("audio/"+f);_audio.playbackRate=1;
+  _audio.play().catch(()=>ttsFallback(w));return;}
+ ttsFallback(w);}catch(e){ttsFallback(w)}}
+function ttsFallback(w){try{if(!window.speechSynthesis)return;
+ const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.82;
+ speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200);}
+function confetti(){const c=$("celebrate");for(let i=0;i<38;i++){const d=document.createElement("div");d.className="conf";
+ d.style.left=Math.random()*100+"vw";d.style.top="-20px";
+ d.style.background=["#ffc94d","#ff8f4d","#5ac37a","#3d8bff","#8b5cf6","#ff8fb1"][i%6];
+ d.style.animationDuration=(1.5+Math.random()*1.4)+"s";d.style.animationDelay=(Math.random()*.35)+"s";c.appendChild(d);
+ setTimeout(()=>d.remove(),3400);}}
+function win(key){if(state.done[key])return false;state.done[key]=true;state.stars++;save();confetti();toast("⭐ 点亮一颗星！");return true;}
+function setTheme(c){document.documentElement.style.setProperty("--theme",c);
+ document.documentElement.style.setProperty("--theme-soft",hex2soft(c));}
+function hex2soft(h){const n=parseInt(h.slice(1),16);const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+ return `rgb(${Math.min(255,r+205)},${Math.min(255,g+205)},${Math.min(255,b+205)})`;}
+function paint(){ $("stars").textContent=state.stars;$("total").textContent=TOTAL;
+ $("bar").style.width=(state.stars/TOTAL*100)+"%";}
+function stageKey(u,k){return u+"_"+k;}
+function unitDone(u){return STAGES.filter(s=>state.done[stageKey(u,s.k)]).length;}
+
+/* ============ 首页 ============ */
+function home(){cur={type:"home"};setTheme("#3d8bff");paint();
+ let cards=DATA.units.map(u=>{
+  const d=unitDone(u.id),pct=d/STAGES.length*100;
+  return `<button class="unit-card" data-act="unit" data-u="${u.id}">
+   <div class="band" style="background:${u.color}"></div><div class="icon">${u.icon}</div>
+   <h3>${u.name}</h3><div class="en">${u.en}</div>
+   <div class="desc">${u.desc}</div>
+   <div class="foot"><span class="mini-bar"><i style="width:${pct}%;background:${u.color}"></i></span>
+   <span>${d}/${STAGES.length} 关</span><span class="go" style="color:${u.color}">→</span></div></button>`;}).join("");
+ const rv=DATA.revision,rd=state.done["rev_quiz"]?1:0;
+ cards+=`<button class="unit-card" data-act="revision">
+   <div class="band" style="background:${rv.color}"></div><div class="icon">${rv.icon}</div>
+   <h3>毕业周挑战</h3><div class="en">${rv.en}</div><div class="desc">${rv.desc}</div>
+   <div class="foot"><span class="mini-bar"><i style="width:${rd*100}%;background:${rv.color}"></i></span>
+   <span>${rd}/1 关</span><span class="go" style="color:${rv.color}">→</span></div></button>`;
+ const badges=[["开口小达人","累计完成 2 个开口转盘"],["词汇收藏家","累计完成 2 个单词侦探"],["探险家","点亮 10 颗星"]];
+ const bv=[];bv.push(DATA.units.filter(u=>state.done[stageKey(u.id,"spin")]).length>=2);
+ bv.push(DATA.units.filter(u=>state.done[stageKey(u.id,"match")]).length>=2);bv.push(state.stars>=10);
+ $("view").innerHTML=`<div class="hero"><h1>✦ 英语探险岛</h1>
+  <p>四个单元、一座毕业岛，想先去哪儿就去哪儿。每一关都有新玩法：配对、拼句、答题、开口说话、写下自己的句子。
+  <br>不赶进度、不排名次，答错也不扣星——按你的节奏慢慢闯。</p>
+  <div class="tags"><span>📘 人教版 PEP 六年级下册</span><span>🎮 5 种互动玩法</span>
+  <span>⭐ ${TOTAL} 颗星可收集</span><span>🔊 点小喇叭听发音</span></div></div>
+  <div class="section-title"><h2>选择一座岛</h2><span>点任意卡片开始，顺序自己定</span></div>
+  <div class="unit-grid">${cards}</div>
+  <div class="section-title"><h2>成就徽章</h2><span>自动记录在本机</span></div>
+  <div class="badge-row">${badges.map((b,i)=>`<div class="badge ${bv[i]?"on":""}">${bv[i]?"🏅":"🔒"} ${b[0]} · ${b[1]}</div>`).join("")}</div>`;
+}
+
+/* ============ 单元页 ============ */
+function unitPage(uid){const u=DATA.units.find(x=>x.id===uid);if(!u)return home();
+ cur={type:"unit",u:uid};setTheme(u.color);paint();
+ const rows=STAGES.map((s,i)=>{const done=state.done[stageKey(uid,s.k)];
+  return `<button class="unit-card" data-act="stage" data-u="${uid}" data-k="${s.k}" style="border-color:${done?"#bfe9d2":"var(--line)"}">
+   <div class="icon">${s.icon}</div><h3 style="font-size:16px">第 ${i+1} 关 · ${s.n}</h3>
+   <div class="desc">${s.tip}</div>
+   <div class="foot"><span style="color:${done?"var(--good)":"var(--sub)"};font-weight:700">${done?"✅ 已完成 · 1 星":"未完成"}</span>
+   <span class="go" style="color:${u.color}">→</span></div></button>`;}).join("");
+ $("view").innerHTML=`<div class="crumb"><button data-act="home">← 返回地图</button> / ${u.name}</div>
+  <div class="hero" style="background:linear-gradient(120deg,${u.color},#7b6cf6)">
+   <h1>${u.icon} ${u.en}</h1><p><b>${u.question}</b><br>${u.desc}</p>
+   <div class="tags"><span>已点亮 ${unitDone(uid)} / ${STAGES.length} 颗星</span><span>可反复重玩</span></div></div>
+  <div class="section-title"><h2>课本原句跟读</h2><span>Appendix 4 常用表达法 · 点 🔊 听发音并跟读</span></div>
+  <div class="panel" style="margin-top:0">${u.expressions.map(e=>`<div class="expr-row">
+   <span>${esc(e)}</span><button class="speak" data-act="say" data-w="${esc(e)}">🔊 听</button></div>`).join("")}</div>
+  <div class="section-title"><h2>闯关地图</h2><span>任意顺序，随时回头</span></div>
+  <div class="unit-grid">${rows}</div>`;
+}
+
+/* ============ 关卡页框架 ============ */
+function stagePage(uid,k){const u=DATA.units.find(x=>x.id===uid),s=STAGES.find(x=>x.k===k);
+ if(!u||!s)return home();cur={type:"stage",u:uid,k:k};setTheme(u.color);paint();temp={};
+ const idx=STAGES.findIndex(x=>x.k===k);
+ const dots=STAGES.map((x,i)=>`<i class="${state.done[stageKey(uid,x.k)]?"done":""} ${i===idx?"on":""}"></i>`).join("");
+ let body="";
+ if(k==="match")body=matchHTML(u);
+ else if(k==="order")body=orderHTML(u);
+ else if(k==="quiz")body=quizHTML(u.quiz,u.id+"_quiz_content");
+ else if(k==="spin")body=spinHTML(u);
+ else if(k==="create")body=createHTML(u);
+ const prev=idx>0?STAGES[idx-1]:null,next=idx<STAGES.length-1?STAGES[idx+1]:null;
+ $("view").innerHTML=`<div class="crumb"><button data-act="home">← 地图</button> /
+   <button data-act="unit" data-u="${uid}">${u.name}</button> / ${s.n}</div>
+  <div class="stage-head"><div class="stage-num" style="background:${u.color}">${s.icon}</div>
+   <div><h2>第 ${idx+1} 关 · ${s.n}</h2><p>${s.tip}</p></div>
+   <div class="stage-dots">${dots}</div></div>
+  <div class="panel">${body}</div>
+  <div class="foot-nav">
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    ${prev?`<button class="btn ghost" data-act="stage" data-u="${uid}" data-k="${prev.k}">← 上一关</button>`:""}
+    <button class="btn ghost" data-act="unit" data-u="${uid}">🏝 回到单元地图</button></div>
+   ${next?`<button class="btn primary" data-act="stage" data-u="${uid}" data-k="${next.k}">下一关 →</button>`:
+     `<button class="btn primary" data-act="unit" data-u="${uid}">完成本单元 ✓</button>`}</div>`;
+ if(k==="quiz")initQuiz(u.quiz,u.id+"_quiz_content",stageKey(uid,k));
+ if(k==="spin")initSpin(u);
+ if(k==="create")initCreate(u);
+}
+
+/* ============ 关 1：单词侦探 ============ */
+function matchHTML(u){temp.left=shuffle(u.pairs);temp.right=shuffle(u.pairs);temp.sel=null;temp.matched=[];
+ return `<div class="hint">🔍 <b>玩法：</b>点左边一个英文词，再点右边对应的中文。点 <span class="speak">🔊</span> 可以听发音。
+  这一关的词都来自课本 Appendix 2 单元词汇表。</div>
+  <div class="match-grid"><div><p class="col-title">ENGLISH · 英文</p><div class="chips" id="mLeft"></div></div>
+  <div><p class="col-title">中文 · 意思</p><div class="chips" id="mRight"></div></div></div>
+  <div class="feedback" id="mFb"></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+   <span id="mCount" style="font-size:13px;color:var(--sub);font-weight:700"></span>
+   <button class="btn ghost small" data-act="mreset" data-u="${u.id}">🔄 重新洗牌</button></div>`;}
+function drawMatch(u){const L=$("mLeft"),R=$("mRight");if(!L)return;
+ L.innerHTML=temp.left.map((p,i)=>{const en=p[0],done=temp.matched.includes(en);
+  return `<button class="chip ${done?"done":""} ${temp.sel===en?"sel":""}" data-act="mleft" data-w="${esc(en)}">
+   <span>${esc(en)}</span><span><span class="speak" data-act="say" data-w="${esc(en)}">🔊</span></span></button>`;}).join("");
+ R.innerHTML=temp.right.map((p,i)=>{const cn=p[1],done=temp.matched.some(en=>u.pairs.find(x=>x[0]===en)[1]===cn);
+  return `<button class="chip ${done?"done":""}" data-act="mright" data-c="${esc(cn)}"><span>${esc(cn)}</span></button>`;}).join("");
+ $("mCount").textContent=`已配对 ${temp.matched.length} / ${u.pairs.length}`;}
+
+/* ============ 关 2：句子修理厂 ============ */
+function orderHTML(u){temp.oi=0;temp.pool=shuffle(u.order[0].tokens);temp.ans=[];
+ return `<div class="hint">🧩 <b>玩法：</b>按课本句子的顺序，依次点下面打乱的词块；点答案区里的词可以撤回来。
+  全部拼对才能点亮星星，但拼错不会扣任何东西。</div>
+  <p class="sentence-cn" id="oCn"></p>
+  <div class="order-answer" id="oAns"></div>
+  <div class="order-pool" id="oPool"></div>
+  <div class="feedback" id="oFb"></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn primary small" data-act="ocheck">✓ 检查一下</button>
+   <button class="btn ghost small" data-act="oclear">清空重来</button>
+   <span id="oProg" style="font-size:13px;color:var(--sub);font-weight:700;align-self:center"></span></div>`;}
+function drawOrder(u){const o=$("oAns"),p=$("oPool");if(!o)return;
+ const item=u.order[temp.oi];
+ $("oCn").textContent="💡 中文提示："+item.cn;
+ o.innerHTML=temp.ans.length?temp.ans.map((t,i)=>`<button class="tok in-answer" data-act="oback" data-i="${i}">${esc(t)}</button>`).join("")
+   :`<span class="ph">点下面的词块，按顺序放进来……</span>`;
+ p.innerHTML=temp.pool.map((t,i)=>`<button class="tok" data-act="opick" data-i="${i}">${esc(t)}</button>`).join("");
+ $("oProg").textContent=`第 ${temp.oi+1} / ${u.order.length} 句`;}
+
+/* ============ 关 3：选择题 ============ */
+function quizHTML(qs,scope){temp.qs=qs;temp.qi=0;temp.qok=0;temp.qanswered=false;temp.qscope=scope;
+ return `<div class="hint">🎯 <b>玩法：</b>每题选一个答案。答错会告诉你正确说法，<b>不扣星、不锁关</b>；全部答完点亮星星。</div>
+  <div class="q-count" id="qCount"></div><h3 class="q-text" id="qText"></h3><p class="q-cn" id="qCn"></p>
+  <div class="opts" id="qOpts"></div><div class="feedback" id="qFb"></div>
+  <div style="margin-top:16px"><button class="btn primary small" data-act="qnext" id="qNext" disabled>下一题 →</button></div>`;}
+function initQuiz(qs,scope,key){temp.qkey=key;drawQuiz();}
+function drawQuiz(){const q=temp.qs[temp.qi];if(!q)return;
+ $("qCount").textContent=`第 ${temp.qi+1} / ${temp.qs.length} 题`;
+ $("qText").textContent=q.q;$("qCn").textContent=q.cn;
+ $("qOpts").innerHTML=q.opts.map((o,i)=>`<button class="opt" data-act="qopt" data-i="${i}">${esc(o)}<span class="mark"></span></button>`).join("");
+ $("qFb").className="feedback";$("qFb").textContent="";
+ $("qNext").disabled=true;$("qNext").textContent=temp.qi===temp.qs.length-1?"完成闯关 ✓":"下一题 →";
+ temp.qanswered=false;
+ const qtext=temp.qs[temp.qi].q;
+ if(AUDIO[qtext]){
+  const b=document.createElement("button");b.className="speak";b.textContent="🔊 读题";
+  b.dataset.act="say";b.dataset.w=qtext;$("qCn").appendChild(b);}}
+
+/* ============ 关 4：开口转盘 ============ */
+function spinHTML(u){temp.task=null;temp.spinning=false;temp.deg=0;
+ return `<div class="hint">🎡 <b>玩法：</b>转一下转盘抽一个说话任务，和同桌或小组一起开口。
+  这里<b>没有标准答案</b>，说多说少都算数，觉得说过了就点「我们说过了」点亮星星。</div>
+  <div class="wheel-area"><div><div class="wheel-wrap">
+   <div class="wheel spinning" id="wheel" style="--spin:0deg"></div>
+   <div class="wheel-hub" data-act="spin" title="点我转动">SPIN</div></div>
+   <div style="text-align:center;margin-top:12px"><button class="btn primary small" data-act="spin">🎡 转一下</button></div></div>
+   <div class="task-card" id="taskCard"><div class="lab">YOUR TASK · 你的任务</div>
+    <h3>先转一下转盘吧 👉</h3><p>抽到任务后，可以点「换一个」再抽一次，找到你们想聊的那个。</p></div></div>
+  <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn ok small" data-act="spindone" data-u="${u.id}" disabled id="spinDone">✅ 我们说过了</button>
+   <button class="btn ghost small" data-act="spin" id="spinAgain" disabled>🔄 换一个</button></div>`;}
+function initSpin(u){temp.spinUnit=u;}
+function doSpin(){if(temp.spinning)return;const u=temp.spinUnit;temp.spinning=true;
+ temp.deg+=720+Math.floor(Math.random()*6)*60;const w=$("wheel");w.style.setProperty("--spin",temp.deg+"deg");
+ setTimeout(()=>{temp.spinning=false;const t=u.tasks[Math.floor(Math.random()*u.tasks.length)];temp.task=t;
+  $("taskCard").innerHTML=`<div class="lab">YOUR TASK · 你的任务</div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p>`;
+  $("spinDone").disabled=false;$("spinAgain").disabled=false;},1150);}
+
+/* ============ 关 5：我的小报 ============ */
+function createHTML(u){const note=state.notes[u.id]||"";const ck=state.checks[u.id]||{};
+ return `<div class="hint">✏️ <b>玩法：</b>${esc(u.create.tip)} 写完自动存在这台电脑上，下次打开还在。</div>
+  <h3 style="margin:0 0 10px;font-size:17px">${u.create.title}</h3>
+  <textarea id="note" placeholder="写三句话，或者先写关键词、画在纸上也可以……">${esc(note)}</textarea>
+  <div class="check-list">${u.create.checks.map((c,i)=>`<div class="check ${ck[i]?"on":""}" data-act="check" data-u="${u.id}" data-i="${i}">
+   <span class="box">${ck[i]?"✓":""}</span><span>${c}</span></div>`).join("")}</div>
+  <div class="saved">💾 内容只保存在本机浏览器，不会上传。想清空可以全选删掉。</div>
+  <div class="feedback" id="cFb"></div>`;}
+function initCreate(u){temp.createUnit=u;const t=$("note");
+ t.addEventListener("input",()=>{state.notes[u.id]=t.value;save();});}
+
+/* ============ 毕业周综合挑战 ============ */
+function revisionPage(){const rv=DATA.revision;cur={type:"revision"};setTheme(rv.color);paint();
+ $("view").innerHTML=`<div class="crumb"><button data-act="home">← 返回地图</button> / 毕业周</div>
+  <div class="hero" style="background:linear-gradient(120deg,${rv.color},#3d8bff)"><h1>${rv.icon} ${rv.en}</h1>
+   <p>${rv.desc}<br>8 道题，四个单元混着来。答错照样能继续，全答完点亮最后一颗星。</p>
+   <div class="tags"><span>综合挑战 · 8 题</span><span>${state.done["rev_quiz"]?"✅ 已完成":"尚未完成"}</span></div></div>
+  <div class="panel" style="margin-top:18px">${quizHTML(rv.quiz,"rev")}</div>`;
+ initQuiz(rv.quiz,"rev","rev_quiz");temp.qkey="rev_quiz";}
+
+/* ============ 帮助弹窗 ============ */
+function help(){$("modal").innerHTML=`<div class="modal"><div class="box"><h3>💡 怎么用这个课件</h3>
+ <ul><li><b>顺序自己定：</b> four 座单元岛 + 毕业周，点哪座先闯哪座，不设固定路线。</li>
+ <li><b>五种玩法：</b>单词配对、句子拼装、课本原题、开口转盘、我的小报。</li>
+ <li><b>不打分、不排名：</b>答错不扣星、不锁关，可以反复重玩；转盘和写作<b>没有标准答案</b>。</li>
+ <li><b>发音：</b>点 🔊 播放预置的美式发音音频（清晰女声、语速放慢到 145，适合六年级），<b>离线可用</b>，不依赖浏览器朗读；若音频文件缺失才回退到系统朗读。</li>
+ <li><b>进度：</b>星星、勾选和写下的句子自动保存在本机浏览器；换电脑不会同步。</li>
+ <li><b>内容来源：</b>人教版 PEP 六年级下册（新版）Unit 1–4、Revision，以及 Appendix 2 单元词汇表、Appendix 4 常用表达法。</li></ul>
+ <button class="btn primary" data-act="closemodal">知道啦</button></div></div>`;}
+
+/* ============ 事件 ============ */
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-act]");if(!el)return;
+ const a=el.dataset.act,u=DATA.units.find(x=>x.id===el.dataset.u);
+ if(a==="say"){e.stopPropagation();speak(el.dataset.w);return;}
+ switch(a){
+  case "home":home();break;
+  case "help":help();break;
+  case "closemodal":$("modal").innerHTML="";break;
+  case "unit":unitPage(el.dataset.u);break;
+  case "revision":revisionPage();break;
+  case "stage":stagePage(el.dataset.u,el.dataset.k);break;
+  /* match */
+  case "mleft":{if(!cur.u)return;const U=DATA.units.find(x=>x.id===cur.u);
+    if(temp.matched.includes(el.dataset.w))return;temp.sel=el.dataset.w;drawMatch(U);break;}
+  case "mright":{const U=DATA.units.find(x=>x.id===cur.u);if(!temp.sel)return;
+    const cn=el.dataset.cn||el.dataset.c,pair=U.pairs.find(x=>x[0]===temp.sel);
+    if(pair&&pair[1]===cn){temp.matched.push(temp.sel);temp.sel=null;drawMatch(U);
+      const fb=$("mFb");fb.className="feedback good show";fb.textContent="✅ 配对成功！再找下一对。";
+      if(temp.matched.length===U.pairs.length){win(stageKey(U.id,"match"));
+        fb.textContent="🎉 全部配对完成，星星已点亮！可以点「重新洗牌」再玩一次。";}}
+    else{temp.sel=null;drawMatch(U);const fb=$("mFb");fb.className="feedback bad show";
+      fb.textContent="再想想～ 这个词的意思不太一样，点 🔊 听听发音也可以。";}break;}
+  case "mreset":{const U=DATA.units.find(x=>x.id===el.dataset.u);temp.left=shuffle(U.pairs);temp.right=shuffle(U.pairs);
+    temp.sel=null;temp.matched=[];drawMatch(U);$("mFb").className="feedback";break;}
+  /* order */
+  case "opick":{const U=DATA.units.find(x=>x.id===cur.u),i=+el.dataset.i;
+    temp.ans.push(temp.pool[i]);temp.pool.splice(i,1);drawOrder(U);$("oFb").className="feedback";break;}
+  case "oback":{const U=DATA.units.find(x=>x.id===cur.u),i=+el.dataset.i;
+    temp.pool.push(temp.ans[i]);temp.ans.splice(i,1);drawOrder(U);break;}
+  case "oclear":{const U=DATA.units.find(x=>x.id===cur.u);temp.pool=shuffle(U.order[temp.oi].tokens);
+    temp.ans=[];drawOrder(U);$("oFb").className="feedback";break;}
+  case "ocheck":{const U=DATA.units.find(x=>x.id===cur.u),item=U.order[temp.oi],fb=$("oFb");
+    if(temp.ans.join(" ")===item.tokens.join(" ")){
+      fb.className="feedback good show";
+      if(temp.oi<U.order.length-1){fb.textContent=`✅ 拼对了！还有 ${U.order.length-temp.oi-1} 句，点「下一句」继续。`;
+        fb.innerHTML+=` <button class="btn primary small" data-act="onext">下一句 →</button>`;}
+      else{win(stageKey(U.id,"order"));fb.textContent="🎉 全部句子拼好了，星星已点亮！";}}
+    else{fb.className="feedback bad show";fb.textContent="顺序还差一点点，点答案里的词可以撤回来，再试试～";}break;}
+  case "onext":{const U=DATA.units.find(x=>x.id===cur.u);temp.oi++;temp.pool=shuffle(U.order[temp.oi].tokens);
+    temp.ans=[];drawOrder(U);$("oFb").className="feedback";break;}
+  /* quiz */
+  case "qopt":{if(temp.qanswered)return;const q=temp.qs[temp.qi],i=+el.dataset.i;temp.qanswered=true;
+    const opts=$("qOpts").children,fb=$("qFb");
+    opts[q.a].classList.add("right");opts[q.a].querySelector(".mark").textContent="✓";
+    if(i===q.a){temp.qok++;fb.className="feedback good show";fb.textContent="✅ 答对了！";}
+    else{opts[i].classList.add("wrong");opts[i].querySelector(".mark").textContent="✗";
+      fb.className="feedback bad show";fb.textContent=`正确答案是 ${q.opts[q.a]}。看懂了就继续，不扣星。`;}
+    $("qNext").disabled=false;break;}
+  case "qnext":{if(temp.qi<temp.qs.length-1){temp.qi++;drawQuiz();}
+    else{win(temp.qkey);const fb=$("qFb");fb.className="feedback good show";
+      fb.textContent=`🎉 全部 ${temp.qs.length} 题完成（答对 ${temp.qok} 题），星星已点亮！`;
+      const n=$("qNext");n.disabled=true;n.textContent="已完成 ✓";}
+    break;}
+  /* spin */
+  case "spin":doSpin();break;
+  case "spindone":{const U=DATA.units.find(x=>x.id===el.dataset.u);win(stageKey(U.id,"spin"));
+    $("taskCard").insertAdjacentHTML("beforeend",
+      `<p style="margin-top:12px;color:#1d8b58;font-weight:700">⭐ 敢开口就已经很棒，星星点亮啦！想再抽一个也可以。</p>`);break;}
+  /* create */
+  case "check":{const U=DATA.units.find(x=>x.id===el.dataset.u),i=+el.dataset.i;
+    if(!state.checks[U.id])state.checks[U.id]={};state.checks[U.id][i]=!state.checks[U.id][i];save();
+    el.classList.toggle("on",state.checks[U.id][i]);el.querySelector(".box").textContent=state.checks[U.id][i]?"✓":"";
+    const ck=state.checks[U.id],all=U.create.checks.every((_,j)=>ck[j]),fb=$("cFb");
+    if(all&&(state.notes[U.id]||"").trim()){win(stageKey(U.id,"create"));
+      fb.className="feedback good show";fb.textContent="🎉 写下自己的想法、也完成了自评，星星点亮！";}
+    else if(all){fb.className="feedback show";fb.className="feedback bad show";
+      fb.textContent="自评勾完了，再在框里写几句自己的想法吧（关键词也算）。";}
+    else{fb.className="feedback";}
+    break;}
+ }
+ // 关卡初始化
+ if(a==="stage"){
+  const U=DATA.units.find(x=>x.id===el.dataset.u),k=el.dataset.k;
+  if(k==="match")drawMatch(U);
+  if(k==="order")drawOrder(U);
+ }
+});
+document.addEventListener("click",e=>{if(e.target.classList.contains("modal"))$("modal").innerHTML="";});
+
+home();
+</script>
+</body>
+</html>

@@ -97,6 +97,35 @@ const siteData = {
       titleEn: 'Interactive',
       items: [
         {
+          index: '叁',
+          seal: '語',
+          name: '英语探险岛 · 六下互动课件',
+          desc: '给六年级做的英语闯关页：单词配对、句子拼装、课本原句跟读、开口转盘、我的小报，21 颗星可收集。',
+          bgImage: 'art-landscape.jpg',
+          url: 'english-6b/',
+          meta: [
+            { text: '可交互', status: true },
+            { text: '人教版 PEP 六下 · 107 段标准发音', status: false }
+          ],
+          detail: `
+            <p>一份<strong>可以直接在课堂上用</strong>的互动课件，内容取自人教版 PEP 六年级下册（新版）Unit 1–4、Graduation week，词汇与句型分别对照 Appendix 2 单元词汇表和 Appendix 4 常用表达法。</p>
+            <h4>五种玩法</h4>
+            <ul>
+              <li><strong>单词侦探</strong>：英文与中文配对；</li>
+              <li><strong>句子修理厂</strong>：把课本原句打乱的词块拼回去；</li>
+              <li><strong>闯关选择题</strong>：课本句型与词汇，答错不扣星；</li>
+              <li><strong>开口转盘</strong>：随机抽说话任务，两人一组开口，没有标准答案；</li>
+              <li><strong>我的小报</strong>：写下自己的三句话并自评，进度存在本机。</li>
+            </ul>
+            <h4>不赶进度</h4>
+            <p>四座单元岛加毕业周挑战可任意顺序进入，不打分、不排名、可反复重玩；难度从认词、造句、答题到自由表达逐层递进。</p>
+            <h4>发音</h4>
+            <p>全部单词、课本原句与题目都配了预生成的美式语音（语速放慢到 145），<strong>离线也能播放</strong>，不依赖浏览器朗读。课本原句跟读区点一下小喇叭即可听。</p>
+            <h4>直接打开</h4>
+            <p><a href="english-6b/" target="_blank" rel="noopener">进入英语探险岛 ↗</a></p>
+          `
+        },
+        {
           index: '壹',
           seal: '燈',
           name: '灯塔 · 风暴',

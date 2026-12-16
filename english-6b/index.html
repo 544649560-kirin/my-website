@@ -157,6 +157,41 @@ textarea:focus{border-color:var(--theme);background:#fff}
   border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6}
 .expr-row:last-child{border-bottom:none}
 .expr-row .speak{flex:none;margin-left:0}
+/* ===== 全册词句宝库 ===== */
+.bank-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.bank-tab{border:1.5px solid var(--line);background:#fbfcff;border-radius:99px;padding:9px 18px;font-size:13.5px;font-weight:700}
+.bank-tab.on{background:var(--theme);border-color:var(--theme);color:#fff}
+.search{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 15px;font-size:14px;
+  font-family:inherit;outline:none;background:#fbfcff;margin-bottom:10px}
+.search:focus{border-color:var(--theme);background:#fff}
+.bank-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.bank-filter button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;
+  font-size:12.5px;color:var(--sub);font-weight:650}
+.bank-filter button.on{background:var(--theme-soft);border-color:var(--theme);color:#26599f}
+.bank-count{font-size:12.5px;color:var(--sub);margin-bottom:12px;font-weight:650}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.vitem{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fbfcff;
+  display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.vitem .w{font-size:15px;font-weight:750}
+.vitem .cn{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.5}
+.vitem .pg{font-size:11px;color:#a9b5c9;margin-top:4px}
+.vitem .speak{flex:none;margin:0}
+.slist{display:flex;flex-direction:column;gap:11px}
+.sitem{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfcff}
+.sitem .en{font-size:15.5px;font-weight:700;line-height:1.7}
+.sitem .cn{font-size:13px;color:var(--sub);margin-top:5px;line-height:1.6}
+.sitem .tagline{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.tag{font-size:11.5px;background:var(--theme-soft);color:#26599f;border-radius:99px;padding:3px 10px;font-weight:700}
+.dlg{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fbfcff;margin-bottom:14px}
+.dlg h4{margin:0 0 12px;font-size:15px}
+.dline{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+.dwho{flex:none;min-width:86px;font-size:12px;font-weight:750;color:var(--theme)}
+.dtxt{font-size:14px;line-height:1.7;flex:1}
+.gcard{border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:#fbfcff;margin-bottom:11px}
+.gcard h4{margin:0 0 7px;font-size:15.5px}
+.gcard p{margin:0 0 8px;font-size:13px;color:var(--sub);line-height:1.7}
+.gkeys{display:flex;gap:7px;flex-wrap:wrap}
+.gkeys span{font-size:12px;background:#f1f5fc;border-radius:8px;padding:5px 10px;color:#43567a;font-weight:650}
 .saved{margin-top:14px;font-size:12.5px;color:var(--sub);line-height:1.8}
 .foot-nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
 .celebrate{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
@@ -195,7 +230,8 @@ textarea:focus{border-color:var(--theme);background:#fff}
 <div id="modal"></div>
 
 <script>
-const AUDIO={"language":"w001.mp3","Japanese":"w002.mp3","joke":"w003.mp3","hero":"w004.mp3","brave":"w005.mp3","lead":"w006.mp3","respect":"w007.mp3","sushi":"w008.mp3","university":"w009.mp3","camp":"w010.mp3","France":"w011.mp3","Mount Fuji":"w012.mp3","We played games and shared jokes We laughed a lot":"w013.mp3","He never gives up He's my hero":"w014.mp3","My uncle is a firefighter He saves people and he's very brave":"w015.mp3","Ivan's first language is Russian, and Akiko's is ______.":"w016.mp3","He ______ gives up. He's my hero.":"w017.mp3","Which word means 英雄?":"w018.mp3","My uncle is a firefighter. He saves people and he's very ______.":"w019.mp3","We speak different ______.":"w020.mp3","How can we connect through cultures?":"w021.mp3","Ivan's first language is Russian, and Akiko's is Japanese.":"w022.mp3","We played games and shared jokes. We laughed a lot.":"w023.mp3","He never gives up. He's my hero.":"w024.mp3","He often helps people in need.":"w025.mp3","My uncle is a firefighter. He saves people and he's very brave.":"w026.mp3","during":"w027.mp3","treasure":"w028.mp3","traditional":"w029.mp3","folk":"w030.mp3","take part in":"w031.mp3","event":"w032.mp3","wise":"w033.mp3","wisdom":"w034.mp3","friendship":"w035.mp3","hope":"w036.mp3","Silk Road":"w037.mp3","Mogao Caves":"w038.mp3","Where did you go during the holiday":"w039.mp3","I went to Dunhuang and visited the Mogao Caves":"w040.mp3","Dunhuang was an important stop on the Silk Road":"w041.mp3","Where ______ you go during the holiday?":"w042.mp3","I ______ to Dunhuang and visited the Mogao Caves.":"w043.mp3","Boys and girls, what stories did you ______ last month?":"w044.mp3","I read some stories ______ Zhuge Liang's life.":"w045.mp3","treasure 的意思是？":"w046.mp3","What stories did you read last month?":"w047.mp3","Where did you go during the holiday?":"w048.mp3","I went to Dunhuang and visited the Mogao Caves.":"w049.mp3","Dunhuang was an important stop on the Silk Road.":"w050.mp3","Boys and girls, what stories did you read last month?":"w051.mp3","I read some stories about Zhuge Liang's life.":"w052.mp3","metre":"w053.mp3","kilogramme":"w054.mp3","letter":"w055.mp3","arrive":"w056.mp3","past":"w057.mp3","chat":"w058.mp3","news":"w059.mp3","message":"w060.mp3","quickly":"w061.mp3","future":"w062.mp3","pigeon":"w063.mp3","telephone":"w064.mp3","In my time I wrote letters to my friend in Sichuan They took two weeks to arrive":"w065.mp3","In the past it took days to visit my friend but now I can take a fast train":"w066.mp3","It was difficult for me but Zhang Peng helped me a lot I'm better at maths now":"w067.mp3","In my time, I ______ letters to my friend in Sichuan.":"w068.mp3","They took two weeks to ______!":"w069.mp3","In the ______ it took days to visit my friend, but now I can take a fast train.":"w070.mp3","I'm ______ too.":"w071.mp3","It was difficult for me, but Zhang Peng helped me a lot. I'm ______ at maths now.":"w072.mp3","How is everything faster now?":"w073.mp3","I'm stronger too.":"w074.mp3","It was difficult for me, but Zhang Peng helped me a lot. I'm better at maths now.":"w075.mp3","In my time, I wrote letters to my friend in Sichuan. They took two weeks to arrive!":"w076.mp3","Everything is faster now. In the past it took days to visit my friend, but now I can take a fast train.":"w077.mp3","invention":"w078.mp3","bulb":"w079.mp3","imagine":"w080.mp3","candle":"w081.mp3","invent":"w082.mp3","inventor":"w083.mp3","machine":"w084.mp3","compass":"w085.mp3","gunpowder":"w086.mp3","firework":"w087.mp3","print":"w088.mp3","model":"w089.mp3","imagination":"w090.mp3","airplane":"w091.mp3","dream":"w092.mp3","flight":"w093.mp3","What important inventions do you know about":"w094.mp3","The compass is an important invention":"w095.mp3","What important ______ do you know about?":"w096.mp3","Which word means 发明家?":"w097.mp3","imagination 的意思是？":"w098.mp3","Which one is NOT in Unit 4 words?":"w099.mp3","Which pair is from Unit 4 words?":"w100.mp3","What important inventions do you know about?":"w101.mp3","Where did you go ______ the holiday?":"w102.mp3","In my time, I ______ letters to my friend.":"w103.mp3","Which word means 智慧；才智?":"w104.mp3","Everything is faster now. In the ______ it took days to visit my friend.":"w105.mp3","Which one is a 传统民间的 word?":"w106.mp3","I went to Dunhuang and visited the ______.":"w107.mp3"};
+const AUDIO={"language":"w001.mp3","Japanese":"w002.mp3","joke":"w003.mp3","hero":"w004.mp3","brave":"w005.mp3","lead":"w006.mp3","respect":"w007.mp3","sushi":"w008.mp3","university":"w009.mp3","camp":"w010.mp3","France":"w011.mp3","Mount Fuji":"w012.mp3","We played games and shared jokes We laughed a lot":"w013.mp3","He never gives up He's my hero":"w014.mp3","My uncle is a firefighter He saves people and he's very brave":"w015.mp3","Ivan's first language is Russian, and Akiko's is ______.":"w016.mp3","He ______ gives up. He's my hero.":"w017.mp3","Which word means 英雄?":"w018.mp3","My uncle is a firefighter. He saves people and he's very ______.":"w019.mp3","We speak different ______.":"w020.mp3","How can we connect through cultures?":"w021.mp3","Ivan's first language is Russian, and Akiko's is Japanese.":"w022.mp3","We played games and shared jokes. We laughed a lot.":"w023.mp3","He never gives up. He's my hero.":"w024.mp3","He often helps people in need.":"w025.mp3","My uncle is a firefighter. He saves people and he's very brave.":"w026.mp3","during":"w027.mp3","treasure":"w028.mp3","traditional":"w029.mp3","folk":"w030.mp3","take part in":"w031.mp3","event":"w032.mp3","wise":"w033.mp3","wisdom":"w034.mp3","friendship":"w035.mp3","hope":"w036.mp3","Silk Road":"w037.mp3","Mogao Caves":"w038.mp3","Where did you go during the holiday":"w039.mp3","I went to Dunhuang and visited the Mogao Caves":"w040.mp3","Dunhuang was an important stop on the Silk Road":"w041.mp3","Where ______ you go during the holiday?":"w042.mp3","I ______ to Dunhuang and visited the Mogao Caves.":"w043.mp3","Boys and girls, what stories did you ______ last month?":"w044.mp3","I read some stories ______ Zhuge Liang's life.":"w045.mp3","treasure 的意思是？":"w046.mp3","What stories did you read last month?":"w047.mp3","Where did you go during the holiday?":"w048.mp3","I went to Dunhuang and visited the Mogao Caves.":"w049.mp3","Dunhuang was an important stop on the Silk Road.":"w050.mp3","Boys and girls, what stories did you read last month?":"w051.mp3","I read some stories about Zhuge Liang's life.":"w052.mp3","metre":"w053.mp3","kilogramme":"w054.mp3","letter":"w055.mp3","arrive":"w056.mp3","past":"w057.mp3","chat":"w058.mp3","news":"w059.mp3","message":"w060.mp3","quickly":"w061.mp3","future":"w062.mp3","pigeon":"w063.mp3","telephone":"w064.mp3","In my time I wrote letters to my friend in Sichuan They took two weeks to arrive":"w065.mp3","In the past it took days to visit my friend but now I can take a fast train":"w066.mp3","It was difficult for me but Zhang Peng helped me a lot I'm better at maths now":"w067.mp3","In my time, I ______ letters to my friend in Sichuan.":"w068.mp3","They took two weeks to ______!":"w069.mp3","In the ______ it took days to visit my friend, but now I can take a fast train.":"w070.mp3","I'm ______ too.":"w071.mp3","It was difficult for me, but Zhang Peng helped me a lot. I'm ______ at maths now.":"w072.mp3","How is everything faster now?":"w073.mp3","I'm stronger too.":"w074.mp3","It was difficult for me, but Zhang Peng helped me a lot. I'm better at maths now.":"w075.mp3","In my time, I wrote letters to my friend in Sichuan. They took two weeks to arrive!":"w076.mp3","Everything is faster now. In the past it took days to visit my friend, but now I can take a fast train.":"w077.mp3","invention":"w078.mp3","bulb":"w079.mp3","imagine":"w080.mp3","candle":"w081.mp3","invent":"w082.mp3","inventor":"w083.mp3","machine":"w084.mp3","compass":"w085.mp3","gunpowder":"w086.mp3","firework":"w087.mp3","print":"w088.mp3","model":"w089.mp3","imagination":"w090.mp3","airplane":"w091.mp3","dream":"w092.mp3","flight":"w093.mp3","What important inventions do you know about":"w094.mp3","The compass is an important invention":"w095.mp3","What important ______ do you know about?":"w096.mp3","Which word means 发明家?":"w097.mp3","imagination 的意思是？":"w098.mp3","Which one is NOT in Unit 4 words?":"w099.mp3","Which pair is from Unit 4 words?":"w100.mp3","What important inventions do you know about?":"w101.mp3","Where did you go ______ the holiday?":"w102.mp3","In my time, I ______ letters to my friend.":"w103.mp3","Which word means 智慧；才智?":"w104.mp3","Everything is faster now. In the ______ it took days to visit my friend.":"w105.mp3","Which one is a 传统民间的 word?":"w106.mp3","I went to Dunhuang and visited the ______.":"w107.mp3","Russia":"w108.mp3","Japan":"w109.mp3","Russian":"w110.mp3","Monkey King":"w111.mp3","Spider-Man":"w112.mp3","Italian":"w113.mp3","William Shakespeare":"w114.mp3","French":"w115.mp3","Isaac Newton":"w116.mp3","anyone":"w117.mp3","never":"w118.mp3","thinker":"w119.mp3","pizza":"w120.mp3","character":"w121.mp3","bow":"w122.mp3","good (better)":"w123.mp3","record":"w124.mp3","age":"w125.mp3","die":"w126.mp3","son":"w127.mp3","field":"w128.mp3","build":"w129.mp3","simple":"w130.mp3","tool":"w131.mp3","Charlotte's Web":"w132.mp3","Emperor of Heaven":"w133.mp3","Red Flag Canal":"w134.mp3","write (wrote)":"w135.mp3","second":"w136.mp3","ride (rode)":"w137.mp3","communicate":"w138.mp3","communication":"w139.mp3","soldier":"w140.mp3","smoke":"w141.mp3","Roman":"w142.mp3","radio":"w143.mp3","easily":"w144.mp3","Egypt":"w145.mp3","without":"w146.mp3","goal":"w147.mp3","wood":"w148.mp3","interest":"w149.mp3","balloon":"w150.mp3","cloth":"w151.mp3","end":"w152.mp3","Montgolfier brothers":"w153.mp3","Wright brothers":"w154.mp3","The bulb. I can't imagine the world without it.":"w155.mp3","Sure! I think you should set goals and make plans first.":"w156.mp3","Miss White, we need to make a model plane. Can you give us some advice?":"w157.mp3","There were many children from different countries at your camp.":"w158.mp3","Did you make any new friends? Yes, I did. I made two new friends.":"w159.mp3","Did you talk with each other in English?":"w160.mp3","We also talked in Chinese sometimes.":"w161.mp3","What did you do together?":"w162.mp3","Smiling is a world language!":"w163.mp3","What languages did the children speak?":"w164.mp3","Where are your new friends from?":"w165.mp3","I'm Ivan. I'm from Russia. My winter camp in China was great.":"w166.mp3","He speaks Russian. She speaks Japanese.":"w167.mp3","Where is Ivan from? Ivan is from Russia.":"w168.mp3","The first performer is from ... He/She speaks ... He/She will ...":"w169.mp3","Why are traditions important?":"w170.mp3","How do we learn about before?":"w171.mp3","What's different between the past and the present?":"w172.mp3","Think of how you are different from one year ago.":"w173.mp3","I will be taller and stronger.":"w174.mp3","How do inventions change our lives?":"w175.mp3","Which do you think is the most important one?":"w176.mp3","Do you want to be an inventor? What do you want to invent?":"w177.mp3","You're going to middle school soon.":"w178.mp3","What are you going to do next week?":"w179.mp3","On Monday, we're going to make a record of our changes in primary school.":"w180.mp3","We're going to make our class yearbook.":"w181.mp3","We all must say goodbye.":"w182.mp3","On Friday it's time for the farewell party.":"w183.mp3","There were many children from different countries at your camp. Did you make any new friends?":"w184.mp3","Yes, I did. I made two new friends. Ivan is from Russia and Akiko is from Japan.":"w185.mp3","That's nice. Did you talk with each other in English?":"w186.mp3","Yes. Ivan's first language is Russian, and Akiko's is Japanese. We also talked in Chinese sometimes.":"w187.mp3","That's interesting. What did you do together?":"w188.mp3","Great! Smiling is a world language!":"w189.mp3","Where is Ivan from?":"w190.mp3","Ivan is from Russia. He speaks Russian.":"w191.mp3","Ivan is from Russia. Akiko is from Japan.":"w192.mp3","Dario is from Italy. Alice is from France.":"w193.mp3","He speaks Italian. She speaks French.":"w194.mp3","Hi, everyone. You're going to middle school soon. Next week is your graduation week. Are you excited?":"w195.mp3","Yes, we are.":"w196.mp3","Great! What about Tuesday?":"w197.mp3","That sounds fun!":"w198.mp3","On Wednesday, we're going to ...":"w199.mp3"};
+const BANK={"vocab":[{"w":"camp","cn":"营地","u":1,"p":4},{"w":"Russia","cn":"俄罗斯","u":1,"p":4},{"w":"language","cn":"语言","u":1,"p":4},{"w":"Japan","cn":"日本","u":1,"p":4},{"w":"Russian","cn":"俄语；俄罗斯的；俄罗斯人","u":1,"p":4},{"w":"France","cn":"法国","u":1,"p":5},{"w":"Japanese","cn":"日语；日本的；日本人","u":1,"p":4},{"w":"Monkey King","cn":"孙悟空；美猴王","u":1,"p":6},{"w":"joke","cn":"笑话；玩笑","u":1,"p":4},{"w":"Spider-Man","cn":"蜘蛛侠","u":1,"p":6},{"w":"Italian","cn":"意大利语；意大利的；意大利人","u":1,"p":5},{"w":"Mount Fuji","cn":"富士山","u":1,"p":8},{"w":"William Shakespeare","cn":"威廉·莎士比亚","u":1,"p":8},{"w":"French","cn":"法语；法国的；法国人","u":1,"p":5},{"w":"hero","cn":"英雄","u":1,"p":6},{"w":"Isaac Newton","cn":"艾萨克·牛顿","u":1,"p":8},{"w":"anyone","cn":"任何人","u":1,"p":6},{"w":"never","cn":"从不","u":1,"p":6},{"w":"brave","cn":"勇敢的；无畏的","u":1,"p":6},{"w":"lead","cn":"引路；引领","u":1,"p":7},{"w":"thinker","cn":"思想家","u":1,"p":8},{"w":"pizza","cn":"比萨饼；意大利饼","u":1,"p":8},{"w":"character","cn":"文字；字母；符号","u":1,"p":8},{"w":"bow","cn":"鞠躬；点头","u":1,"p":8},{"w":"respect","cn":"尊敬；敬意；尊重","u":1,"p":8},{"w":"sushi","cn":"寿司","u":1,"p":8},{"w":"university","cn":"（综合性）大学；高等学府","u":1,"p":8},{"w":"good (better)","cn":"好（比较级 better）","u":1,"p":8},{"w":"during","cn":"在……期间","u":2,"p":16},{"w":"treasure","cn":"珍宝；财富","u":2,"p":16},{"w":"traditional","cn":"传统的","u":2,"p":17},{"w":"folk","cn":"传统民间的；民俗的","u":2,"p":17},{"w":"take part in","cn":"参与","u":2,"p":17},{"w":"event","cn":"重要事情；大事","u":2,"p":17},{"w":"wise","cn":"充满智慧的；英明的","u":2,"p":18},{"w":"wisdom","cn":"智慧；才智","u":2,"p":18},{"w":"friendship","cn":"友谊；友情","u":2,"p":18},{"w":"hope","cn":"希望","u":2,"p":18},{"w":"record","cn":"记录；记载","u":2,"p":19},{"w":"age","cn":"年龄","u":2,"p":20},{"w":"die","cn":"死；死亡","u":2,"p":20},{"w":"son","cn":"儿子","u":2,"p":20},{"w":"field","cn":"田；地","u":2,"p":20},{"w":"build","cn":"建造","u":2,"p":20},{"w":"simple","cn":"简单的；易做的","u":2,"p":20},{"w":"tool","cn":"工具；用具","u":2,"p":20},{"w":"Mogao Caves","cn":"莫高窟","u":2,"p":16},{"w":"Silk Road","cn":"丝绸之路","u":2,"p":16},{"w":"Charlotte's Web","cn":"《夏洛的网》","u":2,"p":18},{"w":"Emperor of Heaven","cn":"天帝","u":2,"p":20},{"w":"Red Flag Canal","cn":"红旗渠","u":2,"p":20},{"w":"metre","cn":"米；公尺","u":3,"p":29},{"w":"kilogramme","cn":"（=kg）公斤；千克","u":3,"p":29},{"w":"write (wrote)","cn":"写字；写作（过去式 wrote）","u":3,"p":30},{"w":"letter","cn":"信；函","u":3,"p":30},{"w":"arrive","cn":"到达；抵达","u":3,"p":30},{"w":"second","cn":"秒（时间单位）；第二","u":3,"p":30},{"w":"past","cn":"过去的；昔日","u":3,"p":30},{"w":"chat","cn":"闲聊；闲谈","u":3,"p":30},{"w":"news","cn":"消息；新闻","u":3,"p":31},{"w":"ride (rode)","cn":"骑；驾驶（过去式 rode）","u":3,"p":31},{"w":"communicate","cn":"与（某人）交流；沟通","u":3,"p":32},{"w":"communication","cn":"通信；交流；传递","u":3,"p":32},{"w":"soldier","cn":"军人；（尤指）士兵","u":3,"p":32},{"w":"smoke","cn":"烟","u":3,"p":32},{"w":"message","cn":"消息；（手机）短信息；电邮信息","u":3,"p":32},{"w":"Roman","cn":"古罗马人；古罗马","u":3,"p":32},{"w":"pigeon","cn":"鸽子","u":3,"p":32},{"w":"quickly","cn":"迅速地；很快地","u":3,"p":32},{"w":"radio","cn":"收音机；无线电通信","u":3,"p":32},{"w":"telephone","cn":"电话","u":3,"p":32},{"w":"easily","cn":"容易地；轻易地","u":3,"p":32},{"w":"future","cn":"将来；未来","u":3,"p":32},{"w":"Egypt","cn":"埃及","u":3,"p":32},{"w":"invention","cn":"发明；创造","u":4,"p":40},{"w":"bulb","cn":"电灯泡","u":4,"p":40},{"w":"imagine","cn":"想象；设想","u":4,"p":40},{"w":"without","cn":"没有；缺乏","u":4,"p":40},{"w":"candle","cn":"蜡烛","u":4,"p":40},{"w":"invent","cn":"发明；创造","u":4,"p":40},{"w":"inventor","cn":"发明者；发明家","u":4,"p":40},{"w":"machine","cn":"机器","u":4,"p":40},{"w":"compass","cn":"罗盘；指南针","u":4,"p":41},{"w":"gunpowder","cn":"火药","u":4,"p":41},{"w":"firework","cn":"烟火；烟花","u":4,"p":41},{"w":"print","cn":"在纸上印；打印","u":4,"p":41},{"w":"model","cn":"（依照实物按比例制造）模型","u":4,"p":42},{"w":"goal","cn":"目标；目的","u":4,"p":42},{"w":"imagination","cn":"想象力；想象","u":4,"p":43},{"w":"airplane","cn":"飞机","u":4,"p":44},{"w":"dream","cn":"梦想；理想；梦","u":4,"p":44},{"w":"wood","cn":"木；木头","u":4,"p":44},{"w":"interest","cn":"兴趣；关注","u":4,"p":44},{"w":"balloon","cn":"气球","u":4,"p":44},{"w":"cloth","cn":"织物；布料","u":4,"p":44},{"w":"flight","cn":"飞行；飞机；空中航行","u":4,"p":44},{"w":"end","cn":"终止；结尾","u":4,"p":44},{"w":"Montgolfier brothers","cn":"蒙哥尔费兄弟","u":4,"p":44},{"w":"Wright brothers","cn":"莱特兄弟","u":4,"p":44}],"sentences":[{"en":"Ivan's first language is Russian, and Akiko's is Japanese.","cn":"伊万母语是俄语，秋子母语是日语。","tag":"一般现在时 · 名词性物主","u":1},{"en":"We played games and shared jokes. We laughed a lot.","cn":"我们做游戏、讲笑话，一起开怀大笑。","tag":"一般过去时 · 并列动作","u":1},{"en":"He never gives up. He's my hero.","cn":"他从不言弃，他是我心目中的英雄。","tag":"一般现在时 · 频率副词","u":1},{"en":"He often helps people in need.","cn":"他经常帮助需要帮助的人。","tag":"一般现在时 · 频率副词","u":1},{"en":"My uncle is a firefighter. He saves people and he's very brave.","cn":"我叔叔是消防员，他救人而且非常勇敢。","tag":"一般现在时 · 并列句","u":1},{"en":"Where did you go during the holiday?","cn":"假期你去哪儿了？","tag":"一般过去时 · 特殊疑问句","u":2},{"en":"I went to Dunhuang and visited the Mogao Caves.","cn":"我去了敦煌，参观了莫高窟。","tag":"一般过去时 · 不规则动词","u":2},{"en":"Dunhuang was an important stop on the Silk Road.","cn":"敦煌是丝绸之路的重要一站。","tag":"一般过去时 · be 动词","u":2},{"en":"Boys and girls, what stories did you read last month?","cn":"孩子们，上个月你们读了哪些故事？","tag":"一般过去时 · 特殊疑问句","u":2},{"en":"I read some stories about Zhuge Liang's life.","cn":"我读了诸葛亮的故事。","tag":"一般过去时 · 介词搭配","u":2},{"en":"I'm stronger too.","cn":"我也更强壮了。","tag":"比较级","u":3},{"en":"It was difficult for me, but Zhang Peng helped me a lot. I'm better at maths now.","cn":"数学对我来说很难，但张鹏帮了我很多，我现在数学好多了。","tag":"比较级 · 转折并列句","u":3},{"en":"In my time, I wrote letters to my friend in Sichuan. They took two weeks to arrive!","cn":"在我那个年代，我给四川的朋友写信，要两个星期才到！","tag":"一般过去时 · 不规则动词","u":3},{"en":"Everything is faster now. In the past it took days to visit my friend, but now I can take a fast train.","cn":"现在什么都快了。过去拜访朋友要花好几天，现在可以坐高铁。","tag":"比较级 · 今昔对比","u":3},{"en":"What important inventions do you know about?","cn":"你们知道哪些重要的发明？","tag":"一般现在时 · 特殊疑问句","u":4},{"en":"The bulb. I can't imagine the world without it.","cn":"电灯泡。我无法想象没有它的世界。","tag":"情态动词 · 介词搭配","u":4},{"en":"Sure! I think you should set goals and make plans first.","cn":"当然！我认为你们应该先确定目标、制订计划。","tag":"情态动词 should · 建议","u":4},{"en":"Miss White, we need to make a model plane. Can you give us some advice?","cn":"怀特老师，我们需要做一个飞机模型，您能给我们一些建议吗？","tag":"need to · 请求建议","u":4},{"en":"There were many children from different countries at your camp.","cn":"你们营地有许多来自不同国家的孩子。","tag":"There be · 一般过去时","u":1},{"en":"Did you make any new friends? Yes, I did. I made two new friends.","cn":"你交到新朋友了吗？是的，我交了两个新朋友。","tag":"一般过去时 · 一般疑问句","u":1},{"en":"Did you talk with each other in English?","cn":"你们用英语互相交谈了吗？","tag":"一般过去时 · 一般疑问句","u":1},{"en":"We also talked in Chinese sometimes.","cn":"我们有时也用中文聊天。","tag":"一般过去时 · 频率副词","u":1},{"en":"What did you do together?","cn":"你们一起做了什么？","tag":"一般过去时 · 特殊疑问句","u":1},{"en":"Smiling is a world language!","cn":"微笑是世界通用的语言！","tag":"动名词作主语","u":1},{"en":"What languages did the children speak?","cn":"孩子们说了哪些语言？","tag":"一般过去时 · 特殊疑问句","u":1},{"en":"Where are your new friends from?","cn":"你的新朋友来自哪里？","tag":"一般现在时 · 特殊疑问句","u":1},{"en":"I'm Ivan. I'm from Russia. My winter camp in China was great.","cn":"我是伊万，来自俄罗斯，我在中国的冬令营棒极了。","tag":"一般现在时 + 一般过去时","u":1},{"en":"He speaks Russian. She speaks Japanese.","cn":"他说俄语，她说日语。","tag":"一般现在时 · 第三人称单数","u":1},{"en":"Where is Ivan from? Ivan is from Russia.","cn":"伊万来自哪里？他来自俄罗斯。","tag":"一般现在时 · 特殊疑问句","u":1},{"en":"The first performer is from ... He/She speaks ... He/She will ...","cn":"第一位表演者来自……他/她说……他/她将……","tag":"一般将来时 will","u":1},{"en":"Why are traditions important?","cn":"为什么传统很重要？","tag":"一般现在时 · 特殊疑问句","u":2},{"en":"How do we learn about before?","cn":"我们怎样了解过去？","tag":"一般现在时 · 特殊疑问句","u":2},{"en":"What's different between the past and the present?","cn":"过去和现在有什么不同？","tag":"一般现在时 · 比较","u":3},{"en":"Think of how you are different from one year ago.","cn":"想想你和一年前有什么不同。","tag":"比较级 · 宾语从句","u":3},{"en":"I will be taller and stronger.","cn":"我会更高、更强壮。","tag":"一般将来时 · 比较级","u":3},{"en":"How do inventions change our lives?","cn":"发明怎样改变我们的生活？","tag":"一般现在时 · 特殊疑问句","u":4},{"en":"Which do you think is the most important one?","cn":"你认为哪一个最重要？","tag":"最高级","u":4},{"en":"Do you want to be an inventor? What do you want to invent?","cn":"你想当发明家吗？你想发明什么？","tag":"want to · 一般现在时","u":4},{"en":"You're going to middle school soon.","cn":"你们很快要上中学了。","tag":"be going to · 一般将来时","u":5},{"en":"What are you going to do next week?","cn":"下周你们打算做什么？","tag":"be going to · 特殊疑问句","u":5},{"en":"On Monday, we're going to make a record of our changes in primary school.","cn":"周一我们打算记录小学阶段的变化。","tag":"be going to · 陈述句","u":5},{"en":"We're going to make our class yearbook.","cn":"我们打算做班级纪念册。","tag":"be going to · 陈述句","u":5},{"en":"We all must say goodbye.","cn":"我们都必须说再见。","tag":"情态动词 must","u":5},{"en":"On Friday it's time for the farewell party.","cn":"周五是告别联欢会的时间。","tag":"It's time for ...","u":5}],"dialogues":[{"title":"Unit 1 · Let's talk（北京冬令营）","u":1,"lines":[["Miss White","There were many children from different countries at your camp. Did you make any new friends?"],["Chen Jie","Yes, I did. I made two new friends. Ivan is from Russia and Akiko is from Japan."],["Miss White","That's nice. Did you talk with each other in English?"],["Chen Jie","Yes. Ivan's first language is Russian, and Akiko's is Japanese. We also talked in Chinese sometimes."],["Miss White","That's interesting. What did you do together?"],["Chen Jie","We played games and shared jokes. We laughed a lot."],["Miss White","Great! Smiling is a world language!"]]},{"title":"Unit 1 · Let's learn","u":1,"lines":[["Mike","Where is Ivan from?"],["Chen Jie","Ivan is from Russia. He speaks Russian."],["","Ivan is from Russia. Akiko is from Japan."],["","Dario is from Italy. Alice is from France."],["","He speaks Italian. She speaks French."]]},{"title":"Unit 4 · Let's talk（做模型飞机）","u":4,"lines":[["Students","Miss White, we need to make a model plane. Can you give us some advice?"],["Miss White","Sure! I think you should set goals and make plans first."],["","The bulb. I can't imagine the world without it."]]},{"title":"Revision · Graduation week","u":5,"lines":[["Miss White","Hi, everyone. You're going to middle school soon. Next week is your graduation week. Are you excited?"],["Chen Jie","Yes, we are."],["Miss White","What are you going to do next week?"],["Mike","On Monday, we're going to make a record of our changes in primary school."],["Miss White","Great! What about Tuesday?"],["Binbin","We're going to make our class yearbook."],["Miss White","That sounds fun!"],["Amy","On Wednesday, we're going to ..."]]}],"grammar":[{"name":"一般过去时","keys":["did + 动词原形","was / were","动词 -ed","不规则：go-went, write-wrote, ride-rode, make-made, take-took"],"tip":"说过去发生的事，动词要变过去式；疑问句用 did，后面动词回原形。"},{"name":"比较级","keys":["-er：taller, stronger, faster","不规则：good-better","than / but now 对比"],"tip":"两者相比用比较级，常和 than、but now、in the past 一起出现。"},{"name":"There be","keys":["There was / There were","There is / There are"],"tip":"表示「有」，过去用 was / were，现在用 is / are；就近看后面名词单复数。"},{"name":"be going to","keys":["am / is / are going to + 动词原形","What are you going to do ...?"],"tip":"说打算、计划做的事，毕业周单元里反复出现。"},{"name":"情态动词","keys":["can / can't","should + 动词原形","must + 动词原形","need to + 动词原形"],"tip":"情态动词后面一律接动词原形；should 用来提建议。"},{"name":"特殊疑问句","keys":["What / Where / Why / How / Which","did + 主语 + 动词原形","do / does + 主语 + 动词原形"],"tip":"先看清问的是过去还是现在，再决定用 did 还是 do / does。"},{"name":"介词与搭配","keys":["during the holiday","in the past","in my time","take part in","be from","without it","about ... life"],"tip":"固定搭配要整块记，别拆开逐字翻译。"}]};
 /* ============ 教材数据：人教版 PEP 六年级下册（新版） ============
    单元名、单元词汇表、常用表达法均取自 PDF 目录 / Appendix 2 / Appendix 4 */
 const DATA = {
@@ -380,7 +416,7 @@ const KEY="eng_island_v1";
 let state={stars:0,done:{},notes:{},checks:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object")state=Object.assign(state,s);}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-const TOTAL=DATA.units.length*STAGES.length+1;
+const TOTAL=DATA.units.length*STAGES.length+2;   // 4×5 关 + 毕业周 + 句法小测
 let cur={type:"home"};
 let temp={};
 
@@ -404,7 +440,7 @@ function confetti(){const c=$("celebrate");for(let i=0;i<38;i++){const d=documen
  d.style.background=["#ffc94d","#ff8f4d","#5ac37a","#3d8bff","#8b5cf6","#ff8fb1"][i%6];
  d.style.animationDuration=(1.5+Math.random()*1.4)+"s";d.style.animationDelay=(Math.random()*.35)+"s";c.appendChild(d);
  setTimeout(()=>d.remove(),3400);}}
-function win(key){if(state.done[key])return false;state.done[key]=true;state.stars++;save();confetti();toast("⭐ 点亮一颗星！");return true;}
+function win(key){if(state.done[key])return false;state.done[key]=true;state.stars++;save();paint();confetti();toast("⭐ 点亮一颗星！");return true;}
 function setTheme(c){document.documentElement.style.setProperty("--theme",c);
  document.documentElement.style.setProperty("--theme-soft",hex2soft(c));}
 function hex2soft(h){const n=parseInt(h.slice(1),16);const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
@@ -430,6 +466,12 @@ function home(){cur={type:"home"};setTheme("#3d8bff");paint();
    <h3>毕业周挑战</h3><div class="en">${rv.en}</div><div class="desc">${rv.desc}</div>
    <div class="foot"><span class="mini-bar"><i style="width:${rd*100}%;background:${rv.color}"></i></span>
    <span>${rd}/1 关</span><span class="go" style="color:${rv.color}">→</span></div></button>`;
+ cards+=`<button class="unit-card" data-act="bank" style="border-color:#ffd980">
+   <div class="band" style="background:linear-gradient(90deg,#ffc94d,#ff8f4d)"></div><div class="icon">📚</div>
+   <h3>全册词句宝库</h3><div class="en">Vocabulary & Sentence Bank</div>
+   <div class="desc">Appendix 2 全部 ${BANK.vocab.length} 个词、${BANK.sentences.length} 个句型与语法点、课本对话，可搜索、可听发音。</div>
+   <div class="foot"><span style="font-weight:700;color:#a56b00">${state.done["bank_quiz"]?"🏅 句法小测已完成":"含句法小测 · 1 星"}</span>
+   <span class="go" style="color:#ff943d">→</span></div></button>`;
  const badges=[["开口小达人","累计完成 2 个开口转盘"],["词汇收藏家","累计完成 2 个单词侦探"],["探险家","点亮 10 颗星"]];
  const bv=[];bv.push(DATA.units.filter(u=>state.done[stageKey(u.id,"spin")]).length>=2);
  bv.push(DATA.units.filter(u=>state.done[stageKey(u.id,"match")]).length>=2);bv.push(state.stars>=10);
@@ -437,6 +479,7 @@ function home(){cur={type:"home"};setTheme("#3d8bff");paint();
   <p>四个单元、一座毕业岛，想先去哪儿就去哪儿。每一关都有新玩法：配对、拼句、答题、开口说话、写下自己的句子。
   <br>不赶进度、不排名次，答错也不扣星——按你的节奏慢慢闯。</p>
   <div class="tags"><span>📘 人教版 PEP 六年级下册</span><span>🎮 5 种互动玩法</span>
+  <span>📚 全册 ${BANK.vocab.length} 词 · ${BANK.sentences.length} 句</span>
   <span>⭐ ${TOTAL} 颗星可收集</span><span>🔊 点小喇叭听发音</span></div></div>
   <div class="section-title"><h2>选择一座岛</h2><span>点任意卡片开始，顺序自己定</span></div>
   <div class="unit-grid">${cards}</div>
@@ -494,9 +537,13 @@ function stagePage(uid,k){const u=DATA.units.find(x=>x.id===uid),s=STAGES.find(x
 }
 
 /* ============ 关 1：单词侦探 ============ */
-function matchHTML(u){temp.left=shuffle(u.pairs);temp.right=shuffle(u.pairs);temp.sel=null;temp.matched=[];
+function pickPairs(u){
+ const n=DATA.units.findIndex(x=>x.id===u.id)+1;
+ return shuffle(BANK.vocab.filter(v=>v.u===n)).slice(0,12).map(v=>[v.w,v.cn]);
+}
+function matchHTML(u){temp.left=pickPairs(u);temp.right=shuffle(temp.left);temp.sel=null;temp.matched=[];
  return `<div class="hint">🔍 <b>玩法：</b>点左边一个英文词，再点右边对应的中文。点 <span class="speak">🔊</span> 可以听发音。
-  这一关的词都来自课本 Appendix 2 单元词汇表。</div>
+  每次从课本 Appendix 2 该单元<b>全部词汇</b>里随机抽 12 个，重玩会换一批。</div>
   <div class="match-grid"><div><p class="col-title">ENGLISH · 英文</p><div class="chips" id="mLeft"></div></div>
   <div><p class="col-title">中文 · 意思</p><div class="chips" id="mRight"></div></div></div>
   <div class="feedback" id="mFb"></div>
@@ -507,9 +554,9 @@ function drawMatch(u){const L=$("mLeft"),R=$("mRight");if(!L)return;
  L.innerHTML=temp.left.map((p,i)=>{const en=p[0],done=temp.matched.includes(en);
   return `<button class="chip ${done?"done":""} ${temp.sel===en?"sel":""}" data-act="mleft" data-w="${esc(en)}">
    <span>${esc(en)}</span><span><span class="speak" data-act="say" data-w="${esc(en)}">🔊</span></span></button>`;}).join("");
- R.innerHTML=temp.right.map((p,i)=>{const cn=p[1],done=temp.matched.some(en=>u.pairs.find(x=>x[0]===en)[1]===cn);
+ R.innerHTML=temp.right.map((p,i)=>{const cn=p[1],done=temp.matched.some(en=>temp.left.find(x=>x[0]===en)[1]===cn);
   return `<button class="chip ${done?"done":""}" data-act="mright" data-c="${esc(cn)}"><span>${esc(cn)}</span></button>`;}).join("");
- $("mCount").textContent=`已配对 ${temp.matched.length} / ${u.pairs.length}`;}
+ $("mCount").textContent=`已配对 ${temp.matched.length} / ${temp.left.length}`;}
 
 /* ============ 关 2：句子修理厂 ============ */
 function orderHTML(u){temp.oi=0;temp.pool=shuffle(u.order[0].tokens);temp.ans=[];
@@ -591,6 +638,72 @@ function revisionPage(){const rv=DATA.revision;cur={type:"revision"};setTheme(rv
   <div class="panel" style="margin-top:18px">${quizHTML(rv.quiz,"rev")}</div>`;
  initQuiz(rv.quiz,"rev","rev_quiz");temp.qkey="rev_quiz";}
 
+/* ============ 全册词句宝库 ============ */
+const BANK_TABS=[{k:"vocab",n:"📖 词汇总表"},{k:"sent",n:"🧩 句法观察站"},
+ {k:"gram",n:"🔎 语法速查"},{k:"dlg",n:"🎭 课本对话"},{k:"test",n:"🎯 句法小测"}];
+
+function bankQuiz(){
+ const cats=[...new Set(BANK.sentences.map(s=>s.tag.split(" · ")[0]))];
+ return shuffle(BANK.sentences).slice(0,6).map(s=>{
+  const right=s.tag.split(" · ")[0];
+  const opts=shuffle([right,...shuffle(cats.filter(c=>c!==right)).slice(0,3)]);
+  return {q:s.en,cn:"这句话主要用了哪个语法点？· "+s.cn,opts:opts,a:opts.indexOf(right)};
+ });
+}
+function bankPage(tab){
+ const t=tab||"vocab";cur={type:"bank",tab:t};setTheme("#ff943d");paint();
+ temp.bankTab=t;temp.bankUnit=0;temp.bankQ="";
+ const tabs=BANK_TABS.map(x=>`<button class="bank-tab ${x.k===t?"on":""}" data-act="banktab" data-k="${x.k}">${x.n}</button>`).join("");
+ const filters=[0,1,2,3,4,5].map(u=>`<button data-act="bankunit" data-u="${u}" class="${u===0?"on":""}">${u===0?"全部":u===5?"毕业周":"Unit "+u}</button>`).join("");
+ const needSearch=(t==="vocab"||t==="sent");
+ $("view").innerHTML=`<div class="crumb"><button data-act="home">← 返回地图</button> / 全册词句宝库</div>
+  <div class="hero" style="background:linear-gradient(120deg,#ff943d,#ffc94d)">
+   <h1>📚 全册词句宝库</h1>
+   <p>课本 Appendix 2 单元词汇表 <b>${BANK.vocab.length} 个词</b>、Appendix 4 常用表达法与课文典型句 <b>${BANK.sentences.length} 句</b>、
+   <b>${BANK.grammar.length}</b> 个语法点、${BANK.dialogues.length} 段课本对话，都在这里。<br>可以搜、可以筛选、可以点 🔊 听发音。</p>
+   <div class="tags"><span>词汇按单元 + 课本页码</span><span>句子标注语法点</span>
+   <span>${state.done["bank_quiz"]?"🏅 句法小测已完成":"句法小测 · 1 星"}</span></div></div>
+  <div class="panel" style="margin-top:18px">
+   <div class="bank-tabs">${tabs}</div>
+   ${needSearch?`<input class="search" id="bankSearch" placeholder="🔍 搜英文、中文或语法点……">
+     <div class="bank-filter" id="bankFilter">${filters}</div>`:""}
+   <div id="bankBody"></div>
+   ${t==="test"?`<div id="bankTest"></div>`:""}
+  </div>`;
+ if(t==="test"){const qs=bankQuiz();$("bankTest").innerHTML=quizHTML(qs,"bank");initQuiz(qs,"bank","bank_quiz");}
+ else drawBankList();
+}
+function drawBankList(){
+ const t=temp.bankTab,q=(temp.bankQ||"").trim().toLowerCase(),box=$("bankBody");if(!box)return;
+ if(t==="vocab"){
+  const list=BANK.vocab.filter(v=>(!temp.bankUnit||v.u===temp.bankUnit)&&
+   (!q||v.w.toLowerCase().includes(q)||v.cn.includes(q)));
+  box.innerHTML=`<div class="bank-count">共 ${list.length} 个词条 · 点 🔊 听发音</div>`+
+   (list.length?`<div class="vlist">`+list.map(v=>`<div class="vitem"><div>
+    <div class="w">${esc(v.w)}</div><div class="cn">${esc(v.cn)}</div>
+    <div class="pg">Unit ${v.u} · 课本 p.${v.p}</div></div>
+    <button class="speak" data-act="say" data-w="${esc(v.w)}">🔊</button></div>`).join("")+`</div>`
+    :`<div class="bank-count">没有找到，换个词试试～</div>`);
+ }else if(t==="sent"){
+  const list=BANK.sentences.filter(s=>(!temp.bankUnit||s.u===temp.bankUnit)&&
+   (!q||s.en.toLowerCase().includes(q)||s.cn.includes(q)||s.tag.includes(q)));
+  box.innerHTML=`<div class="bank-count">共 ${list.length} 句 · 按语法点标注，点 🔊 跟读</div>`+
+   `<div class="slist">`+list.map(s=>`<div class="sitem"><div class="en">${esc(s.en)}</div>
+    <div class="cn">${esc(s.cn)}</div><div class="tagline"><span class="tag">${esc(s.tag)}</span>
+    <span class="tag" style="background:#f1f5fc;color:#5c6b86">${s.u===5?"毕业周":"Unit "+s.u}</span>
+    <button class="speak" data-act="say" data-w="${esc(s.en)}">🔊 听</button></div></div>`).join("")+`</div>`;
+ }else if(t==="gram"){
+  box.innerHTML=`<div class="bank-count">${BANK.grammar.length} 个语法点 · 先看要点，再去「句法观察站」找例句</div>`+
+   BANK.grammar.map(g=>`<div class="gcard"><h4>${esc(g.name)}</h4><p>${esc(g.tip)}</p>
+    <div class="gkeys">${g.keys.map(k=>`<span>${esc(k)}</span>`).join("")}</div></div>`).join("");
+ }else if(t==="dlg"){
+  box.innerHTML=`<div class="bank-count">${BANK.dialogues.length} 段课本对话 · 逐句点 🔊 听</div>`+
+   BANK.dialogues.map(d=>`<div class="dlg"><h4>${esc(d.title)}</h4>`+
+    d.lines.map(l=>`<div class="dline"><span class="dwho">${esc(l[0]||"")}</span>
+     <span class="dtxt">${esc(l[1])} <button class="speak" data-act="say" data-w="${esc(l[1])}">🔊</button></span></div>`).join("")+`</div>`).join("");
+ }
+}
+
 /* ============ 帮助弹窗 ============ */
 function help(){$("modal").innerHTML=`<div class="modal"><div class="box"><h3>💡 怎么用这个课件</h3>
  <ul><li><b>顺序自己定：</b> four 座单元岛 + 毕业周，点哪座先闯哪座，不设固定路线。</li>
@@ -598,7 +711,8 @@ function help(){$("modal").innerHTML=`<div class="modal"><div class="box"><h3>�
  <li><b>不打分、不排名：</b>答错不扣星、不锁关，可以反复重玩；转盘和写作<b>没有标准答案</b>。</li>
  <li><b>发音：</b>点 🔊 播放预置的美式发音音频（清晰女声、语速放慢到 145，适合六年级），<b>离线可用</b>，不依赖浏览器朗读；若音频文件缺失才回退到系统朗读。</li>
  <li><b>进度：</b>星星、勾选和写下的句子自动保存在本机浏览器；换电脑不会同步。</li>
- <li><b>内容来源：</b>人教版 PEP 六年级下册（新版）Unit 1–4、Revision，以及 Appendix 2 单元词汇表、Appendix 4 常用表达法。</li></ul>
+ <li><b>全册词句宝库：</b>Appendix 2 全部 ${BANK.vocab.length} 个词、${BANK.sentences.length} 个句型（标注语法点）、7 个语法速查卡与课本对话，可搜索、可听发音；句法小测 6 题点亮 1 颗星。</li>
+ <li><b>内容来源：</b>人教版 PEP 六年级下册（新版）Unit 1–4、Revision，以及 Appendix 2 单元词汇表、Appendix 4 常用表达法、Appendix 6 语音表要点。</li></ul>
  <button class="btn primary" data-act="closemodal">知道啦</button></div></div>`;}
 
 /* ============ 事件 ============ */
@@ -612,19 +726,24 @@ document.addEventListener("click",e=>{
   case "closemodal":$("modal").innerHTML="";break;
   case "unit":unitPage(el.dataset.u);break;
   case "revision":revisionPage();break;
+  case "bank":bankPage();break;
+  case "banktab":bankPage(el.dataset.k);break;
+  case "bankunit":{temp.bankUnit=+el.dataset.u;
+   document.querySelectorAll("#bankFilter button").forEach(b=>b.classList.toggle("on",+b.dataset.u===temp.bankUnit));
+   drawBankList();break;}
   case "stage":stagePage(el.dataset.u,el.dataset.k);break;
   /* match */
   case "mleft":{if(!cur.u)return;const U=DATA.units.find(x=>x.id===cur.u);
     if(temp.matched.includes(el.dataset.w))return;temp.sel=el.dataset.w;drawMatch(U);break;}
   case "mright":{const U=DATA.units.find(x=>x.id===cur.u);if(!temp.sel)return;
-    const cn=el.dataset.cn||el.dataset.c,pair=U.pairs.find(x=>x[0]===temp.sel);
+    const cn=el.dataset.cn||el.dataset.c,pair=temp.left.find(x=>x[0]===temp.sel);
     if(pair&&pair[1]===cn){temp.matched.push(temp.sel);temp.sel=null;drawMatch(U);
       const fb=$("mFb");fb.className="feedback good show";fb.textContent="✅ 配对成功！再找下一对。";
-      if(temp.matched.length===U.pairs.length){win(stageKey(U.id,"match"));
+      if(temp.matched.length===temp.left.length){win(stageKey(U.id,"match"));
         fb.textContent="🎉 全部配对完成，星星已点亮！可以点「重新洗牌」再玩一次。";}}
     else{temp.sel=null;drawMatch(U);const fb=$("mFb");fb.className="feedback bad show";
       fb.textContent="再想想～ 这个词的意思不太一样，点 🔊 听听发音也可以。";}break;}
-  case "mreset":{const U=DATA.units.find(x=>x.id===el.dataset.u);temp.left=shuffle(U.pairs);temp.right=shuffle(U.pairs);
+  case "mreset":{const U=DATA.units.find(x=>x.id===el.dataset.u);temp.left=pickPairs(U);temp.right=shuffle(temp.left);
     temp.sel=null;temp.matched=[];drawMatch(U);$("mFb").className="feedback";break;}
   /* order */
   case "opick":{const U=DATA.units.find(x=>x.id===cur.u),i=+el.dataset.i;
@@ -678,6 +797,9 @@ document.addEventListener("click",e=>{
   if(k==="match")drawMatch(U);
   if(k==="order")drawOrder(U);
  }
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="bankSearch"){temp.bankQ=e.target.value;drawBankList();}
 });
 document.addEventListener("click",e=>{if(e.target.classList.contains("modal"))$("modal").innerHTML="";});
 

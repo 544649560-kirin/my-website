@@ -202,6 +202,27 @@ const siteData = {
             <h4>直接打开</h4>
             <p><a href="zhuangzi-lots.html" target="_blank" rel="noopener">进入解忧签 ↗</a></p>
           `
+        },
+        {
+          index: '伍',
+          seal: '鑄',
+          name: '铸物',
+          desc: '写一句话，实时拉出一坯独一无二的 3D 器物：器形、釉色、开片与刻字都由那句话决定，可旋转把玩、导出器物卡。',
+          bgImage: 'art-song-tea.jpg',
+          url: 'zhuwu.html',
+          meta: [
+            { text: '可交互', status: true },
+            { text: '3D · 程序化陶瓷 · 一句话成器', status: false }
+          ],
+          detail: `
+            <p>一句话进炉，按语义决定器型族（盏、瓶、罐、钵）与釉色：茶、杯、拿铁出矮敞口盏；花瓶出细颈高身；罐藏出鼓腹短颈；风暴出霁蓝高开片；桂花、秋、奶出奶褐暖釉；庄子、山、道出微不对称的器身。</p>
+            <h4>怎么玩</h4>
+            <p>输入任意一句话点「铸」，或点示例词直接开炉。拖动旋转、滚轮缩放、双击回正；右侧可换釉色、改刻字、切布光，最后导出一张带器名与那句话的器物卡。进度与坯号存在本机。</p>
+            <h4>技术</h4>
+            <p>本地 Three.js 程序化生成 28 点带壁厚剖面与内壁，Canvas 纹理画窑变、弦纹、开片与刻字，PMREM 生成暗场摄影棚反射，不用任何外部模型或贴图。剖面几何由阶跃 step-canvas-internal 起草，扩展为四族器型后人工校订。</p>
+            <h4>直接打开</h4>
+            <p><a href="zhuwu.html" target="_blank" rel="noopener">进入铸物 ↗</a></p>
+          `
         }
       ]
     },

@@ -319,7 +319,7 @@
     if (has(['火', '赤', '红', '烧'])) { p.glaze = '#8e3b32'; p.crackle = 0.7; }
 
     p.seed = seed;
-    p.inscription = t.replace(/[\s·，。、！？：；「」『』（）()\[\]【】.,!?;:'"\-—]/g, '').slice(0, 3) || '无题';
+    p.inscription = t.replace(/[\s·，。、！？：；「」『』（）()\[\]【】.,!?;:'"\-—]/g, '').slice(0, 2) || '无题';
     var suf = NAME_SUF[p.family];
     p.name = NAME_PRE[seed % NAME_PRE.length] + suf[(seed >>> 5) % suf.length];
     return p;

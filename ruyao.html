@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>窑录 · 汝窑天青釉圆洗</title>
+<style>
+  :root{
+    --bg:#e7e9eb;--ink:#2b2c2a;--soft:#6e716f;--line:rgba(43,44,42,.14);
+    --celadon:#6f9fa4;--paper:rgba(250,250,248,.82);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;background:linear-gradient(#dfe3e6 0%,#e9ebec 52%,#dfe1e2 100%)}
+  canvas{display:block}
+  .serif{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+  .sans{font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+
+  .top{position:fixed;left:34px;top:30px;z-index:3;pointer-events:none}
+  .kicker{font-size:10px;letter-spacing:.42em;color:var(--soft);margin-bottom:10px}
+  .title{font-size:30px;letter-spacing:.22em;font-weight:500;line-height:1.25}
+  .sub{font-size:12px;letter-spacing:.14em;color:var(--soft);margin-top:10px}
+  .rule{width:42px;height:1px;background:var(--celadon);margin-top:16px;opacity:.8}
+
+  .meta{position:fixed;left:34px;bottom:30px;z-index:3;pointer-events:none;max-width:340px}
+  .meta .lab{font-size:10px;letter-spacing:.24em;color:var(--soft);margin-bottom:7px}
+  .meta p{font-size:12px;line-height:1.9;color:#4d504e;letter-spacing:.05em}
+  .meta .src{margin-top:10px;font-size:10px;color:#8b8e8c;letter-spacing:.04em;line-height:1.7}
+
+  .panel{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:3;
+    width:220px;background:var(--paper);border:1px solid var(--line);padding:22px 22px 20px;
+    backdrop-filter:blur(10px);box-shadow:0 8px 34px rgba(40,45,48,.06)}
+  .panel h3{font-size:11px;letter-spacing:.34em;color:var(--soft);font-weight:400;margin-bottom:20px}
+  .field{margin-bottom:19px}
+  .field label{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.12em;color:#555856;margin-bottom:9px}
+  .field label em{font-style:normal;font-size:10px;color:var(--celadon)}
+  input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:rgba(43,44,42,.18);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;
+    background:var(--celadon);border:2px solid #fafaf8;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;border:1px solid var(--line);background:transparent;padding:7px 0;font-size:11px;
+    color:#636663;cursor:pointer;font-family:inherit;transition:.2s}
+  .seg button.on{background:var(--celadon);border-color:var(--celadon);color:#fff}
+  .seg button:hover:not(.on){border-color:var(--celadon)}
+  .toggle{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.1em;color:#555856}
+  .switch{width:30px;height:16px;border:1px solid var(--line);border-radius:9px;position:relative;cursor:pointer;background:rgba(43,44,42,.06)}
+  .switch i{position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#9a9d9a;transition:.2s}
+  .switch.on i{left:16px;background:var(--celadon)}
+  .foot{font-size:10px;color:#8b8e8c;line-height:1.8;letter-spacing:.06em;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+  .reset{border:0;background:none;color:var(--celadon);font-size:11px;letter-spacing:.16em;cursor:pointer;font-family:inherit;padding:0;margin-top:14px}
+  .reset:hover{text-decoration:underline}
+
+  .hint{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:3;
+    font-size:10px;letter-spacing:.2em;color:#8b8e8c;pointer-events:none}
+  .nav{position:fixed;right:30px;top:30px;z-index:3;font-size:11px;letter-spacing:.2em;color:var(--soft);text-decoration:none}
+  .nav:hover{color:var(--celadon)}
+  @media(max-width:860px){
+    .top{left:20px;top:20px}.title{font-size:22px}.sub{font-size:10px}
+    .meta{display:none}.panel{right:14px;left:14px;top:auto;bottom:14px;transform:none;width:auto;padding:14px 16px}
+    .panel h3{margin-bottom:12px}.field{display:inline-block;width:calc(50% - 8px);margin:0 8px 10px 0;vertical-align:top}
+    .foot,.hint{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="top">
+  <div class="kicker sans">窑 录 · 汝 窑</div>
+  <div class="title">天青釉圆洗</div>
+  <div class="sub sans">北宋 · 敞口浅弧壁 · 裹足支烧</div>
+  <div class="rule"></div>
+</div>
+<a class="nav sans" href="garden.html">← 回花园</a>
+
+<div class="panel">
+  <h3 class="sans">工 艺 微 调</h3>
+  <div class="field">
+    <label class="sans"><span>开片疏密</span><em id="vCrack">细碎</em></label>
+    <input type="range" id="crack" min="0" max="100" value="58">
+  </div>
+  <div class="field">
+    <label class="sans"><span>釉色浓淡</span><em id="vGlaze">淡天青</em></label>
+    <input type="range" id="glaze" min="0" max="100" value="50">
+  </div>
+  <div class="field">
+    <label class="sans"><span>支钉</span><em>芝麻挣钉</em></label>
+    <div class="seg sans" id="nails"><button data-n="3" class="on">三枚</button><button data-n="5">五枚</button></div>
+  </div>
+  <div class="field">
+    <label class="sans"><span>布光</span><em>柔光</em></label>
+    <div class="seg sans" id="lights"><button data-l="front" class="on">平光</button><button data-l="side">侧光</button><button data-l="top">顶光</button></div>
+  </div>
+  <div class="field">
+    <div class="toggle sans"><span>清宫「乙」字款</span><div class="switch on" id="mark"><i></i></div></div>
+  </div>
+  <div class="foot sans">参照故宫博物院藏 故00145442<br>拖动旋转 · 滚轮缩放 · 双击回正 · 可翻看底足</div>
+  <button class="reset sans" id="reset">复 原</button>
+</div>
+
+<div class="meta">
+  <div class="lab sans">器 物 档 案</div>
+  <p>高 3.3 厘米，口径 13 厘米，足径 8.9 厘米。<br>香灰胎，通体施淡天青釉，釉质莹润，釉面开细碎蟹爪纹。满釉裹足支烧，外底留芝麻粒状支钉痕，露胎处呈香灰色。</p>
+  <p class="src sans">器型与尺寸据故宫博物院藏品「汝窑天青釉圆洗」（故00145442）标定；「乙」字为清宫入藏后所刻，非宋代原款。</p>
+</div>
+<div class="hint sans">拖 动 把 玩 · 翻 看 底 足</div>
+
+<script src="vendor/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+if(typeof THREE==='undefined'){return;}
+
+/* ============ 尺寸基准：故宫故00145442 ============
+   高 3.3 / 口径 13 / 足径 8.9（厘米）
+   归一化：口径半径 = 1.0 ⇒ 高 = 0.5077，足径半径 = 0.6846            */
+var H = 3.3 / 6.5;       // 0.50769
+var FOOT_R = 8.9 / 13;   // 0.68462
+
+/* 三次贝塞尔取点 */
+function bez(p0,p1,p2,p3,t){
+  var u=1-t, a=u*u*u, b=3*u*u*t, c=3*u*t*t, d=t*t*t;
+  return [a*p0[0]+b*p1[0]+c*p2[0]+d*p3[0], a*p0[1]+b*p1[1]+c*p2[1]+d*p3[1]];
+}
+function seg(out,p0,p1,p2,p3,n,skipFirst){
+  for(var i=skipFirst?1:0;i<=n;i++) out.push(bez(p0,p1,p2,p3,i/n));
+}
+
+/* 显式剖面：外底 → 圈足微外撇 → 浅弧壁 → 圆唇 → 内壁 → 坦平内底
+   每一步都按真品正面图与尺寸约束，不随机生成 */
+function profilePoints(){
+  var pts=[];
+  pts.push([0, 0.022]);
+  pts.push([0.42, 0.022]);
+  pts.push([0.62, 0.022]);
+  // 圈足微外撇：只一道浅浅的足线，不作高台
+  seg(pts,[0.62,0.022],[0.652,0.024],[0.674,0.029],[FOOT_R,0.038],10,true);
+  seg(pts,[FOOT_R,0.038],[FOOT_R+0.002,0.052],[FOOT_R-0.004,0.068],[FOOT_R-0.014,0.082],8,true);
+  // 浅弧腹壁自足端平滑外展，无双台阶
+  seg(pts,[FOOT_R-0.014,0.082],[0.770,0.158],[0.928,0.328],[0.996,H-0.012],32,true);
+  // 圆润口沿
+  seg(pts,[0.996,H-0.012],[1.005,H+0.002],[0.988,H+0.006],[0.968,H-0.004],10,true);
+  // 内壁弧落至坦平内底
+  seg(pts,[0.968,H-0.004],[0.930,0.360],[0.770,0.205],[0.560,0.146],28,true);
+  seg(pts,[0.560,0.146],[0.420,0.141],[0.220,0.140],[0,0.140],14,true);
+  return pts.map(function(p){return new THREE.Vector2(p[0],p[1]);});
+}
+
+/* ============ 釉面贴图：天青 + 蟹爪开片 + 口沿出筋 + 零星铁斑 ============ */
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=Math.imul(a^(a>>>15),1|a);
+  t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
+
+function glazeTextures(opt){
+  var W=2048, Hh=1024, r=rng(20261225);
+  var c=document.createElement('canvas');c.width=W;c.height=Hh;
+  var g=c.getContext('2d');
+  var bc=document.createElement('canvas');bc.width=W;bc.height=Hh;
+  var bg=bc.getContext('2d');
+  bg.fillStyle='#808080';bg.fillRect(0,0,W,Hh);
+
+  // 天青底色：v=0 对应剖面前段(外底)，v=1 对应内底；按器身高度柔和过渡
+  var d=opt.glaze/100; // 0..1
+  var mix=function(a,b,t){return Math.round(a+(b-a)*t);};
+  var R=mix(164,138,d), G=mix(204,181,d), B=mix(216,195,d);
+  var grad=g.createLinearGradient(0,0,0,Hh);
+  grad.addColorStop(0.00,'rgb('+mix(R,158,.45)+','+mix(G,188,.45)+','+mix(B,193,.45)+')');
+  grad.addColorStop(0.18,'rgb('+R+','+G+','+B+')');
+  grad.addColorStop(0.42,'rgb('+mix(R,152,.22)+','+mix(G,182,.22)+','+mix(B,187,.22)+')');
+  grad.addColorStop(0.60,'rgb('+mix(R,140,.30)+','+mix(G,172,.30)+','+mix(B,178,.30)+')');
+  grad.addColorStop(0.80,'rgb('+R+','+G+','+B+')');
+  grad.addColorStop(1.00,'rgb('+mix(R,150,.28)+','+mix(G,180,.28)+','+mix(B,185,.28)+')');
+  g.fillStyle=grad;g.fillRect(0,0,W,Hh);
+
+  // 釉层厚薄的极柔和云斑
+  for(var s=0;s<90;s++){
+    var x=r()*W,y=r()*Hh,rad=60+r()*190;
+    var rg=g.createRadialGradient(x,y,0,x,y,rad);
+    var warm=r()>.5;
+    rg.addColorStop(0,warm?'rgba(196,214,212,.075)':'rgba(118,156,162,.065)');
+    rg.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=rg;g.fillRect(x-rad,y-rad,rad*2,rad*2);
+  }
+
+  // 蟹爪开片：不规则多边形裂纹网，细而淡，带少量斜向分叉
+  var density=opt.crack/100;
+  var cell=Math.round(mix(64,26,density)); // 细碎蟹爪纹，格子小
+  var cols=Math.ceil(W/cell)+2, rows=Math.ceil(Hh/cell)+2;
+  var px=[];
+  for(var j=0;j<=rows;j++){
+    px[j]=[];
+    for(var i=0;i<=cols;i++){
+      px[j][i]=[i*cell+(r()-.5)*cell*.72, j*cell+(r()-.5)*cell*.72];
+    }
+  }
+  function drawCrackLine(x1,y1,x2,y2,alpha,width){
+    g.strokeStyle='rgba(112,98,80,'+alpha+')';g.lineWidth=width;
+    g.beginPath();g.moveTo(x1,y1);
+    var mx=(x1+x2)/2+(r()-.5)*cell*.22, my=(y1+y2)/2+(r()-.5)*cell*.22;
+    g.quadraticCurveTo(mx,my,x2,y2);g.stroke();
+    bg.strokeStyle='rgba(58,58,58,'+(alpha*1.4)+')';bg.lineWidth=width;
+    bg.beginPath();bg.moveTo(x1,y1);bg.quadraticCurveTo(mx,my,x2,y2);bg.stroke();
+  }
+  for(var jj=0;jj<rows;jj++)for(var ii=0;ii<cols;ii++){
+    var p=px[jj][ii];
+    if(ii<cols) drawCrackLine(p[0],p[1],px[jj][ii+1][0],px[jj][ii+1][1],0.12+r()*.07,0.75+r()*.35);
+    if(jj<rows) drawCrackLine(p[0],p[1],px[jj+1][ii][0],px[jj+1][ii][1],0.12+r()*.07,0.75+r()*.35);
+    if(r()<.55) drawCrackLine(p[0],p[1],px[jj+1][ii+1][0],px[jj+1][ii+1][1],0.08+r()*.05,0.65);
+    // 蟹爪式的短分叉
+    if(r()<.34){
+      var bx=p[0]+(r()-.5)*cell*.7, by=p[1]+(r()-.5)*cell*.7;
+      drawCrackLine(bx,by,bx+(r()-.5)*cell*.8,by+(r()-.5)*cell*.8,0.07+r()*.04,0.55);
+    }
+  }
+
+  // 口沿釉薄，微露香灰胎色：剖面中 v 约 0.57~0.60 处为口沿
+  var lipY=Math.round(Hh*0.578);
+  var lip=g.createLinearGradient(0,lipY-5,0,lipY+5);
+  lip.addColorStop(0,'rgba(176,158,132,0)');
+  lip.addColorStop(.48,'rgba(176,156,128,.22)');
+  lip.addColorStop(.56,'rgba(186,169,142,.18)');
+  lip.addColorStop(1,'rgba(176,158,132,0)');
+  g.fillStyle=lip;g.fillRect(0,lipY-5,W,10);
+
+  // 极少数细小铁斑与落渣（真品可见）
+  for(var k=0;k<26;k++){
+    var sx=r()*W, sy=r()*Hh, sr=.6+r()*1.5;
+    g.fillStyle='rgba(62,58,50,'+(.16+r()*.22)+')';
+    g.beginPath();g.arc(sx,sy,sr,0,Math.PI*2);g.fill();
+  }
+
+  var t=new THREE.CanvasTexture(c);
+  t.colorSpace=THREE.SRGBColorSpace;
+  t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;
+  t.anisotropy=8;
+  var bt=new THREE.CanvasTexture(bc);
+  bt.wrapS=THREE.RepeatWrapping;bt.wrapT=THREE.ClampToEdgeWrapping;
+  return {color:t,bump:bt};
+}
+
+/* 清宫「乙」字款：画在平面底心贴图，不经过旋转体 UV，字形不拉伸 */
+function markTexture(){
+  var c=document.createElement('canvas');c.width=c.height=256;
+  var g=c.getContext('2d');g.clearRect(0,0,256,256);
+  g.strokeStyle='rgba(128,96,64,.78)';g.lineWidth=8;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();
+  g.moveTo(72,96);g.lineTo(184,96);
+  g.quadraticCurveTo(170,138,132,154);
+  g.quadraticCurveTo(104,167,120,184);
+  g.quadraticCurveTo(142,200,176,174);
+  g.stroke();
+  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+
+/* ============ 柔光箱环境：让釉面「润」而不「亮」 ============ */
+function softEnv(renderer){
+  var c=document.createElement('canvas');c.width=1024;c.height=512;
+  var g=c.getContext('2d');
+  var bg=g.createLinearGradient(0,0,0,512);
+  bg.addColorStop(0,'#f2f4f5');bg.addColorStop(.45,'#dce2e5');bg.addColorStop(.62,'#c4cacd');bg.addColorStop(1,'#8f9699');
+  g.fillStyle=bg;g.fillRect(0,0,1024,512);
+  // 大面积柔光箱，边缘羽化，绝不产生锐利镜面高光
+  function box(x,y,w,h,a){
+    var rg=g.createRadialGradient(x+w/2,y+h/2,Math.min(w,h)*.15,x+w/2,y+h/2,Math.max(w,h)*.72);
+    rg.addColorStop(0,'rgba(255,255,255,'+a+')');rg.addColorStop(.55,'rgba(255,255,255,'+(a*.55)+')');
+    rg.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=rg;g.fillRect(x-w/2,y-h/2,w*2,h*2);
+  }
+  box(280,90,300,150,.95);box(760,120,240,120,.55);box(520,30,420,90,.45);
+  var t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;
+  var pm=new THREE.PMREMGenerator(renderer);pm.compileEquirectangularShader();
+  var env=pm.fromEquirectangular(t).texture;
+  t.dispose();pm.dispose();
+  return env;
+}
+
+/* ============ 场景 ============ */
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.05,60);
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.02;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+$('stage').appendChild(renderer.domElement);
+scene.environment=softEnv(renderer);
+
+var groundMat=new THREE.ShadowMaterial({color:0x596268,opacity:.085});
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(20,20),groundMat);
+ground.rotation.x=-Math.PI/2;ground.position.y=-0.001;ground.receiveShadow=true;scene.add(ground);
+
+var hemi=new THREE.HemisphereLight(0xffffff,0xc8d0d2,.95);scene.add(hemi);
+var keyLight=new THREE.DirectionalLight(0xfffaf2,1.15);keyLight.castShadow=true;
+keyLight.shadow.mapSize.set(1024,1024);keyLight.shadow.radius=10;
+keyLight.shadow.camera.left=-3;keyLight.shadow.camera.right=3;
+keyLight.shadow.camera.top=3;keyLight.shadow.camera.bottom=-3;
+scene.add(keyLight);
+var fillLight=new THREE.DirectionalLight(0xdbe9ec,.38);scene.add(fillLight);
+
+var vessel=new THREE.Group();scene.add(vessel);
+var state={crack:58,glaze:50,nails:3,light:'front',mark:true};
+var mesh=null, mats=null, nailsGroup=null, markMesh=null;
+
+function applyLight(){
+  if(state.light==='front'){keyLight.position.set(-1.6,3.4,2.4);fillLight.position.set(2.5,1.4,-1.2);}
+  else if(state.light==='side'){keyLight.position.set(3.2,2.2,1.0);fillLight.position.set(-2.4,1.2,-1.4);}
+  else {keyLight.position.set(.3,4.0,.5);fillLight.position.set(-1.8,1.0,2.0);}
+}
+
+function disposeVessel(){
+  while(vessel.children.length){
+    var o=vessel.children[0];vessel.remove(o);
+    if(o.geometry)o.geometry.dispose();
+    if(o.material){if(o.material.map)o.material.map.dispose();if(o.material.bumpMap)o.material.bumpMap.dispose();o.material.dispose();}
+  }
+}
+
+function build(){
+  disposeVessel();
+  var tex=glazeTextures(state);
+  var mat=new THREE.MeshPhysicalMaterial({
+    color:0xffffff,map:tex.color,
+    roughness:.44,metalness:0,
+    clearcoat:.16,clearcoatRoughness:.46,
+    sheen:.24,sheenRoughness:.72,sheenColor:new THREE.Color(0xdbe8e8),
+    bumpMap:tex.bump,bumpScale:.0009,
+    envMapIntensity:.88
+  });
+  var geo=new THREE.LatheGeometry(profilePoints(),160);
+  geo.computeVertexNormals();
+  mesh=new THREE.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;
+  vessel.add(mesh);
+
+  // 足端微露胎：一圈极细的香灰褐积釉线
+  var footRing=new THREE.Mesh(
+    new THREE.TorusGeometry(FOOT_R-0.008,0.005,8,128),
+    new THREE.MeshStandardMaterial({color:0x9da89f,roughness:.86,metalness:0})
+  );
+  footRing.rotation.x=Math.PI/2;footRing.position.y=0.038;vessel.add(footRing);
+
+  // 芝麻挣钉：外底三或五枚，露香灰胎
+  nailsGroup=new THREE.Group();
+  var nailMat=new THREE.MeshStandardMaterial({color:0x9f8a6c,roughness:.78,metalness:0});
+  var haloMat=new THREE.MeshBasicMaterial({color:0xc2b096,transparent:true,opacity:.42});
+  for(var i=0;i<state.nails;i++){
+    var a=-Math.PI/2+i*Math.PI*2/state.nails;
+    var nr=0.34, nx=Math.cos(a)*nr, nz=Math.sin(a)*nr;
+    var nail=new THREE.Mesh(new THREE.SphereGeometry(0.016,14,10),nailMat);
+    nail.scale.set(1.15,.32,.82);nail.rotation.y=-a;
+    nail.position.set(nx,0.020,nz);nailsGroup.add(nail);
+    var halo=new THREE.Mesh(new THREE.CircleGeometry(0.028,18),haloMat);
+    halo.rotation.x=Math.PI/2;halo.position.set(nx,0.0205,nz);nailsGroup.add(halo);
+  }
+  vessel.add(nailsGroup);
+
+  // 清宫「乙」字款：底心平面贴片，无 UV 拉伸
+  if(state.mark){
+    var mk=new THREE.Mesh(new THREE.PlaneGeometry(0.28,0.28),
+      new THREE.MeshBasicMaterial({map:markTexture(),transparent:true,depthWrite:false,side:THREE.DoubleSide}));
+    mk.rotation.x=Math.PI/2;mk.position.y=0.0200;vessel.add(mk);
+  }
+  applyLight();
+}
+
+/* ============ 把玩：拖动旋转 / 滚轮缩放 / 双击回正 ============ */
+var view={yaw:.18,pitch:.34,dist:4.45};
+var drag=false,lx=0,ly=0;
+var cnv=renderer.domElement;
+cnv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;cnv.setPointerCapture(e.pointerId);});
+cnv.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  view.yaw+=(e.clientX-lx)*.0065;
+  view.pitch=clamp(view.pitch+(e.clientY-ly)*.0055,-1.38,1.38);
+  lx=e.clientX;ly=e.clientY;
+});
+cnv.addEventListener('pointerup',function(){drag=false;});
+cnv.addEventListener('pointercancel',function(){drag=false;});
+cnv.addEventListener('wheel',function(e){view.dist=clamp(view.dist+e.deltaY*.0022,2.0,5.2);e.preventDefault();},{passive:false});
+cnv.addEventListener('dblclick',function(){view={yaw:.18,pitch:.34,dist:4.45};});
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+function animate(){
+  requestAnimationFrame(animate);
+  var aspect=innerWidth/innerHeight;
+  var mobile=innerWidth<=860;
+  var dist=view.dist*(mobile?1.75:1);
+  var cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
+  var offX=mobile?0:0.32; // 桌面端稍向左，避开右侧面板
+  var lookY=mobile?-0.32:0.22; // 手机端视点上移，避开底部控件
+  camera.position.set(
+    Math.sin(view.yaw)*cp*dist,
+    0.22+sp*dist,
+    Math.cos(view.yaw)*cp*dist
+  );
+  camera.lookAt(offX,lookY,0);
+  renderer.render(scene,camera);
+}
+
+/* ============ 控件 ============ */
+$('crack').addEventListener('input',function(e){state.crack=+e.target.value;
+  $('vCrack').textContent=state.crack<30?'疏朗':state.crack<72?'细碎':'极细密';build();});
+$('glaze').addEventListener('input',function(e){state.glaze=+e.target.value;
+  $('vGlaze').textContent=state.glaze<32?'天青微淡':state.glaze<68?'淡天青':'天青稍深';build();});
+$('nails').addEventListener('click',function(e){
+  if(e.target.tagName!=='BUTTON')return;
+  state.nails=+e.target.dataset.n;
+  [].forEach.call(this.querySelectorAll('button'),function(b){b.classList.toggle('on',b===e.target);});
+  build();
+});
+$('lights').addEventListener('click',function(e){
+  if(e.target.tagName!=='BUTTON')return;
+  state.light=e.target.dataset.l;
+  [].forEach.call(this.querySelectorAll('button'),function(b){b.classList.toggle('on',b===e.target);});
+  applyLight();
+});
+$('mark').addEventListener('click',function(){state.mark=!state.mark;this.classList.toggle('on',state.mark);build();});
+$('reset').addEventListener('click',function(){
+  state={crack:58,glaze:50,nails:3,light:'front',mark:true};
+  $('crack').value=58;$('glaze').value=50;$('vCrack').textContent='细碎';$('vGlaze').textContent='淡天青';
+  document.querySelector('#nails button[data-n="3"]').click();
+  document.querySelector('#lights button[data-l="front"]').click();
+  $('mark').classList.add('on');view={yaw:.18,pitch:.34,dist:4.45};build();
+});
+window.addEventListener('resize',function(){
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
+});
+
+/* 调试深链：?bottom=1 翻看底足，?crack=N&glaze=N */
+var params=new URLSearchParams(location.search);
+if(params.get('bottom')) view={yaw:.18,pitch:-1.32,dist:4.05};
+if(params.get('crack')) {state.crack=+params.get('crack');$('crack').value=state.crack;}
+if(params.get('glaze')) {state.glaze=+params.get('glaze');$('glaze').value=state.glaze;}
+
+build();animate();
+})();
+</script>
+</body>
+</html>

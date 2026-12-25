@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>铸物 · 一句话造一件 3D 器物</title>
+<style>
+  :root {
+    --bg: #101114;
+    --bg-2: #17191e;
+    --line: rgba(226, 214, 190, .16);
+    --line-strong: rgba(226, 214, 190, .34);
+    --text: #e8e2d5;
+    --mute: #9a9488;
+    --dim: #6d685f;
+    --gold: #c7a775;
+    --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
+  body { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #stage canvas:active { cursor: grabbing; }
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 65% at 50% 46%, transparent 30%, rgba(8,9,11,.62) 100%);
+  }
+
+  /* 顶栏 */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 30px; pointer-events: none;
+  }
+  .topbar > * { pointer-events: auto; }
+  .brand { display: flex; align-items: baseline; gap: 14px; }
+  .brand h1 {
+    margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 500;
+    letter-spacing: .28em; color: var(--text);
+  }
+  .brand span { font-size: 11px; letter-spacing: .18em; color: var(--dim); }
+  .back {
+    font-size: 12px; letter-spacing: .12em; color: var(--mute);
+    text-decoration: none; border: 1px solid var(--line); padding: 8px 15px;
+    transition: border-color .2s, color .2s;
+  }
+  .back:hover { border-color: var(--line-strong); color: var(--text); }
+
+  /* 左侧铸造台 */
+  .panel-left {
+    position: fixed; z-index: 20; left: 30px; top: 50%; transform: translateY(-50%);
+    width: 300px;
+  }
+  .kicker {
+    font-size: 10px; letter-spacing: .28em; color: var(--gold); text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .lead {
+    font-family: var(--serif); font-size: 15px; line-height: 2; color: var(--mute);
+    margin: 0 0 26px;
+  }
+  .input-row { display: flex; border-bottom: 1px solid var(--line-strong); }
+  #phrase {
+    flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
+    color: var(--text); font-family: var(--serif); font-size: 17px; letter-spacing: .08em;
+    padding: 12px 4px 12px 0;
+  }
+  #phrase::placeholder { color: var(--dim); }
+  .cast-btn {
+    background: transparent; border: 0; color: var(--gold); cursor: pointer;
+    font-family: var(--serif); font-size: 16px; letter-spacing: .2em; padding: 0 4px 0 14px;
+    transition: color .2s, transform .2s;
+  }
+  .cast-btn:hover { color: #f0d6a8; transform: translateX(2px); }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-size: 11px; letter-spacing: .08em; color: var(--mute); cursor: pointer;
+    border: 1px solid var(--line); padding: 5px 10px; background: rgba(255,255,255,.015);
+    transition: all .2s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--line-strong); background: rgba(199,167,117,.08); }
+  .hint {
+    margin-top: 26px; font-size: 11px; line-height: 1.9; color: var(--dim); letter-spacing: .04em;
+  }
+
+  /* 右侧铭牌与调校 */
+  .panel-right {
+    position: fixed; z-index: 20; right: 30px; top: 50%; transform: translateY(-50%);
+    width: 248px; border-left: 1px solid var(--line); padding-left: 22px;
+  }
+  .plate-name {
+    font-family: var(--serif); font-size: 21px; letter-spacing: .16em; margin: 0 0 4px;
+  }
+  .plate-src {
+    font-family: var(--serif); font-size: 12px; color: var(--mute); margin: 0 0 20px;
+    line-height: 1.7; word-break: break-all;
+  }
+  .spec { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; font-size: 11px; margin-bottom: 24px; }
+  .spec dt { color: var(--dim); letter-spacing: .1em; }
+  .spec dd { margin: 0; color: var(--mute); text-align: right; }
+  .section-label {
+    font-size: 10px; letter-spacing: .2em; color: var(--dim); margin: 0 0 10px;
+  }
+  .swatches { display: flex; gap: 8px; margin-bottom: 22px; }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18);
+    cursor: pointer; padding: 0; transition: transform .2s, box-shadow .2s;
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--gold); }
+  .engrave-row { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  #engrave {
+    flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
+    color: var(--text); font-family: var(--serif); font-size: 14px; letter-spacing: .16em;
+    padding: 7px 0;
+  }
+  #engrave::placeholder { color: var(--dim); }
+  .lights { display: flex; gap: 6px; margin-bottom: 24px; }
+  .light-btn {
+    flex: 1; background: transparent; border: 1px solid var(--line); color: var(--mute);
+    font-size: 11px; letter-spacing: .1em; padding: 7px 0; cursor: pointer; transition: all .2s;
+  }
+  .light-btn.on, .light-btn:hover { color: var(--text); border-color: var(--line-strong); background: rgba(199,167,117,.08); }
+  .actions { display: flex; flex-direction: column; gap: 9px; }
+  .act {
+    background: transparent; border: 1px solid var(--line-strong); color: var(--text);
+    font-size: 12px; letter-spacing: .16em; padding: 10px 12px; cursor: pointer;
+    transition: all .2s; text-align: center;
+  }
+  .act:hover { background: rgba(199,167,117,.12); border-color: var(--gold); color: #f2e4c9; }
+  .act.ghost { border-color: var(--line); color: var(--mute); }
+  .act.ghost:hover { color: var(--text); }
+
+  /* 底部提示 */
+  .bottombar {
+    position: fixed; z-index: 20; bottom: 22px; left: 0; right: 0;
+    text-align: center; font-size: 10px; letter-spacing: .2em; color: var(--dim);
+    pointer-events: none;
+  }
+
+  /* 生成提示 */
+  #toast {
+    position: fixed; z-index: 40; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    font-family: var(--serif); font-size: 15px; letter-spacing: .3em; color: var(--gold);
+    opacity: 0; pointer-events: none; transition: opacity .35s;
+  }
+  #toast.show { opacity: 1; }
+
+  @media (max-width: 960px) {
+    .topbar { padding: 16px 18px; }
+    .brand h1 { font-size: 21px; }
+    .brand span { display: none; }
+    .panel-left {
+      left: 18px; right: 18px; width: auto; top: auto; bottom: 18px; transform: none;
+      background: linear-gradient(to top, rgba(16,17,20,.94), rgba(16,17,20,.55) 75%, transparent);
+      padding: 14px 0 4px;
+    }
+    .kicker { margin-bottom: 6px; }
+    .lead { display: none; }
+    .hint { display: none; }
+    .samples { margin-top: 12px; }
+    .topbar .back { padding: 6px 10px; font-size: 11px; }
+    .panel-right {
+      right: 18px; top: 72px; transform: none; width: auto; max-width: calc(100vw - 36px);
+      border: 0; padding: 0; text-align: right;
+    }
+    .plate-name { font-size: 17px; }
+    .plate-src { font-size: 11px; margin-bottom: 10px; max-width: 200px; margin-left: auto; }
+    .spec, .swatches, .section-label, .engrave-row, .lights { display: none; }
+    .actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .act { padding: 6px 9px; font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+    .bottombar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="vignette"></div>
+
+<header class="topbar">
+  <div class="brand"><h1>铸 物</h1><span>ONE SENTENCE, ONE VESSEL</span></div>
+  <a class="back" href="garden.html?open=%E9%93%B8%E7%89%A9">← 回花园</a>
+</header>
+
+<section class="panel-left">
+  <div class="kicker">造 器 台</div>
+  <p class="lead">写一句话，炉火便按这句话的脾气<br>拉出一坯独一无二的器形。</p>
+  <div class="input-row">
+    <input id="phrase" type="text" maxlength="40" placeholder="写一句话…" autocomplete="off">
+    <button class="cast-btn" id="castBtn">铸</button>
+  </div>
+  <div class="samples">
+    <span class="chip">桂花拿铁</span>
+    <span class="chip">庄子 · 逍遥游</span>
+    <span class="chip">风暴与灯塔</span>
+    <span class="chip">宋茶一盏</span>
+    <span class="chip">来不及也没关系</span>
+    <span class="chip">山木与远岫</span>
+  </div>
+  <div class="hint">拖动旋转 · 滚轮缩放 · 双击回正<br>每一句只铸一器，换句即另起一坯</div>
+</section>
+
+<aside class="panel-right">
+  <h2 class="plate-name" id="plateName">—</h2>
+  <p class="plate-src" id="plateSrc">等待开炉</p>
+  <dl class="spec" id="spec"></dl>
+  <p class="section-label">釉 色</p>
+  <div class="swatches" id="swatches"></div>
+  <p class="section-label">刻 字</p>
+  <div class="engrave-row"><input id="engrave" maxlength="6" placeholder="刻两字"></div>
+  <p class="section-label">布 光</p>
+  <div class="lights">
+    <button class="light-btn on" data-light="key">侧光</button>
+    <button class="light-btn" data-light="top">顶光</button>
+    <button class="light-btn" data-light="rim">轮廓</button>
+  </div>
+  <div class="actions">
+    <button class="act" id="saveBtn">导出器物卡</button>
+    <button class="act ghost" id="regenBtn">再铸一件</button>
+  </div>
+</aside>
+
+<div class="bottombar">铸 物 · 文 字 成 形</div>
+<div id="toast">开 炉</div>
+
+<script src="vendor/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ============ 文字 → 器形参数 ============ */
+  function hashText(s) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function rngFrom(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  var GLAZES = [
+    { name: '天青', hex: '#8fb5ad' }, { name: '影青', hex: '#b9d3cf' },
+    { name: '霁蓝', hex: '#24456e' }, { name: '窑变', hex: '#8e3b32' },
+    { name: '茶叶末', hex: '#6b6242' }, { name: '米白', hex: '#e2d8c4' },
+    { name: '墨黑', hex: '#2b2d31' }, { name: '奶褐', hex: '#b9906f' }
+  ];
+  var NAME_PRE = ['青', '素', '静', '远', '意', '听', '枕', '半', '一', '无'];
+  var NAME_SUF = {
+    cup: ['盏', '瓯', '杯', '盅'],
+    bottle: ['瓶', '尊', '觚'],
+    jar: ['罐', '罍', '坛'],
+    bowl: ['钵', '碗', '盆']
+  };
+
+  function makeVesselParams(text) {
+    var t = (text || '').trim() || '无题';
+    var seed = hashText(t);
+    var r = rngFrom(seed);
+    var has = function (arr) { for (var i = 0; i < arr.length; i++) if (t.indexOf(arr[i]) >= 0) return true; return false; };
+
+    var families = ['bottle', 'jar', 'cup', 'bowl'];
+    var p = {
+      family: families[seed % families.length],
+      height: 1.55 + r() * 0.9,
+      belly: 0.62 + r() * 0.30,
+      neck: 0.26 + r() * 0.24,
+      foot: 0.30 + r() * 0.16,
+      lip: 0.30 + r() * 0.22,
+      shoulder: 0.52 + r() * 0.24,
+      glaze: GLAZES[Math.floor(r() * GLAZES.length)].hex,
+      roughness: 0.20 + r() * 0.22,
+      crackle: 0.25 + r() * 0.55,
+      asymmetry: 0,
+      pattern: Math.floor(r() * 3)
+    };
+
+    if (has(['茶', '杯', '盏', '拿铁', '咖啡', '茶盏'])) {
+      p.family = 'cup';
+      p.height = 0.92 + r() * 0.24; p.lip = 0.66 + r() * 0.14;
+      p.belly = 0.62 + r() * 0.14; p.neck = 0.58 + r() * 0.10; p.foot = 0.28 + r() * 0.08;
+    } else if (has(['瓶', '花瓶', '插花', '折枝'])) {
+      p.family = 'bottle';
+      p.height = 2.2 + r() * 0.5; p.neck = 0.15 + r() * 0.09;
+      p.lip = 0.22 + r() * 0.08; p.belly = 0.60 + r() * 0.16;
+    } else if (has(['罐', '藏', '坛', '贮'])) {
+      p.family = 'jar';
+      p.height = 1.35 + r() * 0.35; p.belly = 0.86 + r() * 0.16;
+      p.neck = 0.42 + r() * 0.10; p.lip = 0.40 + r() * 0.10;
+    } else if (has(['碗', '钵', '盆'])) {
+      p.family = 'bowl';
+      p.height = 0.78 + r() * 0.20; p.lip = 0.88 + r() * 0.14;
+      p.belly = 0.78; p.foot = 0.32;
+    }
+    if (has(['风暴', '海', '夜', '雷', '雨', '灯塔'])) {
+      p.glaze = '#24456e'; p.crackle = 0.85; p.roughness = 0.28;
+      p.asymmetry = 0.04;
+    }
+    if (has(['桂', '秋', '奶', '拿铁', '黄昏', '暖'])) {
+      p.glaze = '#b9906f'; p.crackle = 0.35; p.roughness = 0.24;
+    }
+    if (has(['庄', '道', '山', '云', '竹', '岫', '远'])) {
+      p.glaze = r() > .45 ? '#8fb5ad' : '#6b6242';
+      p.asymmetry = 0.09; p.crackle = 0.45;
+    }
+    if (has(['墨', '黑', '砚', '碑'])) { p.glaze = '#2b2d31'; p.roughness = 0.18; }
+    if (has(['雪', '月', '白', '霜'])) { p.glaze = '#e2d8c4'; p.roughness = 0.30; }
+    if (has(['火', '赤', '红', '烧'])) { p.glaze = '#8e3b32'; p.crackle = 0.7; }
+
+    p.seed = seed;
+    p.inscription = t.replace(/[\s·，。、！？：；「」『』（）()\[\]【】.,!?;:'"\-—]/g, '').slice(0, 3) || '无题';
+    var suf = NAME_SUF[p.family];
+    p.name = NAME_PRE[seed % NAME_PRE.length] + suf[(seed >>> 5) % suf.length];
+    return p;
+  }
+
+  /* ============ 器型族剖面 → LatheGeometry（阶跃 28 点剖面扩展为四族） ============ */
+  function buildVesselGeometry(p) {
+    var H = Math.max(0.2, p.height);
+    var R = Math.max(0.1, p.belly);
+    var F = Math.max(0.05, p.foot);
+    var N = Math.max(0.05, p.neck);
+    var L = Math.max(0.05, p.lip);
+    var S = clamp(p.shoulder, 0.5, 0.82);
+    var t = Math.max(0.025, R * 0.065);
+    var y12 = 0.47 + (S - 0.47) * 0.35;
+    var y13 = 0.47 + (S - 0.47) * 0.70;
+    var y15 = S + (1 - S) * 0.25;
+    var y16 = S + (1 - S) * 0.55;
+    var y17 = S + (1 - S) * 0.80;
+    var y21 = S + (1 - S) * 0.78;
+    var y22 = S + (1 - S) * 0.38;
+    var y23 = S - 0.03;
+    var y24 = Math.min(y23 - 0.04, 0.47 + (S - 0.47) * 0.45);
+    var fam = p.family || 'bottle';
+
+    var outer, inner;
+    if (fam === 'cup') {
+      outer = [
+        [0,.02],[F*.5,.01],[F*.85,0],[F,.02],[F*1.02,.05],[F*.92,.08],
+        [R*.55,.14],[R*.78,.24],[R*.92,.38],[R,.52],[R*.98,.66],
+        [L*.94,.80],[L*.98,.93],[L,1]
+      ];
+      inner = [
+        [L-t,1],[L*.92-t,.90],[R*.90-t,.70],[R*.80-t,.50],[R*.62-t,.30],[F*.5,.16],[0,.15]
+      ];
+    } else if (fam === 'jar') {
+      outer = [
+        [0,.02],[F*.5,.01],[F*.9,0],[F,.03],[F*1.02,.06],[F*.9,.10],
+        [R*.58,.17],[R*.86,.28],[R,.44],[R*.98,.58],[R*.86,.70],
+        [N*1.18,.80],[N*1.05,.89],[L,.96],[L*1.02,1]
+      ];
+      inner = [
+        [L-t,1],[N*.92,.89],[R*.74,.76],[R*.82,.56],[R*.78,.38],[R*.52,.20],[0,.14]
+      ];
+    } else if (fam === 'bowl') {
+      outer = [
+        [0,.02],[F*.5,.01],[F*.9,0],[F,.03],[F*1.02,.07],[F*.92,.11],
+        [R*.55,.20],[R*.80,.34],[R*.94,.50],[L*.98,.74],[L*.99,.90],[L,1]
+      ];
+      inner = [
+        [L-t,1],[L*.92-t,.86],[R*.86-t,.60],[R*.72-t,.38],[F*.5,.18],[0,.16]
+      ];
+    } else {
+      outer = [
+        [0,.02],[F*.4,.01],[F*.8,0],[F,.01],[F*1.03,.04],[F,.07],[F*.8,.09],
+        [R*.45,.13],[R*.75,.20],[R*.94,.29],[R,.38],[R*.98,.47],[R*.86,y12],
+        [R*.68,y13],[R*.48,S],[N*1.1,y15],[N,y16],[N*.98,y17],[L*.96,.95],[L,1]
+      ];
+      inner = [
+        [L-t,1],[N+t*.25,y21],[N+t*.55,y22],[R*.38+t,y23],[R*.68+t,y24],
+        [R*.78+t,.32],[R*.42+t,.20],[0,.13]
+      ];
+    }
+    var pts = outer.concat(inner).map(function (v) { return new THREE.Vector2(v[0], v[1] * H); });
+    var geo = new THREE.LatheGeometry(pts, 96);
+    var a = p.asymmetry || 0;
+    if (a > 0) {
+      var pos = geo.attributes.position;
+      var phase = ((p.seed >>> 0) / 4294967296) * Math.PI * 2;
+      for (var i = 0; i < pos.count; i++) {
+        var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        var rr = Math.hypot(x, z);
+        if (rr < 1e-5) continue;
+        var th = Math.atan2(z, x), yn = y / H;
+        var w = a * (0.65 * Math.sin(th * 2 + yn * 3.2 + phase) + 0.35 * Math.sin(th * 3 - yn * 2.4 + phase * 1.7));
+        var nr = rr * (1 + w) + a * 0.06 * Math.sin(yn * 4.0 + phase);
+        var cx = a * 0.05 * Math.sin(yn * 2.2 + phase);
+        var cz = a * 0.05 * Math.cos(yn * 1.8 + phase);
+        pos.setXYZ(i, cx + Math.cos(th) * nr, y, cz + Math.sin(th) * nr);
+      }
+      pos.needsUpdate = true;
+      geo.computeVertexNormals();
+    }
+    geo.computeBoundingSphere();
+    return geo;
+  }
+
+  /* ============ 程序化釉面纹理（开片 / 弦纹 / 刻字） ============ */
+  function makeSurfaceTexture(p, inscription) {
+    var W = 1024, Hh = 512;
+    var c = document.createElement('canvas'); c.width = W; c.height = Hh;
+    var g = c.getContext('2d');
+    var base = new THREE.Color(p.glaze);
+    var baseCSS = '#' + base.getHexString();
+    g.fillStyle = baseCSS; g.fillRect(0, 0, W, Hh);
+
+    var r = rngFrom(p.seed ^ 0x9e3779b9);
+    // 窑变云斑
+    for (var i = 0; i < 26; i++) {
+      var cx = r() * W, cy = r() * Hh, rad = 30 + r() * 130;
+      var gr = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      var dark = r() > .5;
+      gr.addColorStop(0, dark ? 'rgba(20,26,30,.12)' : 'rgba(255,250,235,.10)');
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fill();
+    }
+    // 弦纹
+    if (p.pattern !== 1) {
+      g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 2;
+      for (var k = 0; k < 3; k++) {
+        var y = Hh * (0.24 + k * 0.035);
+        g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+      }
+    }
+    // 开片裂纹
+    var lines = Math.floor(p.crackle * 46);
+    g.strokeStyle = 'rgba(24,22,18,' + (0.10 + p.crackle * 0.16).toFixed(3) + ')';
+    g.lineWidth = 1;
+    for (var j = 0; j < lines; j++) {
+      var x = r() * W, y2 = r() * Hh;
+      g.beginPath(); g.moveTo(x, y2);
+      var segs = 3 + Math.floor(r() * 4), px = x, py = y2;
+      for (var s = 0; s < segs; s++) {
+        px += (r() - .5) * 42; py += (r() - .5) * 108;
+        g.lineTo(px, py);
+      }
+      g.stroke();
+    }
+    // 刻字：竖排两到三字；横向乘 2 补偿圆周 UV 与高度 UV 的比例差
+    var txt = (inscription || '').slice(0, 3);
+    if (txt) {
+      var fs = txt.length === 1 ? 42 : txt.length === 2 ? 36 : 30;
+      g.save();
+      g.translate(W * 0.5, Hh * 0.50);
+      g.scale(1.55, 1);
+      g.font = fs + 'px "Songti SC","STSong",serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = 'rgba(28,25,20,.38)';
+      g.shadowColor = 'rgba(255,255,255,.24)'; g.shadowBlur = 2; g.shadowOffsetX = 1; g.shadowOffsetY = 1;
+      for (var m = 0; m < txt.length; m++) g.fillText(txt[m], 0, (m - (txt.length - 1) / 2) * (fs * 1.16));
+      g.restore();
+    }
+    var tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    // 把画在纹理正中(u=0.5)的刻字移到几何正面(u=0)，避开接缝
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.offset.x = 0.5;
+    return tex;
+  }
+
+  /* ============ 暗场摄影棚 ============ */
+  function createStudio(scene, renderer) {
+    scene.background = new THREE.Color('#101114');
+    scene.fog = new THREE.FogExp2('#101114', 0.055);
+
+    // 程序化 equirect 环境贴图：暗棚 + 顶部柔光条 + 侧灯
+    var ec = document.createElement('canvas'); ec.width = 512; ec.height = 256;
+    var eg = ec.getContext('2d');
+    var bg = eg.createLinearGradient(0, 0, 0, 256);
+    bg.addColorStop(0, '#5c6068'); bg.addColorStop(.35, '#2a2d33');
+    bg.addColorStop(.6, '#14161a'); bg.addColorStop(1, '#0a0b0d');
+    eg.fillStyle = bg; eg.fillRect(0, 0, 512, 256);
+    var soft = eg.createRadialGradient(150, 60, 4, 150, 60, 95);
+    soft.addColorStop(0, 'rgba(255,244,220,.95)'); soft.addColorStop(1, 'rgba(255,244,220,0)');
+    eg.fillStyle = soft; eg.fillRect(0, 0, 512, 256);
+    var cool = eg.createRadialGradient(400, 90, 4, 400, 90, 80);
+    cool.addColorStop(0, 'rgba(175,205,235,.65)'); cool.addColorStop(1, 'rgba(175,205,235,0)');
+    eg.fillStyle = cool; eg.fillRect(0, 0, 512, 256);
+    var envTex = new THREE.CanvasTexture(ec);
+    envTex.mapping = THREE.EquirectangularReflectionMapping;
+    envTex.colorSpace = THREE.SRGBColorSpace;
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromEquirectangular(envTex).texture;
+    envTex.dispose(); pmrem.dispose();
+
+    var key = new THREE.DirectionalLight(0xfff0d8, 2.6);
+    key.position.set(4.2, 6.0, 4.0); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = .5; key.shadow.camera.far = 20;
+    key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+    key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+    key.shadow.bias = -0.0005;
+    scene.add(key);
+
+    var rim = new THREE.SpotLight(0x9ec2e8, 3.2, 22, Math.PI / 4, .7, 1);
+    rim.position.set(-4.5, 4.2, -3.5); rim.target.position.set(0, 1, 0);
+    scene.add(rim); scene.add(rim.target);
+
+    var fill = new THREE.AmbientLight(0x8c8a84, 0.35);
+    scene.add(fill);
+
+    var floor = new THREE.Mesh(
+      new THREE.CircleGeometry(7, 64),
+      new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: .78, metalness: .12 })
+    );
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -0.005;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    var disc = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.55, 1.62, 0.035, 96),
+      new THREE.MeshStandardMaterial({ color: 0x1b1d21, roughness: .38, metalness: .32 })
+    );
+    disc.position.y = -0.02; disc.receiveShadow = true;
+    scene.add(disc);
+
+    return { key: key, rim: rim, fill: fill };
+  }
+
+  /* ============ 场景装配 ============ */
+  var stage = document.getElementById('stage');
+  var renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+  stage.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, .1, 100);
+  var lights = createStudio(scene, renderer);
+  var group = new THREE.Group();
+  scene.add(group);
+
+  var state = {
+    p: null, mesh: null, tex: null, phrase: '', inscription: '',
+    yaw: 0.5, pitch: 0.12, dist: 5.6, autoRotate: true,
+    dragging: false, lastX: 0, lastY: 0, transition: 1, lightMode: 'key'
+  };
+
+  function fitCamera() {
+    var h = state.p ? state.p.height : 1.8;
+    var base = clamp(h * 2.85, 4.6, 7.2);
+    state.dist = base * (innerWidth < 960 ? 1.25 : 1);
+    state.yaw = 0.14; state.pitch = 0.10;
+  }
+  function updateCamera() {
+    var h = state.p ? state.p.height * 0.46 : 0.8;
+    camera.position.set(
+      Math.sin(state.yaw) * Math.cos(state.pitch) * state.dist,
+      h + Math.sin(state.pitch) * state.dist,
+      Math.cos(state.yaw) * Math.cos(state.pitch) * state.dist
+    );
+    camera.lookAt(0, h, 0);
+  }
+  function applyLightMode(mode) {
+    state.lightMode = mode;
+    if (mode === 'key') {
+      lights.key.position.set(4.2, 6.0, 4.0); lights.key.intensity = 2.6;
+      lights.rim.intensity = 3.2; lights.fill.intensity = .35;
+    } else if (mode === 'top') {
+      lights.key.position.set(0.6, 7.5, 1.6); lights.key.intensity = 3.1;
+      lights.rim.intensity = 1.6; lights.fill.intensity = .45;
+    } else {
+      lights.key.position.set(2.0, 3.6, -4.5); lights.key.intensity = 1.1;
+      lights.rim.intensity = 5.4; lights.fill.intensity = .18;
+    }
+    document.querySelectorAll('.light-btn').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.light === mode);
+    });
+  }
+
+  function buildVessel(text, withFit) {
+    var p = makeVesselParams(text);
+    state.p = p; state.phrase = text;
+    state.inscription = p.inscription;
+    document.getElementById('engrave').value = p.inscription;
+
+    if (state.mesh) {
+      group.remove(state.mesh);
+      state.mesh.geometry.dispose();
+      state.mesh.material.dispose();
+      if (state.tex) state.tex.dispose();
+    }
+    state.tex = makeSurfaceTexture(p, state.inscription);
+    var mat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, map: state.tex,
+      roughness: clamp(p.roughness + p.crackle * 0.05, 0.06, 0.7), metalness: 0.04,
+      clearcoat: 0.9, clearcoatRoughness: 0.05 + p.crackle * 0.22,
+      sheen: 0.35, sheenRoughness: 0.55,
+      sheenColor: new THREE.Color(p.glaze).lerp(new THREE.Color(0xffffff), 0.28),
+      specularIntensity: 0.85, specularColor: new THREE.Color(0xffffff),
+      envMapIntensity: 0.95, side: THREE.DoubleSide
+    });
+    var mesh = new THREE.Mesh(buildVesselGeometry(p), mat);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    group.add(mesh); state.mesh = mesh;
+    group.scale.setScalar(0.82); state.transition = 0;
+
+    renderPlate(); renderSwatches();
+    if (withFit !== false) fitCamera();
+    toast('开 炉');
+  }
+  function reSurface() {
+    if (!state.mesh) return;
+    if (state.tex) state.tex.dispose();
+    state.tex = makeSurfaceTexture(state.p, state.inscription);
+    state.mesh.material.map = state.tex;
+    state.mesh.material.needsUpdate = true;
+  }
+
+  function renderPlate() {
+    var p = state.p; if (!p) return;
+    document.getElementById('plateName').textContent = p.name;
+    document.getElementById('plateSrc').textContent = '「' + state.phrase + '」';
+    var glazeName = (GLAZES.filter(function (g) { return g.hex.toLowerCase() === p.glaze.toLowerCase(); })[0] || {}).name || '窑变';
+    var famName = { cup: '盏', bottle: '瓶', jar: '罐', bowl: '钵' }[p.family] || '器';
+    document.getElementById('spec').innerHTML =
+      '<dt>器 型</dt><dd>' + famName + '</dd>' +
+      '<dt>釉 色</dt><dd>' + glazeName + '</dd>' +
+      '<dt>器 高</dt><dd>' + (p.height * 10).toFixed(1) + ' 分</dd>' +
+      '<dt>腹 径</dt><dd>' + (p.belly * 10).toFixed(1) + ' 分</dd>' +
+      '<dt>开 片</dt><dd>' + Math.round(p.crackle * 100) + ' %</dd>' +
+      '<dt>坯 号</dt><dd>' + (p.seed % 100000).toString().padStart(5, '0') + '</dd>';
+  }
+  function renderSwatches() {
+    var box = document.getElementById('swatches'); box.innerHTML = '';
+    GLAZES.forEach(function (g) {
+      var b = document.createElement('button');
+      b.className = 'swatch' + (g.hex.toLowerCase() === state.p.glaze.toLowerCase() ? ' on' : '');
+      b.style.background = g.hex; b.title = g.name;
+      b.onclick = function () {
+        state.p.glaze = g.hex;
+        state.mesh.material.color.setHex(0xffffff);
+        reSurface(); renderPlate(); renderSwatches();
+      };
+      box.appendChild(b);
+    });
+  }
+  var toastTimer;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 950);
+  }
+
+  /* ============ 交互 ============ */
+  var cv = renderer.domElement;
+  cv.addEventListener('pointerdown', function (e) {
+    state.dragging = true; state.autoRotate = false;
+    state.lastX = e.clientX; state.lastY = e.clientY;
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!state.dragging) return;
+    state.yaw -= (e.clientX - state.lastX) * 0.008;
+    state.pitch = clamp(state.pitch + (e.clientY - state.lastY) * 0.005, -0.35, 0.75);
+    state.lastX = e.clientX; state.lastY = e.clientY;
+  });
+  cv.addEventListener('pointerup', function () { state.dragging = false; });
+  cv.addEventListener('pointercancel', function () { state.dragging = false; });
+  cv.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    state.dist = clamp(state.dist + e.deltaY * 0.0035, 3.2, 10.5);
+  }, { passive: false });
+  cv.addEventListener('dblclick', function () { fitCamera(); state.autoRotate = true; });
+
+  function cast() {
+    var v = document.getElementById('phrase').value.trim();
+    if (!v) { toast('先写一句话'); return; }
+    buildVessel(v, true);
+  }
+  document.getElementById('castBtn').onclick = cast;
+  document.getElementById('phrase').addEventListener('keydown', function (e) { if (e.key === 'Enter') cast(); });
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () { document.getElementById('phrase').value = c.textContent; cast(); };
+  });
+  document.getElementById('engrave').addEventListener('input', function (e) {
+    state.inscription = e.target.value.trim(); reSurface();
+  });
+  document.querySelectorAll('.light-btn').forEach(function (b) {
+    b.onclick = function () { applyLightMode(b.dataset.light); };
+  });
+  document.getElementById('regenBtn').onclick = function () {
+    var v = document.getElementById('phrase').value.trim();
+    if (!v) return;
+    buildVessel(v + ' ' + Math.floor(Math.random() * 999), true);
+  };
+
+  /* 导出器物卡 */
+  document.getElementById('saveBtn').onclick = function () {
+    renderer.render(scene, camera);
+    var W = 1080, Hh = 1350;
+    var c = document.createElement('canvas'); c.width = W; c.height = Hh;
+    var g = c.getContext('2d');
+    g.fillStyle = '#101114'; g.fillRect(0, 0, W, Hh);
+    var gr = g.createRadialGradient(W / 2, Hh * .42, 60, W / 2, Hh * .42, 620);
+    gr.addColorStop(0, 'rgba(199,167,117,.10)'); gr.addColorStop(1, 'rgba(16,17,20,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
+    g.strokeStyle = 'rgba(226,214,190,.22)'; g.lineWidth = 1;
+    g.strokeRect(46, 46, W - 92, Hh - 92);
+
+    // 把 3D 画面裁成方形放进卡片上半部
+    var src = renderer.domElement;
+    var sw = src.width, sh = src.height;
+    var side = Math.min(sw, sh) * 0.86;
+    var sx = (sw - side) / 2, sy = (sh - side) / 2;
+    g.drawImage(src, sx, sy, side, side, 90, 120, W - 180, W - 180);
+
+    g.textAlign = 'center';
+    g.fillStyle = '#c7a775'; g.font = '20px "Songti SC",serif';
+    g.fillText('铸  物', W / 2, 1050);
+    g.fillStyle = '#e8e2d5'; g.font = '44px "Songti SC",serif';
+    g.fillText(state.p.name, W / 2, 1118);
+    g.fillStyle = '#9a9488'; g.font = '24px "Songti SC",serif';
+    var phrase = state.phrase.length > 22 ? state.phrase.slice(0, 22) + '…' : state.phrase;
+    g.fillText('「' + phrase + '」', W / 2, 1172);
+    g.fillStyle = '#6d685f'; g.font = '17px -apple-system,sans-serif';
+    g.fillText('坯号 ' + (state.p.seed % 100000).toString().padStart(5, '0') + '  ·  一句话造一件器物', W / 2, 1236);
+
+    var a = document.createElement('a');
+    a.download = '铸物-' + state.p.name + '.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    toast('已 存 图');
+  };
+
+  function resize() {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  }
+  addEventListener('resize', resize);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (state.autoRotate && !state.dragging) state.yaw += 0.0032;
+    if (state.transition < 1) {
+      state.transition = Math.min(1, state.transition + 0.045);
+      var e = 1 - Math.pow(1 - state.transition, 3);
+      group.scale.setScalar(0.82 + 0.18 * e);
+    }
+    updateCamera();
+    renderer.render(scene, camera);
+  }
+
+  /* 初始器：读深链 ?text= 或默认句 */
+  var params = new URLSearchParams(location.search);
+  var initial = params.get('text') || '桂花拿铁';
+  document.getElementById('phrase').value = initial;
+  buildVessel(initial, true);
+  applyLightMode('key');
+  animate();
+})();
+</script>
+</body>
+</html>

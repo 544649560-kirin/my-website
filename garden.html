@@ -97,41 +97,54 @@
     pointer-events: auto;
   }
   .node.dim { opacity: .13; filter: grayscale(1); pointer-events: none; }
+  .node-sigil { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
   .node-mark {
-    position: relative; width: 64px; height: 64px; border-radius: 50%;
-    background: var(--paper); border: 1px solid var(--border-strong);
+    position: relative; width: 72px; height: 72px; border-radius: 50%;
+    background: var(--paper); border: 1.5px solid var(--border-strong);
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--serif); font-size: 22px; color: var(--ink);
     transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease;
-    box-shadow: 0 3px 14px rgba(28,27,24,.06);
+    box-shadow: 0 4px 16px rgba(28,27,24,.08);
     overflow: hidden;
   }
   .node-mark .thumb {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    opacity: .48; filter: saturate(.4) contrast(.96); transition: opacity .3s, filter .3s;
+    opacity: .94; filter: saturate(.78) contrast(.98);
+    transition: transform .35s ease, filter .3s;
   }
-  .node-mark::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(245,241,232,.62) 0%, rgba(245,241,232,.15) 75%); z-index: 1; pointer-events: none; }
-  .node-mark .glyph { position: relative; z-index: 2; text-shadow: 0 1px 6px rgba(245,241,232,.9); }
   .node:hover .node-mark, .node.active .node-mark {
-    transform: translateY(-4px) scale(1.08);
+    transform: translateY(-4px) scale(1.07);
     border-color: var(--celadon);
-    box-shadow: 0 10px 26px rgba(28,27,24,.13);
+    box-shadow: 0 12px 28px rgba(28,27,24,.16);
   }
-  .node:hover .thumb, .node.active .thumb { opacity: .95; filter: saturate(.9); }
+  .node:hover .thumb, .node.active .thumb { transform: scale(1.08); filter: saturate(1.05); }
   .node.accent .node-mark {
-    border-color: var(--vermilion); color: var(--vermilion);
-    box-shadow: 0 0 0 5px rgba(182,59,46,.06), 0 4px 16px rgba(182,59,46,.10);
+    border-color: var(--vermilion);
+    box-shadow: 0 0 0 5px rgba(182,59,46,.07), 0 6px 20px rgba(182,59,46,.14);
   }
-  .node.accent .glyph { text-shadow: none; }
+  .node-badge {
+    position: absolute; top: -4px; right: -4px; z-index: 3;
+    width: 24px; height: 24px; border-radius: 2px;
+    background: var(--paper); border: 1px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 12px; font-weight: 600;
+    box-shadow: 0 2px 6px rgba(28,27,24,.08);
+  }
+  .b-painting { color: var(--celadon); }
+  .b-video { color: var(--vermilion); }
+  .b-writing { color: var(--ink); }
+  .b-interactive { color: var(--ochre); }
+  .b-project { color: var(--jade); }
+  .b-tool { color: var(--ink-soft); }
   .node-label {
-    font-family: var(--serif); font-size: 13px; letter-spacing: .06em; color: var(--ink-soft);
-    max-width: 146px; text-align: center; line-height: 1.5; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
+    font-family: var(--serif); font-size: 14px; font-weight: 500; letter-spacing: .04em;
+    color: var(--ink); max-width: 190px; text-align: center; line-height: 1.5;
+    padding: 2px 8px; background: rgba(245,241,232,.86);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .node.active .node-label, .node:hover .node-label { color: var(--ink); }
+  .node.active .node-label, .node:hover .node-label { color: var(--vermilion); }
   .node-star {
-    position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%;
-    background: var(--vermilion); border: 2px solid var(--paper); z-index: 2;
+    position: absolute; top: -5px; left: -5px; width: 13px; height: 13px; border-radius: 50%;
+    background: var(--vermilion); border: 2px solid var(--paper); z-index: 3;
   }
   /* 悬停浮签 */
   .node-peek {
@@ -202,7 +215,7 @@
   .controls { position: fixed; right: 24px; bottom: 20px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; transition: opacity .3s ease; }
   .zoom-group { display: flex; gap: 4px; }
   #minimap {
-    width: 168px; height: 112px; background: rgba(250,247,240,.88); border: 1px solid var(--border);
+    width: 140px; height: 94px; background: rgba(250,247,240,.88); border: 1px solid var(--border);
     box-shadow: 0 4px 18px rgba(28,27,24,.05); cursor: pointer; display: block;
   }
   .tour-bar {
@@ -481,8 +494,14 @@
       target.k = k;
       target.x = innerWidth / 2 - 430 * k;
       target.y = innerHeight / 2 - 340 * k;
-      startAnim();
-    } else fitFull();
+    } else {
+      // 桌面默认落进畫院，全尺寸可读；「看全园」才缩成总览
+      const k = 0.88;
+      target.k = k;
+      target.x = innerWidth / 2 - 760 * k;
+      target.y = innerHeight / 2 - 385 * k;
+    }
+    startAnim();
   }
   function focusNode(n, scale) {
     const k = scale || Math.max(0.78, Math.min(1.15, innerWidth / 1350));
@@ -544,7 +563,15 @@
 
   // 游线：院心连园心，院心连节点
   const courtCenters = { painting: [620, 400], writing: [1770, 390], making: [640, 1060], tea: [1740, 1050] };
+  const courtBounds = {
+    painting: [60, 40, 1060, 580], writing: [1200, 40, 940, 580],
+    making: [60, 690, 1060, 560], tea: [1200, 690, 940, 560]
+  };
   let pathStr = '';
+  Object.keys(courtBounds).forEach(id => {
+    const [x, y, w, h] = courtBounds[id];
+    pathStr += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="rgba(74,124,89,0.025)" stroke="rgba(28,27,24,0.11)" stroke-width="1" stroke-dasharray="2 7"/>`;
+  });
   Object.keys(courtCenters).forEach(id => {
     const [cx, cy] = courtCenters[id];
     const mx = (cx + HEART.x) / 2, my = (cy + HEART.y) / 2;
@@ -557,9 +584,11 @@
   });
   pathsEl.innerHTML = pathStr;
 
-  function glyphOf(n) {
-    return n.seal || (n.title.replace(/[·\s·]/g, '').charAt(0) || '記').slice(0, 1);
-  }
+  const BADGE = {
+    '绘画': ['畫', 'b-painting'], '影像': ['影', 'b-video'],
+    '写作': ['文', 'b-writing'], '互动': ['器', 'b-interactive'],
+    '项目': ['項', 'b-project'], '器物': ['物', 'b-tool']
+  };
   nodes.forEach(n => {
     const el = document.createElement('div');
     el.className = 'node' + (n.accent ? ' accent' : '');
@@ -568,7 +597,8 @@
     el.style.top = n.y + 'px';
     const thumb = n.image ? `<img class="thumb" src="${n.image}" alt="" loading="lazy">` : '';
     const peek = n.image ? `<div class="node-peek"><img src="${n.image}" alt=""><p>${esc(n.title)}</p></div>` : '';
-    el.innerHTML = `${peek}<div class="node-mark">${thumb}<span class="glyph">${esc(glyphOf(n))}</span><span class="node-star" style="display:none"></span></div><div class="node-label">${esc(n.title)}</div>`;
+    const badge = BADGE[n.kind] || ['記', 'b-tool'];
+    el.innerHTML = `${peek}<div class="node-sigil"><div class="node-mark">${thumb}</div><span class="node-badge ${badge[1]}">${badge[0]}</span><span class="node-star" style="display:none"></span></div><div class="node-label">${esc(n.title)}</div>`;
     el.addEventListener('click', e => { e.stopPropagation(); if (dragMoved) return; openNode(n); });
     n.el = el;
     nodesEl.appendChild(el);
@@ -887,7 +917,8 @@
 
   // 深链：?open=标题 直接展开札记；?tour=1 自动开始顺游
   const params = new URLSearchParams(location.search);
-  if (params.get('open')) {
+  if (params.get('view') === 'all') { fitFull(); hideIntro(); }
+  else if (params.get('open')) {
     const key = params.get('open').toLowerCase();
     const found = nodes.find(n => n.title.toLowerCase() === key || n.title.toLowerCase().includes(key));
     if (found) { hideIntro(); setTimeout(() => openNode(found), 200); }

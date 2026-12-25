@@ -181,6 +181,27 @@ const siteData = {
             <h4>直接打开</h4>
             <p><a href="kirin-leather/" target="_blank" rel="noopener">进入宣传页 ↗</a></p>
           `
+        },
+        {
+          index: '肆',
+          seal: '莊',
+          name: '庄子 · 解忧签',
+          desc: '八支竹签，每支一句《庄子》原文配一句白话回怼。今天的内耗，两千三百年前有人回过。',
+          bgImage: 'art-song-tea.jpg',
+          url: 'zhuangzi-lots.html',
+          meta: [
+            { text: '可交互', status: true },
+            { text: '庄子 · 抽签 · 八支', status: false }
+          ],
+          detail: `
+            <p>一只竹签筒，八支签，对应八种常见的内耗：什么都想学、被评价、改不了的现实、关系耗损、比较同龄人、怕来不及、被工具牵着走、急着要结果。</p>
+            <h4>怎么玩</h4>
+            <p>点签筒或「摇一支签」，竹签晃动后抽出一支：先读到《庄子》原文与出处，再读到一句白话回怼。可复制签文，已抽过的签会记在下方签簿里，八支抽齐后可重置。</p>
+            <h4>分寸</h4>
+            <p>八条原文逐条核过出处（《养生主》《逍遥游》《人间世》《大宗师》《齐物论》《山木》）；白话回怼由阶跃 step-canvas-internal 起草、人工校订，只求具体、不熬鸡汤。进度存在本机。</p>
+            <h4>直接打开</h4>
+            <p><a href="zhuangzi-lots.html" target="_blank" rel="noopener">进入解忧签 ↗</a></p>
+          `
         }
       ]
     },

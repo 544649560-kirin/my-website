@@ -51,9 +51,33 @@
   .order .k{font-size:10px;letter-spacing:.3em;color:var(--ember);margin-bottom:6px}
   .order h3{font-size:14px;letter-spacing:.12em;font-weight:500;margin-bottom:6px}
   .order p{font-size:11.5px;line-height:1.7;color:#6a655d}
+  .order .goal{font-size:10.5px;line-height:1.6;color:#4e7f85;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
   .checks{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
   .checks span{font-size:10px;letter-spacing:.08em;padding:3px 7px;border:1px solid var(--line);color:#8c877f}
   .checks span.ok{border-color:rgba(111,159,164,.6);color:#4e7f85;background:rgba(111,159,164,.08)}
+  .watch{display:flex;gap:6px;margin:0 0 12px}
+  .wcell{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.42);padding:7px 8px 6px}
+  .wcell .wt{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.14em;color:#8a847c}
+  .wcell .wt i{width:6px;height:6px;border-radius:50%;background:#bdb9b0;display:inline-block;flex:none}
+  .wcell .ws{font-size:10px;line-height:1.45;color:#8a847c;margin-top:4px}
+  .wcell.warn{border-color:rgba(176,132,68,.55);background:rgba(206,160,88,.10)}
+  .wcell.warn .wt i{background:#c08a44}.wcell.warn .wt,.wcell.warn .ws{color:#8f672f}
+  .wcell.danger{border-color:rgba(165,72,58,.55);background:rgba(176,96,68,.11)}
+  .wcell.danger .wt i{background:#a5483a}.wcell.danger .wt,.wcell.danger .ws{color:#9a4638}
+  .wcell.good{border-color:rgba(111,159,164,.55);background:rgba(111,159,164,.09)}
+  .wcell.good .wt i{background:#5e9297}.wcell.good .wt,.wcell.good .ws{color:#4e7f85}
+  .verdict{font-size:12px;line-height:1.7;padding:9px 11px;margin:8px 0 10px;
+    border-left:2px solid var(--ember);background:rgba(176,96,68,.07);color:#5c443c}
+  .verdict.ok{border-color:#5e9297;background:rgba(111,159,164,.09);color:#456f74}
+  .review{border-top:1px dashed var(--line);padding:8px 0}
+  .review .rh{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px}
+  .review .rh b{font-weight:500;color:var(--ink)}
+  .review .rh em{font-style:normal;font-size:10px;color:#8a847c}
+  .review .rh em.bad{color:#a5483a}.review .rh em.mid{color:#a07a44}
+  .review p{font-size:11px;line-height:1.65;color:#6a655d;margin-top:3px}
+  .review .fix{font-size:10.5px;line-height:1.6;color:#4e7f85;margin-top:3px}
+  .rank{font-size:10px;letter-spacing:.12em;color:var(--soft);margin-top:8px;line-height:1.6}
+  .rank b{color:var(--ember);font-weight:500}
   .divider{height:1px;background:var(--line);margin:14px 0}
   h2{font-size:17px;letter-spacing:.16em;font-weight:500}
   .lead{font-size:11.5px;line-height:1.7;color:#807b73;margin-top:6px}
@@ -116,6 +140,7 @@
     .order{margin:8px 0 10px;padding:9px 11px}.order p{font-size:10.5px}
     .divider{margin:8px 0}h2{font-size:15px}.lead{font-size:10.5px;margin-top:3px}
     .field{margin-bottom:9px}.actions{padding:8px 16px 10px}.log{padding-top:6px;min-height:0}
+    .watch{gap:4px;margin-bottom:8px}.wcell{padding:5px 6px}.wcell .ws{font-size:9.5px;margin-top:2px}
     .viewlab{left:14px;bottom:8px;font-size:9px}
     #intro .scrollpaper{padding:24px 22px}#intro h1{font-size:22px}
   }
@@ -141,6 +166,7 @@
           <div><div class="who sans" id="who"></div><div class="say" id="say"></div></div>
         </div>
         <div class="order sans" id="order"></div>
+        <div class="watch sans" id="watch"></div>
         <div class="divider"></div>
         <div id="ctrl"></div>
       </div>
@@ -163,7 +189,7 @@
       <div><b>陈把桩 · 掌窑火三十年</b>只点现象，不给答案。他说：窑不认人，只认手和眼。</div>
       <div><b>督窑官 · 内侍省差遣</b>持帖验器。釉差一分、钉偏一厘，皆是拣退。</div>
     </div>
-    <div class="note sans">五道工序：拉坯 → 浸釉 → 装窑 → 控火 → 开窑。每步的动作都落在画面上，烧成与否由这一窑的手艺决定，没有标准答案可抄。</div>
+    <div class="note sans">五道工序：拉坯 → 浸釉 → 装窑 → 控火 → 开窑。动作都落在画面上：转盘上的泥坯、釉缸里的流挂、圈足下的芝麻钉、火膛里的焰色与照子列。右侧「窑况三察」只亮灯示警、不报分数也不替你拿主意；开窑后逐项写明「你做了什么、因此成了什么样、下一窑怎么改」。十窑九不成，入录一窑便够半年薪米。</div>
     <button class="btn" id="startBtn" style="width:100%">领 帖 · 入 窑 场</button>
   </div>
 </div>
@@ -191,12 +217,15 @@ window.addEventListener('resize',resize);
 var ORDERS=[
   {name:'御前书房 · 天青圆洗',k:'崇宁二年 · 帖壹',
    desc:'口径一尺三寸，高三分三厘。薄釉莹润，口沿出筋，满釉裹足三钉，开片细碎如蟹爪。',
+   goal:'器范对准淡影 · 浸釉二回 · 三钉匀布 · 过千度收风门，照子青定即止火',
    target:{h:.5077,b:.93,l:1.00,f:.6846},dips:2,nails:3},
   {name:'茶寮进盏 · 天青圆洗',k:'崇宁三年 · 帖贰',
    desc:'釉宜稍厚，五枚芝麻钉匀布，开片疏朗，色宜沉静。',
+   goal:'器范对准淡影 · 浸釉三回 · 五钉匀布 · 还原要足，火候勿过',
    target:{h:.5077,b:.93,l:1.00,f:.6846},dips:3,nails:5},
   {name:'文房清供 · 天青圆洗',k:'崇宁三年 · 帖叁',
    desc:'三钉支烧，口沿出筋须显，釉色偏淡，蟹爪纹细密。',
+   goal:'器范对准淡影 · 浸釉二回 · 三钉匀布 · 薄釉忌过烧，见青便收',
    target:{h:.5077,b:.93,l:1.00,f:.6846},dips:2,nails:3}
 ];
 var STAGE_NAMES=['拉坯','浸釉','装窑','控火','开窑'];
@@ -205,15 +234,18 @@ try{records=JSON.parse(localStorage.getItem('kiln_records2')||'[]');}catch(e){re
 function saveRecords(){try{localStorage.setItem('kiln_records2',JSON.stringify(records.slice(0,40)));}catch(e){}}
 
 function newGame(){
+  if(revealTimer){clearInterval(revealTimer);revealTimer=null;}
   var od=ORDERS[records.length%ORDERS.length];
   S={stage:0,order:od,
-    shape:{h:.34,b:.86,l:.90,f:.72},collapsed:false,shapeScore:0,
+    shape:{h:.34,b:.86,l:.90,f:.72},collapsed:false,shapeScore:0,touchedShape:false,
     dips:0,glazeMM:0,immersion:0,dripping:0,
     nails:[],pos:-1,sealed:false,
     temp:22,peak:22,fire:0,damper:1,redHot:0,oxHot:0,
+    wood:10,warned:{},trace:[],traceAt:0,
     running:false,shots:[],lastShot:null,stopped:false,
     result:null,t:0,msg:'',msgWho:'陈把桩',openT:0
   };
+  renderWatch();
   $('intro').style.display='none';$('stage3d').style.display='none';
   $('book').style.display='none';$('viewlab').textContent='';
   setStage(0);resize();
@@ -236,7 +268,53 @@ function orderHtml(){
   var ok=function(i){return S.result?(S.result.scores[i]==='上'||S.result.scores[i]==='中'):false;};
   var od=S.order,c=[['器型合范',S.result?ok(0):S.stage>0],['釉色天青',!!(S.result&&S.result.scores[3]==='上')],['满釉裹足',S.result?ok(5):S.stage>2]];
   return '<div class="k">'+od.k+'</div><h3>'+od.name+'</h3><p>'+od.desc+'</p>'+
+    '<div class="goal">窑帖要点：'+od.goal+'</div>'+
     '<div class="checks">'+c.map(function(x){return '<span class="'+(x[1]?'ok':'')+'">'+(x[1]?'✓ ':'')+x[0]+'</span>';}).join('')+'</div>';
+}
+function watchData(){
+  if(!S)return [];
+  var t=S.order.target,sh=S.shape,out=[];
+  /* 坯 */
+  var q=S.stage>0?S.shapeScore:shapeQuality();
+  var dev=[];
+  if(Math.abs(sh.h-t.h)/.16>.40)dev.push('高矮');
+  if(Math.abs(sh.b-t.b)/.14>.40)dev.push('腹壁');
+  if(Math.abs(sh.l-t.l)/.14>.40)dev.push('口沿');
+  if(Math.abs(sh.f-t.f)/.10>.40)dev.push('圈足');
+  out.push(S.stage===0
+    ?(!S.touchedShape?{k:'坯',lv:'',s:'泥团上轮，按住圆点拉'}
+      :S.collapsed?{k:'坯',lv:'danger',s:'坯塌了，须重新和泥'}
+      :q<58?{k:'坯',lv:'danger',s:'偏得太多：'+dev.join('、')+'，入窑要歪'}
+      :q<78?{k:'坯',lv:'warn',s:dev.length?dev.join('、')+'尚偏，对着淡影再收':'还差一点，慢些收口'}
+      :{k:'坯',lv:'good',s:'器范相合，轮上稳'})
+    :{k:'坯',lv:q<58?'danger':q<78?'warn':'good',s:q<58?'器型偏离器范（'+q+'%）':q<78?'器型略偏（'+q+'%）':'器型合范（'+q+'%）'});
+  /* 釉 */
+  var mm=S.glazeMM,odips=S.order.dips;
+  out.push(S.dips===0
+    ?{k:'釉',lv:'warn',s:'尚是香灰胎，未浸釉'}
+    :mm<.28?{k:'釉',lv:'danger',s:'釉薄露胎，不成满釉'}
+    :mm>.62?{k:'釉',lv:'danger',s:'釉厚流挂，恐粘支钉'}
+    :mm>odips*.19+.08?{k:'釉',lv:'warn',s:'釉已偏厚，再浸恐流'}
+    :mm<odips*.19-.08?{k:'釉',lv:'warn',s:'釉尚薄，可再浸一回'}
+    :{k:'釉',lv:'good',s:'釉层薄而匀，口沿出筋'});
+  /* 火 */
+  var rr=S.redHot/(S.redHot+S.oxHot+.001);
+  if(!S.running&&S.stage<3)out.push({k:'火',lv:'',s:'未至控火'});
+  else if(S.peak>1325)out.push({k:'火',lv:'danger',s:'过烧，釉已流，不可挽回'});
+  else if(S.peak>1280)out.push({k:'火',lv:'warn',s:'火头太足，再烧恐流釉'});
+  else if(S.peak>=980&&S.damper===2)out.push({k:'火',lv:'danger',s:'水气已净，宜收风门转还原'});
+  else if(S.peak>1000&&S.damper===2&&rr<.62)out.push({k:'火',lv:'danger',s:'风门开久，照子发黄，速收'});
+  else if(S.peak>1100&&rr<.52)out.push({k:'火',lv:'danger',s:'还原不足，釉色难成天青'});
+  else if(rr>.95)out.push({k:'火',lv:'danger',s:'过还原烟熏，釉要发灰黑'});
+  else if(S.wood===0&&S.fire===0)out.push({k:'火',lv:'warn',s:'柴尽火软，升温乏力'});
+  else out.push({k:'火',lv:S.peak>980?'good':'',s:S.stage===3?(S.peak<980?'氧化赶水气，未及转还原':'火势与焰色尚稳'):'已止火封窑'});
+  return out;
+}
+function renderWatch(){
+  var el=$('watch');if(!el||!S)return;
+  el.innerHTML=watchData().map(function(w){
+    return '<div class="wcell '+w.lv+'"><div class="wt sans"><i></i><b>'+w.k+'</b></div><div class="ws">'+w.s+'</div></div>';
+  }).join('');
 }
 function renderSteps(){
   $('steps').innerHTML=STAGE_NAMES.map(function(n,i){
@@ -250,7 +328,7 @@ function actionsHtml(primary,secondary,dis){
     (secondary?'<button class="btn ghost" id="act2">'+secondary+'</button>':'')+'</div>';
 }
 function setStage(n){
-  S.stage=n;renderSteps();$('order').innerHTML=orderHtml();
+  S.stage=n;renderSteps();$('order').innerHTML=orderHtml();renderWatch();
   if(n===0){say('陈把桩','先和泥上轮。轮转起来手要稳，别跟泥较劲——按住坯上的三个圆点拖，把泥坯对准旁边的淡影。');}
   if(n===1){say('陈把桩','坯干了就浸釉。按住泥坯往下按进釉缸，浸透再提起来。薄釉为贵，浸几回，你自己看釉色。');}
   if(n===2){say('陈把桩','满釉裹足，底下要垫芝麻钉。在圈足底沿点几下摆钉，再挑窑位、扣匣钵封泥。钉摆得不匀，出窑就看得见。');}
@@ -266,7 +344,7 @@ function renderCtrl(){
       '<div class="log" id="log">型准 '+q+'%'+(S.collapsed?' · 坯塌了，需重拉':'')+'</div>';
     actionsHtml(S.collapsed?'重 新 和 泥':'入 素 烧 · 浸 釉','');
     $('ctrl').innerHTML=h;
-    if(S.collapsed)$('act').onclick=function(){S.shape={h:.34,b:.86,l:.90,f:.72};S.collapsed=false;renderCtrl();};
+    if(S.collapsed)$('act').onclick=function(){S.shape={h:.34,b:.86,l:.90,f:.72};S.collapsed=false;S.touchedShape=false;renderCtrl();renderWatch();};
     else $('act').onclick=function(){S.shapeScore=shapeQuality();setStage(1);};
   }else if(S.stage===1){
     h='<h2>二 · 浸 釉</h2><div class="lead">按住坯体拖入釉缸，浸透再提起；可反复浸挂。看釉层厚薄与口沿出筋，不看数字。</div>'+
@@ -290,18 +368,19 @@ function renderCtrl(){
       b.onclick=function(){S.pos=+b.dataset.v;renderCtrl();say('陈把桩',['前位近火，燥气重，釉易黄。','中位火路最匀，御用器多落此处。','后位火缓，恐生灰暗。'][S.pos]);};
     });
   }else if(S.stage===3){
-    h='<h2>四 · 控 火</h2><div class="lead">点火膛添柴，点风门板切换开合；钩火照看照子变色，自己定止火时机。</div>'+
+    h='<h2>四 · 控 火</h2><div class="lead">添柴起势、撤柴压火、拨风门改焰色；钩火照看照子列的前后色变，自己定止火。上方「窑况三察」会示警，但不替你拿主意。</div>'+
       '<div class="field"><label class="sans"><span>风 门</span><em>'+['闭 · 闷','半 · 敛','开 · 通'][S.damper]+'</em></label>'+
       '<div class="seg" id="damSeg">'+['闭','半','开'].map(function(p,i){return '<button data-v="'+i+'" class="'+(S.damper===i?'on':'')+'">'+p+'</button>';}).join('')+'</div></div>'+
-      '<div class="log" id="log">已钩火照 '+S.shots.length+' 次</div>';
+      '<div class="log" id="log">柴垛 '+S.wood+' 捆 · 火势 '+['微','软','稳','旺'][S.fire]+' · 火照 '+S.shots.length+'/6</div>';
     $('actions').innerHTML='<div class="row">'+
-      '<button class="btn" id="act" '+(S.running?'':'disabled')+'>'+(S.running?'止 火 · 封 窑':'冷 却 中')+'</button>'+
-      '<button class="btn ghost" id="takeShot" '+(S.running&&S.shots.length<5?'':'disabled')+'>钩 火 照 '+(S.shots.length?S.shots.length+'/5':'')+'</button>'+
-      '<button class="btn ghost" id="addWood" '+(S.running?'':'disabled')+'>添 柴</button></div>';
+      '<button class="btn" id="act" '+(S.running?'':'disabled')+'>'+(S.running?'止火封窑':'冷却中')+'</button>'+
+      '<button class="btn ghost" id="takeShot" '+(S.running&&S.shots.length<6?'':'disabled')+'>钩火照 '+(S.shots.length?S.shots.length+'/6':'')+'</button>'+
+      '<button class="btn ghost" id="addWood" '+(S.running?'':'disabled')+'>添柴</button>'+
+      '<button class="btn ghost" id="pullWood" '+(S.running?'':'disabled')+'>撤柴</button></div>';
     $('ctrl').innerHTML=h;
-    if(S.running){$('act').onclick=stopFire;$('takeShot').onclick=takeShot;$('addWood').onclick=addWood;}
+    if(S.running){$('act').onclick=stopFire;$('takeShot').onclick=takeShot;$('addWood').onclick=addWood;$('pullWood').onclick=coolWood;}
     Array.prototype.forEach.call($('damSeg').querySelectorAll('button'),function(b){
-      b.onclick=function(){S.damper=+b.dataset.v;renderCtrl();
+      b.onclick=function(){S.damper=+b.dataset.v;renderCtrl();renderWatch();
         say('陈把桩',['风门闭了，火气闷住，烟要发黑。','半掩着，火敛而不绝，是还原的路数。','风门大开，火头亮黄，是氧化焰。'][S.damper]);};
     });
   }else{
@@ -316,7 +395,7 @@ function glazeLabel(){return S.dips<=0?'仍是香灰胎':S.dips===1?'釉薄露�
 function sealBox(){
   if(S.nails.length<3){toast('先摆至少三枚芝麻钉');return;}
   if(S.pos<0){toast('先挑一处窑位');return;}
-  S.sealed=true;renderCtrl();
+  S.sealed=true;renderCtrl();renderWatch();
   say('陈把桩','匣钵扣稳，沿口抹泥封死。落渣与烟熏进不来，可以点火了。');
 }
 
@@ -374,14 +453,16 @@ function drawThrowing(){
   g2.restore();
   drawProfile(S.order.target,cx,cy,sc,'rgba(90,120,124,.45)',null,1.4,true);
   var sh=S.collapsed?{h:.22,b:1.02,l:1.04,f:.72}:S.shape;
-  var clay=g2.createLinearGradient(cx-sc,0,cx+sc,0);
+  var wob=(1-clamp(shapeQuality()/100,0,1))*11;
+  var wx=cx+Math.cos(spin)*wob;
+  var clay=g2.createLinearGradient(wx-sc,0,wx+sc,0);
   clay.addColorStop(0,'#8a7056');clay.addColorStop(.32,'#b1997c');clay.addColorStop(.56,'#c4ad90');clay.addColorStop(1,'#8d7358');
-  drawProfile(sh,cx,cy,sc,'rgba(74,58,42,.75)',clay,2);
+  drawProfile(sh,wx,cy,sc,'rgba(74,58,42,.75)',clay,2);
   g2.save();g2.strokeStyle='rgba(74,58,42,.18)';g2.lineWidth=.8;
   for(var j=1;j<9;j++){var yy=cy-sh.h*sc*j/9;
-    g2.beginPath();g2.ellipse(cx,yy,sc*(sh.b-.10*j/9),4,0,0,Math.PI);g2.stroke();}
+    g2.beginPath();g2.ellipse(wx,yy,sc*(sh.b-.10*j/9),4,0,0,Math.PI);g2.stroke();}
   g2.restore();
-  var handles=[['口沿',cx+sh.l*sc,cy-sh.h*sc],['腹壁',cx+sh.b*sc,cy-sh.h*sc*.55],['圈足',cx+sh.f*sc,cy-.038*sc]];
+  var handles=[['口沿',wx+sh.l*sc,cy-sh.h*sc],['腹壁',wx+sh.b*sc,cy-sh.h*sc*.55],['圈足',wx+sh.f*sc,cy-.038*sc]];
   handles.forEach(function(h){
     g2.fillStyle='#b06044';g2.beginPath();g2.arc(h[1],h[2],7,0,Math.PI*2);g2.fill();
     g2.strokeStyle='#f7f5f0';g2.lineWidth=1.5;g2.stroke();
@@ -425,9 +506,14 @@ function drawGlazing(){
 }
 function nailUniformity(){
   if(S.nails.length<3)return 0;
-  var n=S.nails.length,dev=0;
-  for(var i=0;i<n;i++){var a=S.nails[i].a,d=Math.abs(((a+Math.PI*2*i/n+Math.PI*3)%(Math.PI*2))-Math.PI);dev+=d;}
-  return clamp(Math.round(100-dev/n/Math.PI*90),0,100);
+  var n=S.nails.length,ideal=Math.PI*2/n,dev=0;
+  for(var i=0;i<n;i++){
+    var diff=S.nails[(i+1)%n].a-S.nails[i].a;
+    var gap=Math.atan2(Math.sin(diff),Math.cos(diff));
+    if(gap<0)gap+=Math.PI*2;
+    dev+=Math.abs(gap-ideal);
+  }
+  return clamp(Math.round(100-dev/n/ideal*100),0,100);
 }
 function drawLoading(){
   var cx=300,cy=310,sc=142;
@@ -440,6 +526,16 @@ function drawLoading(){
   g2.fillStyle='#c7b79e';g2.beginPath();g2.arc(cx,cy,sc*.44,0,Math.PI*2);g2.fill();
   g2.strokeStyle='rgba(110,91,70,.45)';g2.setLineDash([3,4]);
   g2.beginPath();g2.arc(cx,cy,sc*.56,0,Math.PI*2);g2.stroke();g2.setLineDash([]);
+  if(S.nails.length>=2){
+    g2.save();g2.strokeStyle=nailUniformity()<72?'rgba(165,72,58,.65)':'rgba(111,159,164,.7)';
+    g2.lineWidth=1.2;g2.setLineDash([4,4]);g2.beginPath();
+    S.nails.forEach(function(n,i){
+      var x=cx+Math.cos(n.a)*sc*.56,y=cy+Math.sin(n.a)*sc*.56;
+      i?g2.lineTo(x,y):g2.moveTo(x,y);
+    });
+    if(S.nails.length>=3){var f=S.nails[0];g2.lineTo(cx+Math.cos(f.a)*sc*.56,cy+Math.sin(f.a)*sc*.56);}
+    g2.stroke();g2.restore();
+  }
   S.nails.forEach(function(n,i){
     var x=cx+Math.cos(n.a)*sc*.56,y=cy+Math.sin(n.a)*sc*.56;
     g2.fillStyle='#8c6b46';g2.beginPath();g2.arc(x,y,6,0,Math.PI*2);g2.fill();
@@ -449,6 +545,8 @@ function drawLoading(){
   });
   g2.fillStyle='#77746d';g2.font='11px "PingFang SC",sans-serif';g2.textAlign='center';
   g2.fillText('圈足底沿点放芝麻钉（点钉可取下）',cx,cy+sc+34);
+  if(S.nails.length>=3)g2.fillStyle=nailUniformity()<72?'#a5483a':'#4e7f85';
+  if(S.nails.length>=3)g2.fillText(nailUniformity()<72?'钉距不均，烧出底足要偏':'钉距匀称',cx,cy+sc+52);
   var ox=610,oy=150,w=250,h=300;
   g2.strokeStyle='rgba(44,43,40,.45)';g2.lineWidth=1.6;g2.strokeRect(ox,oy,w,h);
   ['前 · 近火','中 · 火路均','后 · 火缓'].forEach(function(t,i){
@@ -541,8 +639,45 @@ function drawFiring(){
     g2.fillText(S.lastShot.short,bx+78,by+54);
     g2.fillText('第 '+S.lastShot.n+' 次',bx+78,by+76);
   }
+  /* 照子列：前后色变一眼可比 */
+  if(S.shots.length){
+    var sx=VW-176,sy=178;
+    g2.fillStyle='#6a655d';g2.font='10.5px "PingFang SC",sans-serif';g2.textAlign='left';
+    g2.fillText('照 子 列',sx,sy-10);
+    S.shots.forEach(function(sh,i){
+      var yy=sy+i*48;
+      g2.fillStyle='rgb('+sh.rgb.join(',')+')';g2.strokeStyle='rgba(44,43,40,.3)';g2.lineWidth=1;
+      g2.fillRect(sx,yy,38,34);g2.strokeRect(sx,yy,38,34);
+      if(i===S.shots.length-1){g2.strokeStyle='#b06044';g2.lineWidth=2;g2.strokeRect(sx-2,yy-2,42,38);}
+      g2.fillStyle='#5c5750';g2.font='10px "PingFang SC",sans-serif';
+      g2.fillText(sh.lab,sx+46,yy+15);
+      g2.fillStyle='#8a847c';g2.font='9.5px sans-serif';
+      g2.fillText('第 '+(i+1)+' 次 · '+Math.round(sh.t)+'℃',sx+46,yy+30);
+    });
+  }
+  /* 火候走势带：横轴时间，色带＝风门，折线＝窑温，不报数只给趋势 */
+  if(S.trace.length>1){
+    var tx=170,ty=524,tw=640,th=44;
+    g2.fillStyle='rgba(247,245,240,.85)';g2.strokeStyle='rgba(44,43,40,.18)';g2.lineWidth=1;
+    g2.fillRect(tx,ty,tw,th);g2.strokeRect(tx,ty,tw,th);
+    var bw=tw/140;
+    S.trace.forEach(function(p,i){
+      var xx=tx+i*bw;
+      g2.fillStyle=p.d===2?'rgba(222,159,72,.52)':p.d===1?'rgba(111,159,164,.48)':'rgba(88,112,124,.56)';
+      g2.fillRect(xx,ty+th-14,bw+.3,14);
+    });
+    g2.beginPath();
+    S.trace.forEach(function(p,i){
+      var xx=tx+i*bw,yy=ty+th-16-clamp((p.t-20)/1320,0,1)*(th-20);
+      i?g2.lineTo(xx,yy):g2.moveTo(xx,yy);
+    });
+    g2.strokeStyle='#a5483a';g2.lineWidth=1.5;g2.stroke();
+    g2.fillStyle='#77746d';g2.font='10px "PingFang SC",sans-serif';g2.textAlign='left';
+    g2.fillText('火候走势 · 橙＝氧化焰　青＝还原焰　红＝窑温',tx,ty-8);
+    g2.textAlign='right';g2.fillText('此刻',tx+tw,ty-8);
+  }
   g2.fillStyle='#77746d';g2.font='11px "PingFang SC",sans-serif';g2.textAlign='center';
-  g2.fillText('点火膛添柴 · 点风门切换开合 · 钩火照看呈色',VW/2,VH-26);
+  g2.fillText('点火膛添柴 · 点风门切换开合 · 钩火照看呈色',VW/2,VH-8);
 }
 function drawShards(cx,cy,sc){
   g2.save();
@@ -587,7 +722,8 @@ cv.addEventListener('pointerdown',function(e){
   var p=toLogical(e);
   if(S.stage===0){
     var cx=VW*.50,cy=478,sc=Math.min(VW*.30,VH*.48),sh=S.collapsed?{h:.22,b:1.02,l:1.04,f:.72}:S.shape;
-    var hs=[['lip',cx+sh.l*sc,cy-sh.h*sc],['belly',cx+sh.b*sc,cy-sh.h*sc*.55],['foot',cx+sh.f*sc,cy-.038*sc]];
+    var wx=cx+Math.cos(S.t*2.4)*(1-clamp(shapeQuality()/100,0,1))*11;
+    var hs=[['lip',wx+sh.l*sc,cy-sh.h*sc],['belly',wx+sh.b*sc,cy-sh.h*sc*.55],['foot',wx+sh.f*sc,cy-.038*sc]];
     for(var i=0;i<hs.length;i++){if(Math.hypot(p.x-hs[i][1],p.y-hs[i][2])<26){dragMode=hs[i][0];startPt=p;startShape=Object.assign({},S.shape);cv.setPointerCapture(e.pointerId);break;}}
   }else if(S.stage===1){
     var gx=VW*.45,gy=210,gsc=Math.min(VW*.24,VH*.36),by=gy+S.immersion*160;
@@ -599,21 +735,30 @@ cv.addEventListener('pointerdown',function(e){
       S.nails.forEach(function(n,i){var dd=Math.abs(Math.atan2(Math.sin(n.a-a),Math.cos(n.a-a)));if(dd<min){min=dd;idx=i;}});
       if(min<.10&&idx>=0)S.nails.splice(idx,1);
       else if(S.nails.length<6)S.nails.push({a:a});
-      renderCtrl();
-      if(S.nails.length>=3&&S.nails.length<=5)say('陈把桩',S.nails.length===3?'三钉稳当。钉距要匀，出窑才不歪。':'五钉匀布，也是旧法。留心别挤在一处。');
+      renderCtrl();renderWatch();
+      if(S.nails.length>=3){
+        var nu=nailUniformity();
+        say('陈把桩',nu<72?'钉挤在一处了，看底沿的虚线，匀开摆。':(S.nails.length===3?'三钉等分，稳当。':'五钉匀布，也是旧法。'));
+      }
     }
     var ox=610,oy=150,w=250,h=300;
-    if(p.x>ox&&p.x<ox+w&&p.y>oy&&p.y<oy+h){S.pos=clamp(Math.floor((p.y-oy)/100),0,2);renderCtrl();
+    if(p.x>ox&&p.x<ox+w&&p.y>oy&&p.y<oy+h){S.pos=clamp(Math.floor((p.y-oy)/100),0,2);renderCtrl();renderWatch();
       say('陈把桩',['前位近火，燥气重，釉易黄。','中位火路最匀，御用器多落此处。','后位火缓，恐生灰暗。'][S.pos]);}
     if(!S.sealed&&d<lsc*.44)sealBox();
   }else if(S.stage===3){
     var fcx=VW*.48,fcy=VH*.55;
+    var dx=fcx-240-56,dy=fcy+44,hx=fcx+240+44,hy=fcy-50;
     if(Math.abs(p.x-fcx)<130&&Math.abs(p.y-(fcy+34))<100&&S.running)addWood();
+    else if(p.x>dx-10&&p.x<dx+52&&p.y>dy-10&&p.y<dy+100&&S.running){
+      S.damper=(S.damper+1)%3;renderCtrl();renderWatch();
+      say('陈把桩',['风门闭了，火气闷住，烟要发黑。','半掩着，火敛而不绝，是还原的路数。','风门大开，火头亮黄，是氧化焰。'][S.damper]);
+    }else if(Math.hypot(p.x-hx,p.y-hy)<32&&S.running)takeShot();
   }
 });
 cv.addEventListener('pointermove',function(e){
   var p=toLogical(e);
   if(S.stage===0&&dragMode&&startShape){
+    S.touchedShape=true;
     var cx=VW*.50,cy=478,sc=Math.min(VW*.30,VH*.48);
     if(dragMode==='lip'){S.shape.l=clamp(startShape.l+(p.x-startPt.x)/sc,.80,1.10);S.shape.h=clamp(startShape.h-(p.y-startPt.y)/sc,.28,.62);}
     if(dragMode==='belly')S.shape.b=clamp(startShape.b+(p.x-startPt.x)/sc,.72,1.06);
@@ -621,6 +766,7 @@ cv.addEventListener('pointermove',function(e){
     var q=shapeQuality();
     if(q>48&&S.shape.h>.58&&S.shape.b<.84)S.collapsed=true;
     var log=$('log');if(log)log.textContent='型准 '+q+'%'+(S.collapsed?' · 坯塌了，需重拉':'');
+    renderWatch();
     if(q>88&&S.msg!=='这坯立住了，轮上也稳。可以入素烧。')say('陈把桩','这坯立住了，轮上也稳。可以入素烧。');
     else if(q>55&&q<=88&&S.msg!=='还差一点火候，对着淡影再收放一分。')say('陈把桩','还差一点火候，对着淡影再收放一分。');
   }
@@ -633,7 +779,7 @@ function endDrag(){
   if(dragMode==='dip'&&dipArmed&&S.immersion>.62&&S.dips<5){
     S.dips++;S.glazeMM=S.dips*.19;S.dripping=1;
     say('陈把桩',['釉薄了，还透着胎。','这一浸正好，薄而莹润。','釉层稍厚，留心足下。','釉聚足下，恐要粘钉。','过厚了，流釉难收。'][S.dips-1]);
-    renderCtrl();
+    renderCtrl();renderWatch();
   }
   S.immersion=0;startBy=210;dipArmed=false;
   dragMode=null;startPt=null;startShape=null;
@@ -643,18 +789,52 @@ cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',end
 /* ============ 控火物理 ============ */
 function addWood(){
   if(!S.running)return;
-  S.fire=clamp(S.fire+1,0,3);
+  if(S.wood<=0){toast('柴垛已空，只剩撤柴压火');say('陈把桩','柴尽了。火只能靠余烬，添不进去了。');return;}
+  if(S.fire>=3){toast('火已至旺，再添只会过烧');return;}
+  S.wood--;S.fire=clamp(S.fire+1,0,3);S.burn=0;
   say('陈把桩',['柴添得轻，火头还软。','火势起来了，稳住别急。','柴旺了，看焰色别只看亮。','火太猛，窑要吃了。'][S.fire]);
+  renderCtrl();renderWatch();
+}
+function coolWood(){
+  if(!S.running)return;
+  if(S.fire<=0){toast('火已压到最低');return;}
+  S.fire=clamp(S.fire-1,0,3);S.burn=0;
+  say('陈把桩','抽去一把柴，火头收敛了。窑里余温还在，慢慢看照子。');
+  renderCtrl();renderWatch();
+}
+function fireWarn(){
+  var rr=S.redHot/(S.redHot+S.oxHot+.001);
+  var p=S.peak,T=S.temp;
+  if(p>=980&&S.damper===2&&(S.warned.turnNag||0)<4&&(!S.warned.turnAt||performance.now()-S.warned.turnAt>4000)){
+    S.warned.turnNag=(S.warned.turnNag||0)+1;S.warned.turnAt=performance.now();
+    say('陈把桩','水气赶净了，收风门转还原！再开下去釉色要发黄。');
+    toast('火候节点 · 宜收风门');}
+  if(S.wood<=2&&!S.warned.wood){S.warned.wood=1;
+    say('陈把桩','柴垛只剩 '+S.wood+' 捆了。添柴要有算计，别一口气烧过头。');
+    toast('柴垛将尽 · 余 '+S.wood+' 捆');}
+  if(p>980&&S.damper===2&&rr<.60&&!S.warned.ox){S.warned.ox=1;
+    say('陈把桩','风门还大开着，照子已泛黄！再不收，这一窑就烧成土黄了。');
+    toast('窑况示警 · 氧化焰未收');}
+  if(p>1080&&rr<.55&&S.damper!==2&&!S.warned.late){S.warned.late=1;
+    say('陈把桩','还原转得晚了。如今即便闭门，也未必拉得回青色。');
+    toast('窑况示警 · 还原偏晚');}
+  if(p>1282&&!S.warned.over){S.warned.over=1;
+    say('陈把桩','火头太足，釉要往足下流了。再添柴便是糟蹋，该定止火了。');
+    toast('窑况示警 · 火候将过');}
+  if(rr>.94&&p>1120&&!S.warned.smoke){S.warned.smoke=1;
+    say('陈把桩','烟闷得太重，照子发灰黑了。开一线风门透透气。');
+    toast('窑况示警 · 烟熏过还原');}
 }
 function shotLabel(temp,rr){
   if(temp<380)return ['照子粉白','坯中水气未干'];
-  if(rr<.55&&temp>900)return ['照子偏土黄','氧化未收'];
+  if(rr<.55&&temp>900)return ['照子偏土黄','氧化未收，釉色要黄'];
   if(temp<780)return ['照子灰白','胎骨尚生'];
   if(temp<980)return ['素胎转灰','可备转还原'];
-  if(temp<1080)return ['照子微黄','火路渐起'];
-  if(temp<1190)return ['青色初萌','尚欠一分'];
-  if(temp<=1270)return ['天青将成','留心止火'];
-  return ['釉已发亮','恐要流釉'];
+  if(temp<1080)return ['照子微黄','火路渐起，青意未动'];
+  if(temp<1160)return ['青色初萌','色尚浅，火候未足'];
+  if(temp<1230)return ['青意渐定','再候一息，留心火势'];
+  if(temp<=1275)return ['青中泛亮','釉将稠，此刻最宜定夺'];
+  return ['釉面起亮','再烧恐流釉、粘钉'];
 }
 function shotRGB(temp,rr){
   var h=clamp((temp-600)/680,0,1);
@@ -663,50 +843,82 @@ function shotRGB(temp,rr){
   return [clamp(r,0,255),clamp(gr,0,255),clamp(b,0,255)];
 }
 function takeShot(){
-  if(!S.running||S.shots.length>=5)return;
+  if(!S.running||S.shots.length>=6){toast(S.shots.length>=6?'观火孔不可再开':'火已止');return;}
   var rr=S.redHot/(S.redHot+S.oxHot+.001);
   var lab=shotLabel(S.temp,rr),base=shotRGB(S.temp,rr);
   S.lastShot={n:S.shots.length+1,short:lab[0],rgb:'rgb('+base.join(',')+')'};
-  S.shots.push({t:S.temp,rr:rr,lab:lab[0]});
-  S.temp=Math.max(22,S.temp-6); // 观火孔开启散热
-  say('陈把桩','照子 '+lab[0]+'。'+lab[1]+'。'+(S.shots.length>=5?'观火孔不可再频开，余下凭眼力。':''));
-  toast('钩出火照 · '+lab[0]);
-  renderCtrl();
+  S.shots.push({t:S.temp,rr:rr,lab:lab[0],rgb:base});
+  S.temp=Math.max(22,S.temp-12); // 观火孔开启散热
+  say('陈把桩','照子 '+lab[0]+'。'+lab[1]+'。'+(S.shots.length>=6?'不可再开观火孔了，看照子列前后色变定夺。':''));
+  toast('钩出火照 · '+lab[0]+'（散热 12℃）');
+  renderCtrl();renderWatch();
 }
-var fireRAF=0,lastT=0;
+var fireRAF=0,lastT=0,warnAt=0;
 function startFire(){
-  S.running=true;S.stopped=false;S.temp=22;S.peak=22;S.fire=1;S.damper=2;S.redHot=0;S.oxHot=0;S.shots=[];S.lastShot=null;
+  S.running=true;S.stopped=false;S.temp=22;S.peak=22;S.fire=1;S.damper=2;S.redHot=0;S.oxHot=0;
+  S.wood=10;S.burn=0;S.warned={};S.trace=[];S.traceAt=0;warnAt=0;S.shots=[];S.lastShot=null;
   setStage(3);lastT=performance.now();
-  say('陈把桩','封窑点火。先以氧化焰把坯中水气与炭分赶净，过千度再收风门。');
+  say('陈把桩','封窑点火。柴垛十捆，先以氧化焰赶净坯中水气，过千度再收风门。我不报数，你看火色与照子。');
   fireRAF=requestAnimationFrame(fireTick);
 }
 function fireTick(now){
   if(!S.running)return;
-  var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  var gain=[14,44,82,118][S.fire];
+  var dt=Math.min(.12,(now-lastT)/1000);lastT=now;
+  var gain=[6,18,32,46][S.fire];
   var pos=S.pos<0?1:S.pos,posMul=pos===0?1.10:pos===1?1.0:.88;
   if(S.temp<980&&S.damper===2)gain*=1.18;
   S.temp+=gain*dt*posMul;
   S.peak=Math.max(S.peak,S.temp);
   if(S.temp>=980){
-    if(S.damper===0){S.redHot+=dt*1.2;S.oxHot+=dt*.05;}
-    else if(S.damper===1){S.redHot+=dt*.8;S.oxHot+=dt*.2;}
-    else {S.redHot+=dt*.15;S.oxHot+=dt*.85;}
+    if(!S.warned.turn){S.warned.turn=1;
+      say('陈把桩','坯中水气赶净了，该收风门转还原。风门若一直开到底，釉色要发黄。');
+      toast('火候节点 · 宜收风门');}
+    if(S.damper===0){S.redHot+=dt*1.2;S.oxHot+=dt*.04;}
+    else if(S.damper===1){S.redHot+=dt*.9;S.oxHot+=dt*.15;}
+    else {S.redHot+=dt*.25;S.oxHot+=dt*.55;}
   }
+  /* 柴火烧尽一档，逼出添柴节奏 */
+  S.burn=(S.burn||0)+dt;
+  if(S.burn>=12&&S.fire>0){S.burn=0;S.fire--;}
+  /* 走势采样与风险示警（节流，不重建右侧控件） */
+  S.traceAt=(S.traceAt||0)+dt;
+  if(S.traceAt>=.45){S.traceAt=0;
+    S.trace.push({t:S.temp,d:S.damper,f:S.fire,rr:S.redHot/(S.redHot+S.oxHot+.001)});
+    if(S.trace.length>140)S.trace.shift();
+    renderWatch();
+    var lg=$('log');if(lg&&S.stage===3)lg.textContent='柴垛 '+S.wood+' 捆 · 火势 '+['微','软','稳','旺'][S.fire]+' · 火照 '+S.shots.length+'/6';
+  }
+  warnAt+=dt;
+  if(warnAt>=.35){warnAt=0;fireWarn();}
   fireRAF=requestAnimationFrame(fireTick);
 }
 function stopFire(){
   if(!S.running)return;
   S.running=false;S.stopped=true;cancelAnimationFrame(fireRAF);
-  ['act','takeShot','addWood'].forEach(function(id){var el=$(id);if(el)el.disabled=true;});
+  renderWatch();
+  ['act','takeShot','addWood','pullWood'].forEach(function(id){var el=$(id);if(el)el.disabled=true;});
   say('陈把桩','止火封窑。让它慢慢冷下来，急了要惊裂。');
   var tick=setInterval(function(){
-    S.temp-=Math.max(4,(S.temp-20)*.055);
+    S.temp-=Math.max(3,(S.temp-20)*.025);
     if(S.temp<=120){clearInterval(tick);S.temp=120;openKiln();}
-  },40);
+  },60);
 }
 
-/* ============ 开窑判定 ============ */
+/* ============ 开窑判定：逐条可解释的复盘 ============ */
+function nailTrouble(){
+  var n=S.nails.length,u=nailUniformity();
+  if(n<3||n>5)return {cause:'芝麻钉摆了 '+n+' 枚，窑帖要 '+S.order.nails+' 枚，满釉裹足失据',
+                       fix:'按窑帖在圈足底沿点放 '+S.order.nails+' 枚，绕圈等分'};
+  if(u<72){
+    var bad=[];
+    for(var i=0;i<n;i++){var a=S.nails[i].a,next=S.nails[(i+1)%n].a;
+      var gap=Math.abs(Math.atan2(Math.sin(next-a),Math.cos(next-a)));
+      if(gap<Math.PI*2/n*.55)bad.push('第 '+(i+1)+'、'+((i+1)%n+1)+' 枚');}
+    return {cause:'钉距不匀'+(bad.length?'（'+bad.join('、')+'挤在一处）':'')+'，烧成后底足受力偏',
+            fix:'点钉时沿虚线圆等分，别挨着放；点已放的钉可取下重摆'};
+  }
+  return {cause:'钉数与间距皆合',fix:'保持此摆法'};
+}
 function judge(){
   var od=S.order;
   var shape=S.shapeScore,mm=S.glazeMM;
@@ -716,28 +928,90 @@ function judge(){
   var peak=S.peak,rr=S.redHot/(S.redHot+S.oxHot+.001);
   var fire=clamp(Math.round(100-Math.abs(peak-1235)*.34),0,100);
   var tone=clamp(Math.round(100-Math.abs(rr-.80)*220-(S.damper===2&&S.redHot<2?30:0)),0,100);
-  var crack=clamp(Math.round(100-Math.abs(mm-.39)*120-(peak>1270?18:0)),0,100);
+  var crack=clamp(Math.round(100-Math.abs(mm-.39)*120-(peak>1250?Math.min(52,(peak-1250)*.65):0)),0,100);
   var nailBonus=S.nails.length>=3&&S.nails.length<=5?10:-25;
   var nail=clamp(Math.round(nailUniformity()*.75+15+nailBonus-(S.pos===2?6:0)),0,100);
   var vals=[shape,glaze,fire,tone,crack,nail];
   var avg=Math.round(vals.reduce(function(a,b){return a+b;},0)/6);
+  var names=['器型','釉层','火候','呈色','开片','品相'];
+  var scores=vals.map(function(v){return v>=78?'上':v>=58?'中':'下';});
   var fatal=[];
   if(shape<58)fatal.push('坯形偏离器范，受热不匀，器身歪塌');
   if(mm<.22)fatal.push('釉薄露胎，不成满釉');
   if(mm>.62)fatal.push('釉过厚流挂，粘住支钉');
   if(peak<1120)fatal.push('火候不足，胎釉未熟，釉面发灰');
-  if(peak>1325)fatal.push('过火烧流，釉聚足端');
+  if(peak>1300)fatal.push('过火烧流，釉聚足端');
   if(rr<.52)fatal.push('氧化焰未及时收，釉色偏土黄');
   if(rr>.95)fatal.push('过还原烟熏，釉色发灰黑');
   if(S.nails.length<3||S.nails.length>5)fatal.push('芝麻钉数目不合，满釉裹足失据');
-  var cls=fatal.length>=2||avg<52?'bad':(fatal.length===0&&avg>=72?'ok':'mid');
-  var names=['器型','釉层','火候','呈色','开片','品相'];
-  var scores=vals.map(function(v){return v>=78?'上':v>=58?'中':'下';});
+  var cls=fatal.length>=1||avg<58?'bad':(fatal.length===0&&avg>=72&&scores[3]==='上'&&scores.indexOf('下')<0?'ok':'mid');
+
+  /* 归因：把每一项实测值、玩家动作、下一窑改法一一对上 */
+  var t=S.order.target,sh=S.shape,d=[];
+  [['高矮',Math.abs(sh.h-t.h)/.16],['腹壁',Math.abs(sh.b-t.b)/.14],
+   ['口沿',Math.abs(sh.l-t.l)/.14],['圈足',Math.abs(sh.f-t.f)/.10]]
+   .sort(function(a,b){return b[1]-a[1];}).forEach(function(x){if(x[1]>.35)d.push(x[0]);});
+  var shapeCause=shape<58?'拉坯时'+d.slice(0,2).join('、')+'偏离器范'+(S.collapsed?'，坯在轮上塌过':'')+'，受热不匀，器身歪塌'
+    :shape<78?'拉坯时'+d.slice(0,1).join('')+(d.length?'略有出入':'尚有出入')+'，未贴紧淡影'
+    :'拉坯对准器范，轮上立得住';
+  var shapeFix=shape<78?'按住「'+(d[0]||'口沿')+'」圆点，把实线推到淡影上再入素烧':'保持此手法';
+  var gWant=(od.dips*.19).toFixed(2);
+  var glazeCause=mm<.28?'只浸了 '+S.dips+' 回（'+mm.toFixed(2)+' mm），釉盖不住胎，出窑露胎':
+    mm>.62?'浸了 '+S.dips+' 回（'+mm.toFixed(2)+' mm），釉聚足下流挂，粘住支钉':
+    Math.abs(mm-od.dips*.19)>.08?'浸了 '+S.dips+' 回，与窑帖要求的 '+od.dips+' 回不合':
+    '浸 '+S.dips+' 回，釉层薄而匀，口沿出筋';
+  var glazeFix=mm<.28?'按住坯体浸透再提起，加到 '+od.dips+' 回（约 '+gWant+' mm）':
+    mm>.62?'少浸 '+(S.dips-od.dips)+' 回，见釉薄而莹润便止':
+    Math.abs(mm-od.dips*.19)>.08?'按窑帖改为 '+od.dips+' 回':'保持此回数';
+  var fireCause=peak<1120?'止火太早'+(S.wood===0?'，且柴垛已空、火势没顶上去':'')+'，胎釉未熟，釉面发灰':
+    peak>1325?'止火晚了，峰值冲到 '+Math.round(peak)+'℃，过烧流釉、釉聚足端':
+    peak>1270?'止火略晚（'+Math.round(peak)+'℃），釉已开始发亮':
+    peak<1190?'止火略早（'+Math.round(peak)+'℃），釉尚欠一分莹润':
+    '在 '+Math.round(peak)+'℃ 止火，火候合宜';
+  var fireFix=peak<1120?'添柴维持火势，待照子「青意渐定」再止火':
+    peak>1190?'火照见「青意渐定」便止火，别等「釉面起亮」；火太旺先撤柴':
+    '再候一息，见照子青意渐定即止火';
+  var toneCause=rr<.52?'980℃ 后风门开得太久，氧化焰没收住，釉色偏土黄':
+    rr>.95?'风门闭得太死，烟闷成灰黑，釉色发暗':
+    S.damper===2&&S.redHot<2?'整窑几乎都在氧化焰里烧，未转还原':
+    '还原占 '+Math.round(rr*100)+'%，焰色收放合宜';
+  var toneFix=rr<.52?'过千度立刻把风门拨到「半」，见照子泛青再转「闭」':
+    rr>.95?'闭门还原一阵便开一线风门透气，别让黑烟闷足':'保持过千度收风门的节奏';
+  var crackCause=scores[4]==='上'?'釉厚与火候相称，蟹爪纹细密':
+    peak>1270?'火候过头（'+Math.round(peak)+'℃），开片偏粗、釉面发亮':
+    mm<.28?'釉太薄，开片细而不匀':'釉偏厚，开片略粗疏';
+  var crackFix=(mm<.28||mm>.56)?'先把浸釉回数收到 '+od.dips+' 回':(peak>1270?'把止火时机提前，别过 1275℃':'保持釉厚与火候');
+  var nt=nailTrouble();
+  var nailCause=nt.cause+(S.pos===2?'；窑位在「后」，火缓易灰暗':S.pos===0?'；窑位在「前」，近火燥气重':'；窑位居中，火路匀');
+  var nailFix=nt.fix+(S.pos===1?'':'；下次挑「中」位');
+
+  var reviews=[
+    {name:'器型',score:scores[0],step:'拉坯',fact:'型准 '+shape+'%',cause:shapeCause,fix:shapeFix},
+    {name:'釉层',score:scores[1],step:'浸釉',fact:'浸 '+S.dips+' 回 · '+mm.toFixed(2)+' mm（窑帖 '+od.dips+' 回 · '+gWant+' mm）',cause:glazeCause,fix:glazeFix},
+    {name:'火候',score:scores[2],step:'控火',fact:'峰值 '+Math.round(peak)+'℃（宜 1235℃ 上下）',cause:fireCause,fix:fireFix},
+    {name:'呈色',score:scores[3],step:'控火',fact:'还原占 '+Math.round(rr*100)+'% · 止火时风门'+['闭','半','开'][S.damper],cause:toneCause,fix:toneFix},
+    {name:'开片',score:scores[4],step:'浸釉／控火',fact:'釉 '+mm.toFixed(2)+' mm · 峰值 '+Math.round(peak)+'℃',cause:crackCause,fix:crackFix},
+    {name:'品相',score:scores[5],step:'装窑',fact:'芝麻钉 '+S.nails.length+' 枚 · 窑位'+['前','中','后'][S.pos<0?1:S.pos]+' · 匀度 '+nailUniformity()+'%',cause:nailCause,fix:nailFix}
+  ];
+  var bads=reviews.filter(function(x){return x.score==='下';});
+  if(!bads.length&&cls!=='ok'){
+    var low=reviews.map(function(x,i){return {x:x,v:vals[i]};}).sort(function(a,b){return a.v-b.v;}).slice(0,2);
+    bads=low.map(function(o){return o.x;});
+  }
+  var steps=[],fixes=[];
+  bads.forEach(function(x){if(steps.indexOf(x.step)<0)steps.push(x.step);if(fixes.indexOf(x.fix)<0)fixes.push(x.fix);});
+  var verdict=cls==='ok'?'无致命失手，釉色淡天青而莹润，芝麻挣钉历历可数。督窑官点头，此器入录。':
+    '本窑'+(cls==='bad'?'败在':'差在')+'「'+bads.map(function(x){return x.name;}).join('、')+'」，出在'+steps.join('、')+'这一步；下一窑：'+fixes[0]+'。';
+  var worst=bads.length?bads[0]:reviews.slice().sort(function(a,b){return a.cause.length-b.cause.length;})[0];
+  var summary=cls==='ok'?'釉色淡天青而莹润，口沿微露胎骨，芝麻挣钉历历可数。督窑官点头，此器入录。':
+    cls==='mid'?'器已成形，却差了一口气。'+worst.cause+'。御用拣选极严，仍不得入录。':
+    '窑开而器不中。'+worst.cause+'。依宫例，当场击碎掩埋，不得流出。';
   var over=Math.max(0,peak-1255);
   var finalRGB=[clamp(Math.round(150-48*clamp(rr,0,1)+over*.6),0,255),
                 clamp(Math.round(188+10*clamp(rr,0,1)-over*.35),0,255),
                 clamp(Math.round(200+8*clamp(rr,0,1)-over*.5),0,255)];
-  return {cls:cls,avg:avg,fatal:fatal,names:names,vals:vals,scores:scores,
+  return {cls:cls,avg:avg,fatal:fatal,names:names,vals:vals,scores:scores,reviews:reviews,
+    verdict:verdict,summary:summary,badSteps:steps,
     peak:Math.round(peak),rr:rr,mm:mm,shape:shape,nails:S.nails.length,pos:S.pos,
     rgb:finalRGB,crackDensity:clamp(Math.round(40+(mm-.28)*90+(peak>1260?18:0)),12,90),
     order:od.k+' · '+od.name};
@@ -745,36 +1019,53 @@ function judge(){
 function resultHtml(){
   var r=S.result;
   var grade=r.cls==='ok'?'天 青 · 入 录':r.cls==='mid'?'次 品 · 拣 退':'废 器 · 击 碎 掩 埋';
-  var summary=r.cls==='ok'?'釉色淡天青而莹润，口沿微露胎骨，芝麻挣钉历历可数。督窑官点头，此器入录。':
-    r.cls==='mid'?'器已成形，却差了一口气。'+r.fatal[0]+'。御用拣选极严，仍不得入录。':
-    '窑开而器不中。'+r.fatal.join('；')+'。依宫例，当场击碎掩埋，不得流出。';
-  say(r.cls==='bad'?'陈把桩':'督窑官',summary);
-  var rows=r.names.map(function(n,i){
-    var c=r.scores[i]==='上'?'':r.scores[i]==='中'?' class="mid"':' class="bad"';
-    return '<li><span>'+n+'</span><b'+c+'>'+r.scores[i]+'</b></li>';
+  say(r.cls==='bad'?'陈把桩':'督窑官',r.summary);
+  var rows=r.reviews.map(function(x){
+    var c=x.score==='上'?'':x.score==='中'?' class="mid"':' class="bad"';
+    return '<div class="review"><div class="rh"><b>'+x.name+' <em style="margin-left:6px;font-weight:400">'+x.step+'</em></b><em'+c+'>'+x.score+'</em></div>'+
+      '<p>'+x.fact+'。'+x.cause+'。</p>'+
+      (x.score!=='上'?'<div class="fix">下一窑：'+x.fix+'</div>':'')+'</div>';
   }).join('');
   return '<div class="grade '+(r.cls==='ok'?'ok':'')+'">'+grade+'</div>'+
-    '<div class="lead">'+summary+'</div>'+
-    '<ul class="scorelist sans">'+rows+'</ul>'+
-    '<div class="archive sans">'+r.order+'<br>峰值 '+r.peak+'℃ · '+(r.rr>=.7?'弱还原':r.rr>=.5?'氧化偏多':'强还原')+
-    ' · 釉 '+r.mm.toFixed(2)+' mm · 型准 '+r.shape+'% · '+r.nails+' 钉 · 综合 '+r.avg+
+    '<div class="verdict '+(r.cls==='ok'?'ok':'')+'">'+r.verdict+'</div>'+
+    '<div class="scorelist sans">'+rows+'</div>'+
+    '<div class="archive sans">'+r.order+' · 综合 '+r.avg+
     (r.cls==='ok'?'<br>此器后世入清宫，外底刻「乙」字著录（非宋代原款）。':'')+'</div>';
 }
+var revealTimer=null;
 function openKiln(){
+  if(revealTimer){clearInterval(revealTimer);revealTimer=null;}
   var r=judge();S.result=r;
-  records.unshift({t:Date.now(),grade:r.cls,avg:r.avg,peak:r.peak,note:r.order+' · '+(r.fatal[0]||'合范')});
+  var bads=r.reviews.filter(function(x){return x.score==='下';});
+  records.unshift({t:Date.now(),grade:r.cls,avg:r.avg,peak:r.peak,
+    note:r.order+' · '+(bads.length?bads.map(function(x){return x.name;}).join('、'):'合范'),
+    why:bads.length?bads[0].cause:'',fix:bads.length?bads[0].fix:''});
   saveRecords();
-  if(r.cls==='bad'){S.stage=4;renderSteps();$('order').innerHTML=orderHtml();renderCtrl();return;}
-  if(window.__k3open)window.__k3open(r);
-  S.stage=4;renderSteps();$('order').innerHTML=orderHtml();renderCtrl();
+  S.stage=4;renderSteps();$('order').innerHTML=orderHtml();renderWatch();renderCtrl();
+  if(r.cls==='ok'&&window.__k3open)window.__k3open(r);
+  if(bads.length){
+    var i=0;
+    revealTimer=setInterval(function(){
+      if(i>=bads.length){clearInterval(revealTimer);revealTimer=null;return;}
+      var b=bads[i++];
+      say('陈把桩','第 '+i+' 处，'+b.name+'：'+b.cause+'。'+b.fix+'。');
+    },2200);
+  }
+}
+function rankInfo(){
+  var ok=records.filter(function(x){return x.grade==='ok';}).length;
+  var name=ok>=4?'掌 火':ok>=2?'把 桩 助 手':'学 徒';
+  return {ok:ok,name:name};
 }
 function showBook(){
-  var b=$('bookBody');
-  if(!records.length){b.innerHTML='<div class="empty">尚无窑档。开第一窑吧。</div>';}
+  var b=$('bookBody'),rk=rankInfo();
+  var head='<div class="rank sans">出师进度：<b>'+rk.name+'</b> · 入录 '+rk.ok+' 窑（入录二窑为把桩助手，四窑为掌火）<br>'+
+    (!records.length?'尚无窑档，开第一窑吧。':records[0].why?'上一窑教训：'+records[0].why+'。下一窑：'+records[0].fix:'上一窑入录，照此手法再烧一窑。')+'</div>';
+  if(!records.length){b.innerHTML=head+'<div class="empty">尚无窑档。</div>';}
   else{
-    b.innerHTML='<table><thead><tr><th>窑帖</th><th>判定</th><th>峰值</th><th>综合</th></tr></thead><tbody>'+
+    b.innerHTML=head+'<table><thead><tr><th>窑帖</th><th>判定</th><th>峰值</th><th>失手处</th></tr></thead><tbody>'+
       records.map(function(x){
-        return '<tr><td>'+x.note+'</td><td>'+(x.grade==='ok'?'入录':x.grade==='mid'?'拣退':'掩埋')+'</td><td>'+x.peak+'℃</td><td>'+x.avg+'</td></tr>';
+        return '<tr><td>'+x.note+'</td><td>'+(x.grade==='ok'?'入录':x.grade==='mid'?'拣退':'掩埋')+'</td><td>'+x.peak+'℃</td><td>'+(x.why||'合范')+'</td></tr>';
       }).join('')+'</tbody></table>';
   }
   $('book').style.display='flex';
@@ -783,9 +1074,9 @@ $('bookBtn').onclick=showBook;$('closeBook').onclick=function(){$('book').style.
 $('startBtn').onclick=newGame;
 S={stage:0,order:ORDERS[0],shape:{h:.34,b:.86,l:.90,f:.72},collapsed:false,shapeScore:0,
    dips:0,glazeMM:0,immersion:0,dripping:0,nails:[],pos:-1,sealed:false,
-   temp:22,peak:22,fire:0,damper:1,redHot:0,oxHot:0,running:false,shots:[],lastShot:null,
-   result:null,t:0,msg:'',msgWho:'陈把桩',openT:0};
-renderSteps();$('order').innerHTML=orderHtml();renderCtrl();drawLoop();
+   temp:22,peak:22,fire:0,damper:1,redHot:0,oxHot:0,wood:10,burn:0,warned:{},trace:[],traceAt:0,
+   running:false,shots:[],lastShot:null,result:null,t:0,msg:'',msgWho:'陈把桩',openT:0};
+renderSteps();$('order').innerHTML=orderHtml();renderWatch();renderCtrl();drawLoop();
 
 /* ============ 3D 开窑把玩（复用 ruyao.html 已验证的器物与釉面） ============ */
 (function(){

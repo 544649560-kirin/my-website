@@ -119,6 +119,11 @@
   #intro .roles b{display:block;font-size:12px;letter-spacing:.14em;color:var(--ink);margin-bottom:4px}
   #intro .letter{font-size:13px;line-height:2;color:#3f3b35;margin-bottom:16px}
   #intro .note{font-size:11px;line-height:1.8;color:#7b756d;margin-bottom:22px}
+  .picks{display:flex;gap:8px;margin:-6px 0 20px}
+  .pick{flex:1;border:1px solid var(--line);background:transparent;color:#6a655d;padding:10px 4px;
+    font-family:inherit;font-size:11px;letter-spacing:.08em;cursor:pointer;line-height:1.6}
+  .pick b{display:block;font-size:12px;font-weight:500;letter-spacing:.12em;margin-bottom:2px}
+  .pick:hover,.pick.on{border-color:var(--celadon);background:rgba(111,159,164,.08);color:#456f74}
   .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%) translateY(-8px);z-index:30;
     background:rgba(44,43,40,.88);color:#f4f2ed;padding:9px 18px;font-size:12px;letter-spacing:.08em;
     opacity:0;pointer-events:none;transition:.25s;max-width:80vw;text-align:center}
@@ -180,8 +185,8 @@
     <div class="k sans">崇 宁 二 年 · 内 侍 省 下 帖</div>
     <h1>窑 帖</h1>
     <div class="letter">
-      汝州清凉寺窑：今下帖，烧<b>天青釉圆洗</b>一件。口径一尺三寸，高三分三厘，足径八寸九分。<br>
-      釉须淡天青而莹润，口沿微露胎骨，满釉裹足，芝麻挣钉支烧。<br>
+      汝州清凉寺窑：今下三帖，<b>天青釉圆洗、弦纹三足樽、无纹水仙盆</b>各烧一件。<br>
+      圆洗薄釉莹润，口沿微露胎骨，满釉裹足，芝麻挣钉支烧；三足樽直口筒腹，七道弦纹，五钉支烧；水仙盆侈口深壁，四云头足承托，六钉支烧，釉面不开片。<br>
       成器入录；不中者，当场击碎掩埋，不得流出。
     </div>
     <div class="roles sans">
@@ -189,7 +194,12 @@
       <div><b>陈把桩 · 掌窑火三十年</b>只点现象，不给答案。他说：窑不认人，只认手和眼。</div>
       <div><b>督窑官 · 内侍省差遣</b>持帖验器。釉差一分、钉偏一厘，皆是拣退。</div>
     </div>
-    <div class="note sans">五道工序：拉坯 → 浸釉 → 装窑 → 控火 → 开窑。动作都落在画面上：转盘上的泥坯、釉缸里的流挂、圈足下的芝麻钉、火膛里的焰色与照子列。右侧「窑况三察」只亮灯示警、不报分数也不替你拿主意；开窑后逐项写明「你做了什么、因此成了什么样、下一窑怎么改」。十窑九不成，入录一窑便够半年薪米。</div>
+    <div class="note sans">五道工序：拉坯 → 浸釉 → 装窑 → 控火 → 开窑。动作都落在画面上：转盘上的泥坯、釉缸里的流挂、支烧钉、火膛里的焰色与照子列。右侧「窑况三察」只亮灯示警、不报分数也不替你拿主意；开窑后逐项写明「你做了什么、因此成了什么样、下一窑怎么改」。三件器型轮换，钉数、器范与釉面各不相同。</div>
+    <div class="picks sans" id="orderPicks">
+      <button class="pick on" data-v="0"><b>圆洗</b>三钉 · 蟹爪开片</button>
+      <button class="pick" data-v="1"><b>弦纹三足樽</b>五钉 · 七道弦纹</button>
+      <button class="pick" data-v="2"><b>无纹水仙盆</b>六钉 · 椭圆四足</button>
+    </div>
     <button class="btn" id="startBtn" style="width:100%">领 帖 · 入 窑 场</button>
   </div>
 </div>
@@ -213,31 +223,40 @@ function resize(){
 }
 window.addEventListener('resize',resize);
 
-/* ============ 窑帖：三帖轮换 ============ */
+/* ============ 窑帖：三件标准器轮换 ============ */
 var ORDERS=[
-  {name:'御前书房 · 天青圆洗',k:'崇宁二年 · 帖壹',
-   desc:'口径一尺三寸，高三分三厘。薄釉莹润，口沿出筋，满釉裹足三钉，开片细碎如蟹爪。',
-   goal:'器范对准淡影 · 浸釉二回 · 三钉匀布 · 过千度收风门，照子青定即止火',
-   target:{h:.5077,b:.93,l:1.00,f:.6846},dips:2,nails:3},
-  {name:'茶寮进盏 · 天青圆洗',k:'崇宁三年 · 帖贰',
-   desc:'釉宜稍厚，五枚芝麻钉匀布，开片疏朗，色宜沉静。',
-   goal:'器范对准淡影 · 浸釉三回 · 五钉匀布 · 还原要足，火候勿过',
-   target:{h:.5077,b:.93,l:1.00,f:.6846},dips:3,nails:5},
-  {name:'文房清供 · 天青圆洗',k:'崇宁三年 · 帖叁',
-   desc:'三钉支烧，口沿出筋须显，釉色偏淡，蟹爪纹细密。',
-   goal:'器范对准淡影 · 浸釉二回 · 三钉匀布 · 薄釉忌过烧，见青便收',
-   target:{h:.5077,b:.93,l:1.00,f:.6846},dips:2,nails:3}
+  {name:'御前书房 · 天青圆洗',k:'崇宁二年 · 帖壹',vessel:'wash',
+   desc:'故宫故00145442。高3.3、口径13.0、足径8.9厘米。薄釉莹润，口沿出筋，满釉裹足三钉，开片细碎如蟹爪。',
+   goal:'器范对准淡影 · 浸釉二回 · 三钉等分 · 过千度收风门，照子青定即止火',
+   target:{h:.5077,b:.93,l:1.00,f:.6846},dips:2,nails:3,crack:'crab',scaleZ:1},
+  {name:'内府陈设 · 弦纹三足樽',k:'崇宁三年 · 帖贰',vessel:'zun',
+   desc:'故宫故00145444。高12.9、口径18.0、底径17.8厘米。直口筒腹平底，三道兽足承托，腹列七道弦纹，五钉支烧。',
+   goal:'拉出直口筒腹 · 七道弦纹到位 · 浸釉二回 · 五钉等分 · 还原要足，火候勿过',
+   target:{h:1.4333,b:1.0000,l:1.0000,f:.9889},dips:2,nails:5,crack:'fine',scaleZ:1,nailScaleZ:1},
+  {name:'文房清供 · 无纹水仙盆',k:'崇宁三年 · 帖叁',vessel:'basin',
+   desc:'台北故宫故瓷017851。高6.9、口23.0×16.4、足19.3×12.9厘米。椭圆侈口深壁，四云头足承托，六钉支烧，釉面不开片。',
+   goal:'拉出椭圆侈口深壁 · 浸釉二回 · 六钉沿足沿椭圆等分 · 四足承托 · 薄釉忌过烧',
+   target:{h:.6000,b:.9391,l:1.0000,f:.8391},dips:2,nails:6,crack:'none',scaleZ:.7130,nailScaleZ:.6684}
 ];
+/* 阶跃 StepCanvas 生成的三器型剖面与弦纹位置，按口沿半径归一化；数值来自已核实馆藏尺寸 */
+var STEP_SPEC={
+  wash:{base:0,target:{h:.5077,b:.93,l:1.0,f:.6846},pts:[[.5846,0],[.6846,0],[.6846,.0692],[.6538,.1154],[.7538,.1462],[.8462,.2154],[.93,.3385],[.93,.4308],[1,.5077],[.9692,.5077],[.9231,.3538],[.8154,.2154],[.7077,.1692],[0,.1692]],rings:[]},
+  zun:{base:.2222,target:{h:1.4333,b:1,l:1,f:.9889},pts:[[0,.2222],[.4944,.2222],[.9889,.2222],[.9944,.5],[1,.8278],[1,1.1667],[1,1.4333],[.9722,1.4333],[.9722,1.1667],[.9722,.8278],[.9722,.5],[.9722,.3111],[.4889,.3111],[0,.3111]],rings:[[1.3111,1.0133],[1.3556,1.0133],[.3333,1.0133],[.3778,1.0133],[.6444,1.0133],[.8278,1.0133],[1.0111,1.0133]]},
+  basin:{base:.1043,target:{h:.6,b:.9391,l:1,f:.8391},pts:[[0,.1043],[.4196,.1043],[.8391,.1043],[.8609,.1913],[.8957,.3043],[.9391,.4174],[.9826,.5217],[1,.6],[.9739,.6],[.9478,.5217],[.9043,.4174],[.8609,.3043],[.8261,.1913],[.8,.1652],[.4,.1652],[0,.1652]],rings:[]}
+};
+var selectedOrder=0,nextOrder=0;
 var STAGE_NAMES=['拉坯','浸釉','装窑','控火','开窑'];
 var S=null, records=[];
 try{records=JSON.parse(localStorage.getItem('kiln_records2')||'[]');}catch(e){records=[];}
 function saveRecords(){try{localStorage.setItem('kiln_records2',JSON.stringify(records.slice(0,40)));}catch(e){}}
 
-function newGame(){
+function blankShape(){return {h:.34,b:.86,l:.90,f:.72};}
+function newGame(n){
   if(revealTimer){clearInterval(revealTimer);revealTimer=null;}
-  var od=ORDERS[records.length%ORDERS.length];
+  var idx=typeof n==='number'?n:nextOrder,od=ORDERS[idx];
+  nextOrder=(idx+1)%ORDERS.length;
   S={stage:0,order:od,
-    shape:{h:.34,b:.86,l:.90,f:.72},collapsed:false,shapeScore:0,touchedShape:false,
+    shape:blankShape(),collapsed:false,shapeScore:0,touchedShape:false,
     dips:0,glazeMM:0,immersion:0,dripping:0,
     nails:[],pos:-1,sealed:false,
     temp:22,peak:22,fire:0,damper:1,redHot:0,oxHot:0,
@@ -334,7 +353,7 @@ function setStage(n){
   S.stage=n;renderSteps();$('order').innerHTML=orderHtml();renderWatch();
   if(n===0){say('陈把桩','先和泥上轮。轮转起来手要稳，别跟泥较劲——按住坯上的三个圆点拖，把泥坯对准旁边的淡影。');}
   if(n===1){say('陈把桩','坯干了就浸釉。按住泥坯往下按进釉缸，浸透再提起来。薄釉为贵，浸几回，你自己看釉色。');}
-  if(n===2){say('陈把桩','满釉裹足，底下要垫芝麻钉。在圈足底沿点几下摆钉，再挑窑位、扣匣钵封泥。钉摆得不匀，出窑就看得见。');}
+  if(n===2){say('陈把桩','满釉裹足，底下要垫芝麻钉。沿足沿虚线点摆，窑帖要几枚就摆几枚；点已放的钉可取下。再挑窑位、扣匣钵封泥。');}
   if(n===3){say('陈把桩','火交给你了。添柴看火势，拨风门看焰色；要知火候，就从观火孔钩一块照子出来看。我不报数。');}
   if(n===4){say('督窑官','开窑验器。');}
   renderCtrl();
@@ -347,7 +366,7 @@ function renderCtrl(){
       '<div class="log" id="log">型准 '+q+'%'+(S.collapsed?' · 坯塌了，需重拉':'')+'</div>';
     actionsHtml(S.collapsed?'重 新 和 泥':'入 素 烧 · 浸 釉','');
     $('ctrl').innerHTML=h;
-    if(S.collapsed)$('act').onclick=function(){S.shape={h:.34,b:.86,l:.90,f:.72};S.collapsed=false;S.touchedShape=false;renderCtrl();renderWatch();};
+    if(S.collapsed)$('act').onclick=function(){S.shape=blankShape();S.collapsed=false;S.touchedShape=false;renderCtrl();renderWatch();};
     else $('act').onclick=function(){S.shapeScore=shapeQuality();setStage(1);};
   }else if(S.stage===1){
     h='<h2>二 · 浸 釉</h2><div class="lead">按住坯体拖入釉缸，浸透再提起；可反复浸挂。看釉层厚薄与口沿出筋，不看数字。</div>'+
@@ -357,7 +376,7 @@ function renderCtrl(){
     if(S.dips)$('act').onclick=function(){setStage(2);};
     $('act2').onclick=function(){setStage(0);};
   }else if(S.stage===2){
-    h='<h2>三 · 装 窑</h2><div class="lead">在圈足底沿点放芝麻钉，点已放的钉可取下；再点窑位，最后扣匣钵封泥。</div>'+
+    h='<h2>三 · 装 窑</h2><div class="lead">沿足沿虚线点放芝麻钉，点已放的钉可取下。本帖要求 '+S.order.nails+' 枚'+(S.order.vessel==='basin'?'，沿椭圆等分':'，绕圈等分')+'；再点窑位，最后扣匣钵封泥。</div>'+
       '<div class="field"><label class="sans"><span>窑 位</span><em>'+(S.pos<0?'未定':['前 · 近火','中 · 火路均','后 · 火缓'][S.pos])+'</em></label>'+
       '<div class="seg" id="posSeg">'+['前','中','后'].map(function(p,i){return '<button data-v="'+i+'" class="'+(S.pos===i?'on':'')+'">'+p+'</button>';}).join('')+'</div></div>'+
       '<div class="field"><div class="seg"><button id="sealBtn" '+(S.sealed?'disabled':'')+'>'+(S.sealed?'匣钵已扣 · 封泥':'扣 匣 钵 · 封 泥')+'</button></div></div>'+
@@ -410,18 +429,15 @@ function shapeQuality(){
 }
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function shapePts(sh){
-  var H=sh.h,B=sh.b,L=sh.l,F=sh.f;
-  var pts=[[0,.022],[.42,.022],[.62,.022]];
-  function bez(p0,p1,p2,p3,n,skip){for(var i=skip?1:0;i<=n;i++){var u=1-i/n,a=u*u*u,b=3*u*u*(i/n),c=3*u*(i/n)*(i/n),d=(i/n)*(i/n)*(i/n);
-    pts.push([a*p0[0]+b*p1[0]+c*p2[0]+d*p3[0],a*p0[1]+b*p1[1]+c*p2[1]+d*p3[1]]);}}
-  bez([.62,.022],[F-.034,.024],[F-.012,.029],[F,.038],8,true);
-  bez([F,.038],[F+.002,.052],[F-.004,.068],[F-.014,.082],6,true);
-  bez([F-.014,.082],[B-.16,H*.31],[B-.005,H*.65],[L-.004,H-.012],26,true);
-  bez([L-.004,H-.012],[L+.005,H+.002],[L-.016,H+.006],[L-.036,H-.004],8,true);
-  bez([L-.036,H-.004],[B-.08,H*.68],[B-.20,H*.38],[.56,H*.275],22,true);
-  bez([.56,H*.275],[.42,H*.273],[.22,H*.271],[0,H*.271],10,true);
-  return pts;
+  var spec=STEP_SPEC[S.order.vessel],t=spec.target,b0=spec.base;
+  var sxF=sh.f/t.f,sxB=sh.b/t.b,sxL=sh.l/t.l,sy=(sh.h-b0)/(t.h-b0);
+  return spec.pts.map(function(p){
+    var u=clamp((p[1]-b0)/(t.h-b0),0,1),k=u<=.55?u/.55:(u-.55)/.45;
+    var rscale=u<=.55?sxF+(sxB-sxF)*k:sxB+(sxL-sxB)*k;
+    return [p[0]*rscale,b0+(p[1]-b0)*sy];
+  });
 }
+function shapeBounds(){return S.order.vessel==='zun'?{h:[1.05,1.75]}:S.order.vessel==='basin'?{h:[.36,.82]}:{h:[.28,.62]};}
 
 /* ============ 2D 绘制 ============ */
 function bgPaint(){
@@ -433,7 +449,7 @@ function bgPaint(){
   for(var y=40;y<VH;y+=40){g2.beginPath();g2.moveTo(0,y);g2.lineTo(VW,y);g2.stroke();}
 }
 function drawProfile(sh,cx,cy,sc,stroke,fill,lw,dash){
-  var pts=shapePts(sh);
+  var pts=shapePts(sh),type=S.order.vessel;
   function path(){
     g2.beginPath();
     pts.forEach(function(p,i){var x=cx+p[0]*sc,y=cy-p[1]*sc;i?g2.lineTo(x,y):g2.moveTo(x,y);});
@@ -442,6 +458,31 @@ function drawProfile(sh,cx,cy,sc,stroke,fill,lw,dash){
   }
   if(fill){path();g2.fillStyle=fill;g2.fill();}
   if(stroke){g2.save();g2.strokeStyle=stroke;g2.lineWidth=lw||2;if(dash)g2.setLineDash([5,5]);path();g2.stroke();g2.restore();}
+  if(fill){
+    /* 器物足部：樽三足、盆四云头足，承托高度取自阶跃归一化剖面 */
+    var spec=STEP_SPEC[type],sy=(sh.h-spec.base)/(spec.target.h-spec.base);
+    if(type==='zun'||type==='basin'){
+      var feet=type==='zun'?[-.56,0,.56]:[-.68,-.23,.23,.68],y0=cy-spec.base*sc,hh=spec.base*sc;
+      g2.save();g2.fillStyle=fill;g2.strokeStyle=stroke||'rgba(74,58,42,.65)';g2.lineWidth=lw||1.5;
+      feet.forEach(function(xx){var x=cx+xx*sc;
+        g2.beginPath();g2.moveTo(x-.045*sc,y0);g2.quadraticCurveTo(x-.032*sc,y0+hh*.65,x-.058*sc,y0+hh);
+        g2.lineTo(x+.058*sc,y0+hh);g2.quadraticCurveTo(x+.032*sc,y0+hh*.65,x+.045*sc,y0);g2.closePath();g2.fill();g2.stroke();});
+      g2.restore();
+    }
+    /* 口沿俯看的一线椭圆，让三件器在工序画面里也能分辨 */
+    var ry=sh.l*sc*(type==='basin'?.25:.14);
+    g2.save();g2.fillStyle=fill;g2.strokeStyle=stroke||'rgba(74,58,42,.55)';g2.lineWidth=lw||1.4;
+    g2.beginPath();g2.ellipse(cx,cy-sh.h*sc,sh.l*sc,ry,0,0,Math.PI*2);g2.fill();g2.stroke();g2.restore();
+    if(spec.rings.length){
+      g2.save();g2.strokeStyle='rgba(74,58,42,.34)';g2.lineWidth=1.1;
+      spec.rings.forEach(function(ring){var yy=cy-(spec.base+(ring[0]-spec.base)*sy)*sc;
+        var u=clamp((ring[0]-spec.base)/(spec.target.h-spec.base),0,1),k=u<=.55?u/.55:(u-.55)/.45;
+        var rs=u<=.55?sh.f/spec.target.f+(sh.b/spec.target.b-sh.f/spec.target.f)*k:sh.b/spec.target.b+(sh.l/spec.target.l-sh.b/spec.target.b)*k;
+        var r=ring[1]*rs*sc;
+        g2.beginPath();g2.moveTo(cx-r,yy);g2.quadraticCurveTo(cx,yy+6,cx+r,yy);g2.stroke();});
+      g2.restore();
+    }
+  }
 }
 function drawThrowing(){
   var cx=VW*.50,cy=478,sc=Math.min(VW*.30,VH*.48);
@@ -455,7 +496,7 @@ function drawThrowing(){
   g2.fillStyle='#8e765c';g2.fillRect(cx-9,cy+14,18,54);
   g2.restore();
   drawProfile(S.order.target,cx,cy,sc,'rgba(90,120,124,.45)',null,1.4,true);
-  var sh=S.collapsed?{h:.22,b:1.02,l:1.04,f:.72}:S.shape;
+  var sh=S.collapsed?{h:STEP_SPEC[S.order.vessel].target.h*.45,b:1.02,l:1.04,f:.72}:S.shape;
   var wob=(1-clamp(shapeQuality()/100,0,1))*11;
   var wx=cx+Math.cos(spin)*wob;
   var clay=g2.createLinearGradient(wx-sc,0,wx+sc,0);
@@ -465,7 +506,7 @@ function drawThrowing(){
   for(var j=1;j<9;j++){var yy=cy-sh.h*sc*j/9;
     g2.beginPath();g2.ellipse(wx,yy,sc*(sh.b-.10*j/9),4,0,0,Math.PI);g2.stroke();}
   g2.restore();
-  var handles=[['口沿',wx+sh.l*sc,cy-sh.h*sc],['腹壁',wx+sh.b*sc,cy-sh.h*sc*.55],['圈足',wx+sh.f*sc,cy-.038*sc]];
+  var handles=[['口沿',wx+sh.l*sc,cy-sh.h*sc],['腹壁',wx+sh.b*sc,cy-sh.h*sc*.55],[S.order.vessel==='wash'?'圈足':S.order.vessel==='zun'?'底沿':'盆壁',wx+sh.f*sc,cy-STEP_SPEC[S.order.vessel].base*sc]];
   handles.forEach(function(h){
     g2.fillStyle='#b06044';g2.beginPath();g2.arc(h[1],h[2],7,0,Math.PI*2);g2.fill();
     g2.strokeStyle='#f7f5f0';g2.lineWidth=1.5;g2.stroke();
@@ -509,14 +550,14 @@ function drawGlazing(){
 }
 function nailUniformity(){
   if(S.nails.length<3)return 0;
-  var n=S.nails.length,ideal=Math.PI*2/n,dev=0;
+  var n=S.nails.length,ideal=Math.PI*2/n,dev=0,rad=0;
   for(var i=0;i<n;i++){
     var diff=S.nails[(i+1)%n].a-S.nails[i].a;
     var gap=Math.atan2(Math.sin(diff),Math.cos(diff));
     if(gap<0)gap+=Math.PI*2;
-    dev+=Math.abs(gap-ideal);
+    dev+=Math.abs(gap-ideal);rad+=Math.abs((S.nails[i].r||1)-1);
   }
-  return clamp(Math.round(100-dev/n/ideal*100),0,100);
+  return clamp(Math.round(100-dev/n/ideal*100-rad/n*180),0,100);
 }
 function drawLoading(){
   var cx=300,cy=310,sc=142;
@@ -533,10 +574,10 @@ function drawLoading(){
     g2.save();g2.strokeStyle=nailUniformity()<72?'rgba(165,72,58,.65)':'rgba(111,159,164,.7)';
     g2.lineWidth=1.2;g2.setLineDash([4,4]);g2.beginPath();
     S.nails.forEach(function(n,i){
-      var x=cx+Math.cos(n.a)*sc*.56,y=cy+Math.sin(n.a)*sc*.56;
+      var x=cx+Math.cos(n.a)*sc*.56,y=cy+Math.sin(n.a)*sc*.56*(S.order.nailScaleZ||1);
       i?g2.lineTo(x,y):g2.moveTo(x,y);
     });
-    if(S.nails.length>=3){var f=S.nails[0];g2.lineTo(cx+Math.cos(f.a)*sc*.56,cy+Math.sin(f.a)*sc*.56);}
+    if(S.nails.length>=3){var f=S.nails[0];g2.lineTo(cx+Math.cos(f.a)*sc*.56,cy+Math.sin(f.a)*sc*.56*(S.order.nailScaleZ||1));}
     g2.stroke();g2.restore();
   }
   S.nails.forEach(function(n,i){
@@ -547,7 +588,7 @@ function drawLoading(){
     g2.fillText(String(i+1),x,y-11);
   });
   g2.fillStyle='#77746d';g2.font='11px "PingFang SC",sans-serif';g2.textAlign='center';
-  g2.fillText('圈足底沿点放芝麻钉（点钉可取下）',cx,cy+sc+34);
+  g2.fillText(S.order.vessel==='wash'?'圈足底沿点放芝麻钉（点钉可取下）':S.order.vessel==='zun'?'平底沿点放五枚芝麻钉（点钉可取下）':'椭圆足沿点放六枚芝麻钉（点钉可取下）',cx,cy+sc+34);
   if(S.nails.length>=3)g2.fillStyle=nailUniformity()<72?'#a5483a':'#4e7f85';
   if(S.nails.length>=3)g2.fillText(nailUniformity()<72?'钉距不均，烧出底足要偏':'钉距匀称',cx,cy+sc+52);
   var ox=610,oy=150,w=250,h=300;
@@ -730,24 +771,25 @@ var dragMode=null,startPt=null,startShape=null,startBy=210,dipArmed=false;
 cv.addEventListener('pointerdown',function(e){
   var p=toLogical(e);
   if(S.stage===0){
-    var cx=VW*.50,cy=478,sc=Math.min(VW*.30,VH*.48),sh=S.collapsed?{h:.22,b:1.02,l:1.04,f:.72}:S.shape;
+    var cx=VW*.50,cy=478,sc=Math.min(VW*.30,VH*.48),sh=S.collapsed?{h:STEP_SPEC[S.order.vessel].target.h*.45,b:1.02,l:1.04,f:.72}:S.shape;
     var wx=cx+Math.cos(S.t*2.4)*(1-clamp(shapeQuality()/100,0,1))*11;
-    var hs=[['lip',wx+sh.l*sc,cy-sh.h*sc],['belly',wx+sh.b*sc,cy-sh.h*sc*.55],['foot',wx+sh.f*sc,cy-.038*sc]];
+    var hs=[['lip',wx+sh.l*sc,cy-sh.h*sc],['belly',wx+sh.b*sc,cy-sh.h*sc*.55],['foot',wx+sh.f*sc,cy-STEP_SPEC[S.order.vessel].base*sc]];
     for(var i=0;i<hs.length;i++){if(Math.hypot(p.x-hs[i][1],p.y-hs[i][2])<26){dragMode=hs[i][0];startPt=p;startShape=Object.assign({},S.shape);cv.setPointerCapture(e.pointerId);break;}}
   }else if(S.stage===1){
     var gx=VW*.45,gy=210,gsc=Math.min(VW*.24,VH*.36),by=gy+S.immersion*160;
     if(Math.abs(p.x-gx)<gsc*1.05&&p.y>by-S.shape.h*gsc-24&&p.y<by+24){dragMode='dip';startPt=p;startBy=by;cv.setPointerCapture(e.pointerId);}
   }else if(S.stage===2){
-    var lx=300,ly=310,lsc=142,d=Math.hypot(p.x-lx,p.y-ly);
-    if(d>lsc*.46&&d<lsc*.66){
-      var a=Math.atan2(p.y-ly,p.x-lx),idx=-1,min=999;
+    var lx=300,ly=310,lsc=142,sz=S.order.nailScaleZ||1;
+    var nx=(p.x-lx)/(lsc*.56),nz=(p.y-ly)/(lsc*.56*sz),d=Math.hypot(nx,nz);
+    if(d>.82&&d<1.18){
+      var a=Math.atan2((p.y-ly)/sz,p.x-lx),idx=-1,min=999;
       S.nails.forEach(function(n,i){var dd=Math.abs(Math.atan2(Math.sin(n.a-a),Math.cos(n.a-a)));if(dd<min){min=dd;idx=i;}});
-      if(min<.10&&idx>=0)S.nails.splice(idx,1);
-      else if(S.nails.length<6)S.nails.push({a:a});
+      if(min<.13&&idx>=0)S.nails.splice(idx,1);
+      else if(S.nails.length<6)S.nails.push({a:a,r:d});
       renderCtrl();renderWatch();
       if(S.nails.length>=3){
         var nu=nailUniformity();
-        say('陈把桩',nu<72?'钉挤在一处了，看底沿的虚线，匀开摆。':(S.nails.length===3?'三钉等分，稳当。':'五钉匀布，也是旧法。'));
+        say('陈把桩',nu<72?'钉挤在一处或偏离足沿了，看虚线，匀开摆。':(S.nails.length===S.order.nails?'钉数与间距都合窑帖，稳当。':'钉摆上了，但数目还要对着窑帖。'));
       }
     }
     var ox=610,oy=150,w=250,h=300;
@@ -773,11 +815,11 @@ cv.addEventListener('pointermove',function(e){
   if(S.stage===0&&dragMode&&startShape){
     S.touchedShape=true;
     var cx=VW*.50,cy=478,sc=Math.min(VW*.30,VH*.48);
-    if(dragMode==='lip'){S.shape.l=clamp(startShape.l+(p.x-startPt.x)/sc,.80,1.10);S.shape.h=clamp(startShape.h-(p.y-startPt.y)/sc,.28,.62);}
-    if(dragMode==='belly')S.shape.b=clamp(startShape.b+(p.x-startPt.x)/sc,.72,1.06);
-    if(dragMode==='foot')S.shape.f=clamp(startShape.f+(p.x-startPt.x)/sc,.58,.80);
-    var q=shapeQuality();
-    if(q>48&&S.shape.h>.58&&S.shape.b<.84)S.collapsed=true;
+    if(dragMode==='lip'){var hb=shapeBounds();S.shape.l=clamp(startShape.l+(p.x-startPt.x)/sc,.80,1.10);S.shape.h=clamp(startShape.h-(p.y-startPt.y)/sc,hb.h[0],hb.h[1]);}
+    if(dragMode==='belly')S.shape.b=clamp(startShape.b+(p.x-startPt.x)/sc,.72,1.12);
+    if(dragMode==='foot')S.shape.f=clamp(startShape.f+(p.x-startPt.x)/sc,.58,1.08);
+    var q=shapeQuality(),tb=S.order.target;
+    if(q>48&&S.shape.h>tb.h+.07&&S.shape.b<tb.b-.09)S.collapsed=true;
     var log=$('log');if(log)log.textContent='型准 '+q+'%'+(S.collapsed?' · 坯塌了，需重拉':'');
     renderWatch();
     if(q>88&&S.msg!=='这坯立住了，轮上也稳。可以入素烧。')say('陈把桩','这坯立住了，轮上也稳。可以入素烧。');
@@ -1062,16 +1104,16 @@ function stopFire(){
 
 /* ============ 开窑判定：逐条可解释的复盘 ============ */
 function nailTrouble(){
-  var n=S.nails.length,u=nailUniformity();
-  if(n<3||n>5)return {cause:'芝麻钉摆了 '+n+' 枚，窑帖要 '+S.order.nails+' 枚，满釉裹足失据',
-                       fix:'按窑帖在圈足底沿点放 '+S.order.nails+' 枚，绕圈等分'};
+  var n=S.nails.length,u=nailUniformity(),want=S.order.nails;
+  if(n!==want)return {cause:'芝麻钉摆了 '+n+' 枚，窑帖要 '+want+' 枚，满釉裹足失据',
+                       fix:'按窑帖在足沿点放 '+want+' 枚，绕圈等分'};
   if(u<72){
     var bad=[];
     for(var i=0;i<n;i++){var a=S.nails[i].a,next=S.nails[(i+1)%n].a;
       var gap=Math.abs(Math.atan2(Math.sin(next-a),Math.cos(next-a)));
       if(gap<Math.PI*2/n*.55)bad.push('第 '+(i+1)+'、'+((i+1)%n+1)+' 枚');}
     return {cause:'钉距不匀'+(bad.length?'（'+bad.join('、')+'挤在一处）':'')+'，烧成后底足受力偏',
-            fix:'点钉时沿虚线圆等分，别挨着放；点已放的钉可取下重摆'};
+            fix:'点钉时沿虚线等分，别挨着放；点已放的钉可取下重摆'};
   }
   return {cause:'钉数与间距皆合',fix:'保持此摆法'};
 }
@@ -1084,13 +1126,15 @@ function judge(){
   var peak=S.peak,rr=S.redHot/(S.redHot+S.oxHot+.001);
   var fire=clamp(Math.round(100-Math.abs(peak-1235)*.34),0,100);
   var tone=clamp(Math.round(100-Math.abs(rr-.80)*220-(S.damper===2&&S.redHot<2?30:0)),0,100);
-  var crack=clamp(Math.round(100-Math.abs(mm-.39)*120-(peak>1250?Math.min(52,(peak-1250)*.65):0)),0,100);
-  var nailBonus=S.nails.length>=3&&S.nails.length<=5?10:-25;
   var blight=S.blight||0,chain=S.bestChain||0;
+  var crack=od.crack==='none'
+    ?clamp(Math.round(100-blight*22-(peak>1290?Math.min(35,(peak-1290)*.5):0)),0,100)
+    :clamp(Math.round(100-Math.abs(mm-.39)*120-(peak>1250?Math.min(52,(peak-1250)*.65):0)),0,100);
+  var nailBonus=S.nails.length===od.nails?10:-25;
   var nail=clamp(Math.round(nailUniformity()*.75+15+nailBonus-(S.pos===2?6:0)-blight*13+Math.min(chain,6)*2),0,100);
   var vals=[shape,glaze,fire,tone,crack,nail];
   var avg=Math.round(vals.reduce(function(a,b){return a+b;},0)/6);
-  var names=['器型','釉层','火候','呈色','开片','品相'];
+  var names=['器型','釉层','火候','呈色',od.crack==='none'?'釉面':'开片','品相'];
   var scores=vals.map(function(v){return v>=78?'上':v>=58?'中':'下';});
   var fatal=[];
   if(shape<58)fatal.push('坯形偏离器范，受热不匀，器身歪塌');
@@ -1100,7 +1144,7 @@ function judge(){
   if(peak>1300)fatal.push('过火烧流，釉聚足端');
   if(rr<.52)fatal.push('氧化焰未及时收，釉色偏土黄');
   if(rr>.95)fatal.push('过还原烟熏，釉色发灰黑');
-  if(S.nails.length<3||S.nails.length>5)fatal.push('芝麻钉数目不合，满釉裹足失据');
+  if(S.nails.length!==od.nails)fatal.push('芝麻钉数目不合，满釉裹足失据');
   if(blight>=4)fatal.push('守窑失手 '+blight+' 次，窑内冷热骤变，器身惊裂');
   var cls=fatal.length>=1||avg<58?'bad':(fatal.length===0&&avg>=72&&scores[3]==='上'&&scores.indexOf('下')<0?'ok':'mid');
 
@@ -1135,10 +1179,14 @@ function judge(){
     '还原占 '+Math.round(rr*100)+'%，焰色收放合宜';
   var toneFix=rr<.52?'过千度立刻把风门拨到「半」，见照子泛青再转「闭」':
     rr>.95?'闭门还原一阵便开一线风门透气，别让黑烟闷足':'保持过千度收风门的节奏';
-  var crackCause=scores[4]==='上'?'釉厚与火候相称，蟹爪纹细密':
-    peak>1270?'火候过头（'+Math.round(peak)+'℃），开片偏粗、釉面发亮':
+  var crackCause=od.crack==='none'
+    ?(scores[4]==='上'?'釉面平净无纹，如窑帖所定':blight>0?'守窑冷热骤变，釉面生出惊纹':'火候略偏，釉面光洁度欠一分')
+    :scores[4]==='上'?(od.crack==='fine'?'釉厚与火候相称，开片细匀如冰裂':'釉厚与火候相称，蟹爪纹细密')
+    :peak>1270?'火候过头（'+Math.round(peak)+'℃），开片偏粗、釉面发亮':
     mm<.28?'釉太薄，开片细而不匀':'釉偏厚，开片略粗疏';
-  var crackFix=(mm<.28||mm>.56)?'先把浸釉回数收到 '+od.dips+' 回':(peak>1270?'把止火时机提前，别过 1275℃':'保持釉厚与火候');
+  var crackFix=od.crack==='none'
+    ?'水仙盆以无纹为贵，薄釉匀挂、守稳窑火，勿使骤冷骤热'
+    :(mm<.28||mm>.56)?'先把浸釉回数收到 '+od.dips+' 回':(peak>1270?'把止火时机提前，别过 1275℃':'保持釉厚与火候');
   var nt=nailTrouble();
   var guardNote=blight>0?'；守窑失手 '+blight+' 次（'+((S.guardLog||[]).join('、')||'窑内冷热失度')+'），窑内冷热骤变'
     :(S.guardOk?'；守窑 '+S.guardOk+' 险全数按住'+(chain>=3?'，最高连击 '+chain:'')+'，窑内平稳':'；本窑未遇险情，窑内平稳');
@@ -1150,7 +1198,7 @@ function judge(){
     {name:'釉层',score:scores[1],step:'浸釉',fact:'浸 '+S.dips+' 回 · '+mm.toFixed(2)+' mm（窑帖 '+od.dips+' 回 · '+gWant+' mm）',cause:glazeCause,fix:glazeFix},
     {name:'火候',score:scores[2],step:'控火',fact:'峰值 '+Math.round(peak)+'℃（宜 1235℃ 上下）',cause:fireCause,fix:fireFix},
     {name:'呈色',score:scores[3],step:'控火',fact:'还原占 '+Math.round(rr*100)+'% · 止火时风门'+['闭','半','开'][S.damper],cause:toneCause,fix:toneFix},
-    {name:'开片',score:scores[4],step:'浸釉／控火',fact:'釉 '+mm.toFixed(2)+' mm · 峰值 '+Math.round(peak)+'℃',cause:crackCause,fix:crackFix},
+    {name:names[4],score:scores[4],step:'浸釉／控火',fact:od.crack==='none'?'无纹釉面 · 釉 '+mm.toFixed(2)+' mm · 峰值 '+Math.round(peak)+'℃':'釉 '+mm.toFixed(2)+' mm · 峰值 '+Math.round(peak)+'℃',cause:crackCause,fix:crackFix},
     {name:'品相',score:scores[5],step:'装窑／守火',fact:'芝麻钉 '+S.nails.length+' 枚 · 窑位'+['前','中','后'][S.pos<0?1:S.pos]+' · 匀度 '+nailUniformity()+'% · 守窑失手 '+blight+' 次 · 守成 '+(S.guardOk||0)+' 险',cause:nailCause,fix:nailFix}
   ];
   var bads=reviews.filter(function(x){return x.score==='下';});
@@ -1160,10 +1208,13 @@ function judge(){
   }
   var steps=[],fixes=[];
   bads.forEach(function(x){if(steps.indexOf(x.step)<0)steps.push(x.step);if(fixes.indexOf(x.fix)<0)fixes.push(x.fix);});
-  var verdict=cls==='ok'?'无致命失手，釉色淡天青而莹润，芝麻挣钉历历可数。督窑官点头，此器入录。':
+  var okLine=od.crack==='none'?'釉面平净无纹，四云头足稳承，六枚芝麻挣钉历历可数。督窑官点头，此器入录。':
+    od.vessel==='zun'?'釉色淡天青而莹润，七道弦纹隐现于釉下，五枚芝麻挣钉历历可数。督窑官点头，此器入录。':
+    '釉色淡天青而莹润，口沿微露胎骨，芝麻挣钉历历可数，蟹爪纹细密。督窑官点头，此器入录。';
+  var verdict=cls==='ok'?'无致命失手，'+okLine:
     '本窑'+(cls==='bad'?'败在':'差在')+'「'+bads.map(function(x){return x.name;}).join('、')+'」，出在'+steps.join('、')+'这一步；下一窑：'+fixes[0]+'。';
   var worst=bads.length?bads[0]:reviews.slice().sort(function(a,b){return a.cause.length-b.cause.length;})[0];
-  var summary=cls==='ok'?'釉色淡天青而莹润，口沿微露胎骨，芝麻挣钉历历可数。督窑官点头，此器入录。':
+  var summary=cls==='ok'?okLine:
     cls==='mid'?'器已成形，却差了一口气。'+worst.cause+'。御用拣选极严，仍不得入录。':
     '窑开而器不中。'+worst.cause+'。依宫例，当场击碎掩埋，不得流出。';
   var over=Math.max(0,peak-1255);
@@ -1173,8 +1224,8 @@ function judge(){
   return {cls:cls,avg:avg,fatal:fatal,names:names,vals:vals,scores:scores,reviews:reviews,
     verdict:verdict,summary:summary,badSteps:steps,
     peak:Math.round(peak),rr:rr,mm:mm,shape:shape,nails:S.nails.length,pos:S.pos,
-    rgb:finalRGB,crackDensity:clamp(Math.round(40+(mm-.28)*90+(peak>1260?18:0)),12,90),
-    order:od.k+' · '+od.name};
+    rgb:finalRGB,crackDensity:od.crack==='none'?0:clamp(Math.round((od.crack==='fine'?26:40)+(mm-.28)*90+(peak>1260?18:0)),12,90),
+    order:od.k+' · '+od.name,vessel:od.vessel};
 }
 function resultHtml(){
   var r=S.result;
@@ -1190,7 +1241,9 @@ function resultHtml(){
     '<div class="verdict '+(r.cls==='ok'?'ok':'')+'">'+r.verdict+'</div>'+
     '<div class="scorelist sans">'+rows+'</div>'+
     '<div class="archive sans">'+r.order+' · 综合 '+r.avg+
-    (r.cls==='ok'?'<br>此器后世入清宫，外底刻「乙」字著录（非宋代原款）。':'')+'</div>';
+    (r.cls==='ok'?(r.vessel==='wash'?'<br>此器后世入清宫，外底刻「乙」字著录（非宋代原款）。':
+      r.vessel==='zun'?'<br>此器后世入清宫，底刻「乙」字著录（非宋代原款）。':
+      '<br>此器现藏台北故宫，通体无纹，以六钉支烧。'):'')+'</div>';
 }
 var revealTimer=null;
 function openKiln(){
@@ -1231,7 +1284,11 @@ function showBook(){
   $('book').style.display='flex';
 }
 $('bookBtn').onclick=showBook;$('closeBook').onclick=function(){$('book').style.display='none';};
-$('startBtn').onclick=newGame;
+Array.prototype.forEach.call($('orderPicks').querySelectorAll('.pick'),function(b){
+  b.onclick=function(){selectedOrder=+b.dataset.v;
+    Array.prototype.forEach.call($('orderPicks').querySelectorAll('.pick'),function(x){x.classList.toggle('on',x===b);});};
+});
+$('startBtn').onclick=function(){newGame(selectedOrder);};
 S={stage:0,order:ORDERS[0],shape:{h:.34,b:.86,l:.90,f:.72},collapsed:false,shapeScore:0,
    dips:0,glazeMM:0,immersion:0,dripping:0,nails:[],pos:-1,sealed:false,
    temp:22,peak:22,fire:0,damper:1,redHot:0,oxHot:0,wood:10,burn:0,warned:{},trace:[],traceAt:0,
@@ -1244,15 +1301,7 @@ renderSteps();$('order').innerHTML=orderHtml();renderWatch();renderCtrl();drawLo
     return [a*p0[0]+b*p1[0]+c*p2[0]+d*p3[0],a*p0[1]+b*p1[1]+c*p2[1]+d*p3[1]];}
   function seg(out,p0,p1,p2,p3,n,skip){for(var i=skip?1:0;i<=n;i++)out.push(bez(p0,p1,p2,p3,i/n));}
   function profile3d(){
-    var pts=[],sh=S.shape,Hh=sh.h,B=sh.b,L=sh.l,F=sh.f;
-    pts.push([0,.022]);pts.push([.42,.022]);pts.push([.62,.022]);
-    seg(pts,[.62,.022],[F-.032,.024],[F-.012,.029],[F,.038],8,true);
-    seg(pts,[F,.038],[F+.002,.052],[F-.004,.068],[F-.014,.082],6,true);
-    seg(pts,[F-.014,.082],[B-.16,Hh*.31],[B-.005,Hh*.65],[L-.004,Hh-.012],26,true);
-    seg(pts,[L-.004,Hh-.012],[L+.005,Hh+.002],[L-.016,Hh+.006],[L-.036,Hh-.004],8,true);
-    seg(pts,[L-.036,Hh-.004],[B-.08,Hh*.68],[B-.20,Hh*.38],[.56,Hh*.275],22,true);
-    seg(pts,[.56,Hh*.275],[.42,Hh*.273],[.22,Hh*.271],[0,Hh*.271],10,true);
-    return pts.map(function(p){return new THREE.Vector2(p[0],p[1]);});
+    return shapePts(S.shape).map(function(p){return new THREE.Vector2(p[0],p[1]);});
   }
   function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=Math.imul(a^(a>>>15),1|a);
     t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
@@ -1276,6 +1325,8 @@ renderSteps();$('order').innerHTML=orderHtml();renderWatch();renderCtrl();drawLo
     var density=opt.crack/100,cell=Math.round(30-14*density),cols=Math.ceil(W/cell)+2,rows=Math.ceil(Hh/cell)+2,px=[];
     for(var jj=0;jj<=rows;jj++){px[jj]=[];for(var ii=0;ii<=cols;ii++)px[jj][ii]=[ii*cell+(r()-.5)*cell*.72,jj*cell+(r()-.5)*cell*.72];}
     function line(x1,y1,x2,y2,alpha,width){
+      if(density<=0)return;
+      alpha*=Math.min(1,density/.22);
       g.strokeStyle='rgba(112,98,80,'+alpha+')';g.lineWidth=width;
       g.beginPath();g.moveTo(x1,y1);g.quadraticCurveTo((x1+x2)/2+(r()-.5)*cell*.22,(y1+y2)/2+(r()-.5)*cell*.22,x2,y2);g.stroke();
       bg.strokeStyle='rgba(58,58,58,'+(alpha*1.4)+')';bg.lineWidth=width;
@@ -1288,10 +1339,10 @@ renderSteps();$('order').innerHTML=orderHtml();renderWatch();renderCtrl();drawLo
       if(r()<.32){var bx=p[0]+(r()-.5)*cell*.7,by=p[1]+(r()-.5)*cell*.7;
         line(bx,by,bx+(r()-.5)*cell*.8,by+(r()-.5)*cell*.8,.11+r()*.06,.5);}
     }
-    var lipY=Math.round(Hh*.578),lip=g.createLinearGradient(0,lipY-4,0,lipY+4);
-    lip.addColorStop(0,'rgba(176,158,132,0)');lip.addColorStop(.48,'rgba(176,156,128,.28)');
-    lip.addColorStop(.56,'rgba(186,169,142,.24)');lip.addColorStop(1,'rgba(176,158,132,0)');
-    g.fillStyle=lip;g.fillRect(0,lipY-4,W,8);
+    if(opt.lip){var lipY=Math.round(Hh*.578),lip=g.createLinearGradient(0,lipY-4,0,lipY+4);
+      lip.addColorStop(0,'rgba(176,158,132,0)');lip.addColorStop(.48,'rgba(176,156,128,.28)');
+      lip.addColorStop(.56,'rgba(186,169,142,.24)');lip.addColorStop(1,'rgba(176,158,132,0)');
+      g.fillStyle=lip;g.fillRect(0,lipY-4,W,8);}
     for(var k=0;k<18;k++){g.fillStyle='rgba(62,58,50,'+(.15+r()*.2)+')';
       g.beginPath();g.arc(r()*W,r()*Hh,.5+r()*1.2,0,Math.PI*2);g.fill();}
     var t1=new THREE.CanvasTexture(c);t1.colorSpace=THREE.SRGBColorSpace;t1.wrapS=THREE.RepeatWrapping;
@@ -1342,7 +1393,7 @@ renderSteps();$('order').innerHTML=orderHtml();renderWatch();renderCtrl();drawLo
     c.addEventListener('pointerup',function(){drag=false;});
     c.addEventListener('pointercancel',function(){drag=false;});
     c.addEventListener('wheel',function(e){view.dist=clamp(view.dist+e.deltaY*.0022,2.0,5.2);e.preventDefault();},{passive:false});
-    c.addEventListener('dblclick',function(){target={yaw:.18,pitch:.34,dist:4.45};});
+    c.addEventListener('dblclick',function(){target={yaw:.18,pitch:.34,dist:viewPreset().dist};});
     ready=true;window.__k3resize=function(){var r=$('stage3d').getBoundingClientRect();
       renderer.setSize(r.width,r.height);renderer.setPixelRatio(Math.min(devicePixelRatio,2));camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();};
     window.__k3resize();animate3d();
@@ -1351,53 +1402,88 @@ renderSteps();$('order').innerHTML=orderHtml();renderWatch();renderCtrl();drawLo
     while(vessel.children.length){var o=vessel.children[0];vessel.remove(o);
       if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();
         if(o.material.bumpMap)o.material.bumpMap.dispose();o.material.dispose();}}
-    var tex=glazeTex({rgb:r.rgb,crack:r.crackDensity});
+    var type=S.order.vessel,sh=S.shape,sz=S.order.scaleZ,nsz=S.order.nailScaleZ||1;
+    var spec=STEP_SPEC[type],base=spec.base,sy=(sh.h-base)/(spec.target.h-base);
+    var tex=glazeTex({rgb:r.rgb,crack:r.crackDensity,lip:type==='wash'});
     mat=new THREE.MeshPhysicalMaterial({color:0xffffff,map:tex.color,emissive:new THREE.Color(0xd95d2a),emissiveIntensity:.72,
       roughness:.44,metalness:0,clearcoat:.16,clearcoatRoughness:.46,sheen:.24,sheenRoughness:.72,
       sheenColor:new THREE.Color(0xdbe8e8),bumpMap:tex.bump,bumpScale:.0009,envMapIntensity:.88});
     var geo=new THREE.LatheGeometry(profile3d(),140);geo.computeVertexNormals();
-    var mesh=new THREE.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;vessel.add(mesh);
-    var FOOT_R=8.9/13;
-    var footRing=new THREE.Mesh(new THREE.TorusGeometry(FOOT_R-.008,.005,8,96),
-      new THREE.MeshStandardMaterial({color:0x9da89f,roughness:.86}));
-    footRing.rotation.x=Math.PI/2;footRing.position.y=.038;vessel.add(footRing);
+    var mesh=new THREE.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;
+    mesh.scale.z=sz;vessel.add(mesh);
+    if(type==='wash'){
+      var footRing=new THREE.Mesh(new THREE.TorusGeometry(sh.f-.008,.005,8,96),
+        new THREE.MeshStandardMaterial({color:0x9da89f,roughness:.86}));
+      footRing.rotation.x=Math.PI/2;footRing.position.y=.038;vessel.add(footRing);
+    }else if(type==='zun'){
+      var bandMat=new THREE.MeshPhysicalMaterial({
+        color:new THREE.Color(r.rgb[0]/255,r.rgb[1]/255,r.rgb[2]/255).multiplyScalar(.52),
+        roughness:.86,metalness:0,clearcoat:0,envMapIntensity:.10});
+      spec.rings.forEach(function(ring){
+        var yy=base+(ring[0]-base)*sy;
+        var u=clamp((ring[0]-base)/(spec.target.h-base),0,1),k=u<=.55?u/.55:(u-.55)/.45;
+        var rs=u<=.55?sh.f/spec.target.f+(sh.b/spec.target.b-sh.f/spec.target.f)*k:sh.b/spec.target.b+(sh.l/spec.target.l-sh.b/spec.target.b)*k;
+        var band=new THREE.Mesh(new THREE.TorusGeometry(ring[1]*.994*rs,.0022,8,96),bandMat);
+        band.rotation.x=Math.PI/2;band.position.y=yy;band.castShadow=true;vessel.add(band);
+      });
+    }
+    /* 三足樽三兽足 / 水仙盆四云头足 */
+    if(type==='zun'||type==='basin'){
+      var legCount=type==='zun'?3:4,legR=type==='zun'?sh.f*.72:sh.f*.76;
+      var legMat=new THREE.MeshStandardMaterial({color:0x8fa19d,roughness:.66});
+      for(var j=0;j<legCount;j++){
+        var la=type==='zun'?-Math.PI/2+j*Math.PI*2/3:Math.PI/4+j*Math.PI/2;
+        var lx=Math.cos(la)*legR,lz=Math.sin(la)*legR*sz;
+        var leg=new THREE.Mesh(new THREE.CylinderGeometry(type==='zun'?.032:.030,type==='zun'?.052:.044,base+.012,12),legMat);
+        leg.position.set(lx,(base+.012)/2,lz);leg.castShadow=true;vessel.add(leg);
+        var pad=new THREE.Mesh(new THREE.SphereGeometry(type==='basin'?.048:.040,12,8),legMat);
+        pad.scale.y=.45;pad.position.set(lx,.012,lz);vessel.add(pad);
+      }
+    }
     var nails=S.nails.length>=3?S.nails.length:3,nailMat=new THREE.MeshStandardMaterial({color:0x9f8a6c,roughness:.78});
+    var nr=type==='wash'?.34:sh.f*.46,ny=base>0?base-.014:.020;
     for(var i=0;i<nails;i++){
-      var a=S.nails[i]?S.nails[i].a:-Math.PI/2+i*Math.PI*2/nails,nr=.34,nx=Math.cos(a)*nr,nz=Math.sin(a)*nr;
+      var a=S.nails[i]?S.nails[i].a:-Math.PI/2+i*Math.PI*2/nails;
+      var rad=S.nails[i]?(S.nails[i].r||1):1;
+      var nx=Math.cos(a)*nr*rad,nz=Math.sin(a)*nr*rad*nsz;
       var nail=new THREE.Mesh(new THREE.SphereGeometry(.016,12,8),nailMat);
-      nail.scale.set(1.15,.32,.82);nail.rotation.y=-a;nail.position.set(nx,.020,nz);vessel.add(nail);
+      nail.scale.set(1.15,.32,.82);nail.rotation.y=-a;nail.position.set(nx,ny,nz);vessel.add(nail);
       var halo=new THREE.Mesh(new THREE.CircleGeometry(.028,16),
         new THREE.MeshBasicMaterial({color:0xc2b096,transparent:true,opacity:.42}));
-      halo.rotation.x=Math.PI/2;halo.position.set(nx,.0205,nz);vessel.add(halo);
+      halo.rotation.x=Math.PI/2;halo.position.set(nx,ny+.0005,nz);vessel.add(halo);
     }
-    if(r.cls==='ok'){
+    if(r.cls==='ok'&&type==='wash'){
       var mk=new THREE.Mesh(new THREE.PlaneGeometry(.28,.28),
         new THREE.MeshBasicMaterial({map:markTex(),transparent:true,depthWrite:false,side:THREE.DoubleSide}));
       mk.rotation.x=Math.PI/2;mk.position.y=.0200;vessel.add(mk);
     }
     vessel.position.y=-.9;
   }
+  function viewPreset(){
+    return {wash:{dist:4.45,y:.10,mul:1.90},zun:{dist:5.35,y:.68,mul:1.55},basin:{dist:4.85,y:.28,mul:2.00}}[S.order.vessel];
+  }
   function animate3d(){
     requestAnimationFrame(animate3d);
     if(target){var k=.09;['yaw','pitch','dist'].forEach(function(p){view[p]+=(target[p]-view[p])*k;});}
-    var r=$('stage3d').getBoundingClientRect(),mobile=innerWidth<=860;
+    var r=$('stage3d').getBoundingClientRect(),mobile=innerWidth<=860,preset=viewPreset();
     if(r.width>0&&r.height>0&&(renderer.domElement.width!==Math.round(r.width*Math.min(devicePixelRatio,2))||renderer.domElement.height!==Math.round(r.height*Math.min(devicePixelRatio,2))))window.__k3resize();
     camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();
-    var dist=view.dist*(mobile?2.15:1),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
-    camera.position.set(Math.sin(view.yaw)*cp*dist,.22+sp*dist,Math.cos(view.yaw)*cp*dist);
-    camera.lookAt(0,mobile?-.16:.10,0);
+    var dist=view.dist*(mobile?preset.mul:1),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
+    camera.position.set(Math.sin(view.yaw)*cp*dist,preset.y+sp*dist,Math.cos(view.yaw)*cp*dist);
+    camera.lookAt(0,mobile?preset.y-.26:preset.y,0);
     if(S.stage===4&&openStart)S.openT=Math.min(1,(performance.now()-openStart)/1100);
     vessel.position.y=-.9*(1-Math.pow(S.openT,2));
     if(mat)mat.emissiveIntensity=.72*(1-S.openT);
     renderer.render(scene,camera);
   }
   window.__k3open=function(r){if(!ready)init();build3d(r);S.openT=0;openStart=performance.now();
+    view.dist=viewPreset().dist;view.pitch=S.order.vessel==='zun'?.18:.34;target=null;
     $('stage3d').style.display='block';window.__k3resize();
     $('viewlab').innerHTML='<b>开窑把玩</b> · 拖动旋转 · 滚轮缩放 · 双击回正';};
   if(typeof THREE!=='undefined')init();
 })();
 /* 试玩调试钩子：只读状态与险情注入，不参与正常玩法 */
-window.__kiln={get S(){return S;},guardSpawn:guardSpawn,guardFail:guardFail,newGame:newGame,startFire:startFire};
+window.__kiln={get S(){return S;},spec:STEP_SPEC,guardSpawn:guardSpawn,guardFail:guardFail,newGame:newGame,startFire:startFire};
 })();
 </script>
 </body>
